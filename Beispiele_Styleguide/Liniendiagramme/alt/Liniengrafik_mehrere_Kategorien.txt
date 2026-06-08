@@ -1,0 +1,232 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/series-label.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+	<script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+	<script src="https://code.highcharts.com/modules/series-label.js"></script>
+    <script src="https://code.highcharts.com/modules/data.js"></script>
+    <script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+</head>
+
+<div class="box">
+<center>
+<div id="2024_08_Notrufe_Einsatzstichwortgruppen_2006_2023" style="height: 650px; max-width: 800px;"></div>
+
+<pre id="csv_Sanitaetsnotrufe" style="display:none">
+Jahr,"Total Notrufe 144", "Spezifische med. Probleme","Transporte", "Medizinische Auskunft", "Sturz, Unfall, Ereignisse"
+2006,24601,2892,2060,14345,1954
+2007,26009,3243,1874,15555,2232
+2008,25923,3438,1885,15928,2172
+2009,25391,3645,2032,15492,2309
+2010,21240,3640,1841,11567,2367
+2011,19488,3727,1894,9784,2364
+2012,19827,3873,1901,10347,2282
+2013,19339,4050,2163,8450,2339
+2014,18378,4270,2185,6949,2419
+2015,18885,4675,2495,6412,2465
+2016,17800,5063,2337,6643,2596
+2017,16805,5378,2187,5923,2585
+2018,17853,5387,2380,5947,2828
+2019,16504,5585,2429,5440,2760
+2020,17381,6358,2441,5297,2877
+2021,18360,6937,2979,4179,3187
+2022,21045,7290,3828,4652,3442
+2023,21279,6260,4801,4689,3300
+
+</pre>
+</center>
+</div>
+      <script>
+      $(document).ready(function() {
+          var chart = {
+          type: 'line',
+          spacingBottom: 60,
+          zoomType: 'x'
+          
+        };
+        
+                 var plotOptions = {
+        series: {
+                marker: {enabled: false},
+               
+               
+                /*label: {
+                    connectorAllowed: true,
+                    connectorNeighbourDistance: 500,
+                    style: {
+                    	fontWeight: "normal"
+                        },
+                    
+                } */}}; 
+        
+        
+
+        var title = {
+          text: 'Starke Zunahme von Notrufen (auf Nr. 144) und angeforderten Transporten seit 2020',
+          style: {
+            fontSize: '18px',
+          },
+          align: 'left'
+        };
+        var subtitle = {
+          text: 'Auswahl von erfassten Einsatzstichwortgruppen¹ der Sanitätsnotrufzentrale, Kanton Thurgau, 2006-2023, in Anzahl Einsatzstichworten',
+          style: {
+            fontSize: '12px'
+          },
+          align: 'left'
+        };
+        var xAxis = {showFirstLabel: true,
+            tickColor: '#ffffff',
+            tickInterval: 2,
+            /*labels: {
+                	rotation: -45,
+                    step: 1
+                    } ,*/
+          categories: ['2006','2007','2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023'],
+          plotLines: [{
+            		color: '#e6e6e6',
+            		width: 1,
+                    dashStyle: 'dash',
+            		value:5
+        		}, {
+            		color: '#e6e6e6',
+            		width: 1,
+                    dashStyle: 'dash',
+            		value: 23
+        		}
+                ] 
+                  };
+        var yAxis = {
+          lineWidth: 1,
+          gridLineWidth: 1,
+          title: '',
+          min: 0   ,      
+          tickInterval: 2500,
+            labels: {
+          		formatter: function () {
+          			return (Highcharts.numberFormat(Math.abs(this.value),0));
+          		}
+            }    
+        };
+        
+      var tooltip = {
+            formatter: function() {
+      			return '<b>'+ this.series.name +'</b><br/>'+ this.x +': '+ Highcharts.numberFormat(Math.abs(this.y),0) +' Einsatzstichworte';
+                }
+    	};
+        
+        
+        var series = [
+        {
+          name: 'Total Notrufe 144',
+          color: 'black',
+          visible: true
+        }, {
+          name: 'Kranke Person und andere medizinische Probleme',
+          color: '#0355ac',
+          visible: true
+        }, {
+          name: 'Transporte',
+          color: '#6E9B61',
+          visible: true
+        }, {
+          name: 'medizinische Auskunft',
+          color: '#f28f1c',
+          visible: true
+        }, {
+          name: 'Sturz, Unfall, Ereignisse',
+          color: '#C4003D',
+          visible: true
+        }, 
+          ];
+           var data = {
+           csv: document.getElementById('csv_Sanitaetsnotrufe').innerHTML
+                    };
+                    
+        
+       var legend = {
+       align: 'left',
+       verticalAlign: 'top',
+	   title: {
+		text:'',
+        	style: { "fontSize": "10px", fontWeight: 'bold', color: '#27408B'}}
+	};
+        
+        var credits = {
+          text: '<b>¹</b> Am Ende des Einsatzes bzw. des Telefonates wird das wichtigste Einsatzstichwort bestimmt. <br>Dienststelle für Statistik Kanton Thurgau <br>Datenquelle: Amt für Gesundheit Kanton Thurgau',
+          href: false,
+          position: {
+            align: 'left',
+            x: 10,
+            y: -40
+          }
+        };
+        var exporting = {
+          allowHTML: true,
+          enabled: true,
+          filename:'2024_08_Notrufe_Einsatzstichwortgruppen_2006_2023',
+          buttons: {
+            contextButton: {
+              menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData downloadXLS".split(" ")
+            }
+          },
+          csv: {
+            columnHeaderFormatter: function (item) {
+              if(item instanceof Highcharts.Axis) {
+                return 'Kategorie';
+              } else {
+                if(item instanceof Highcharts.Series) {
+                  return item.name;
+                }
+              }
+            }
+          }
+        };
+        var lang = {
+         contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPDF: 'Download PDF Dokument',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                viewData: 'Datentabelle ein-/ausblenden',
+                hideData: 'Datentabelle ein-/ausblenden',
+         
+                printChart: 'Bild drucken',
+                numericSymbols: null
+        };
+
+ var highchartsOptions = Highcharts.setOptions ({
+     			lang: {decimalPoint: '.',
+        	 	thousandsSep: "'",
+        			months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli',
+                    'August', 'September', 'Oktober', 'November', 'Dezember'],
+                    shortMonths:['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug',
+                    'Sep', 'Okt', 'Nov', 'Dez'],
+
+            	}
+       		});
+       
+     var json = {};
+json.title = title;
+json.subtitle = subtitle;
+json.chart = chart;
+json.credits= credits;
+json.xAxis = xAxis;
+json.yAxis = yAxis;
+json.tooltip = tooltip;
+json.legend = legend;
+json.plotOptions = plotOptions;
+json.series = series;
+json.data =data;
+json.exporting = exporting;
+json.lang = lang;
+json.highchartsOptions = highchartsOptions;
+        $('#2024_08_Notrufe_Einsatzstichwortgruppen_2006_2023').highcharts(json);
+      });
+    </script>
+
+         
+

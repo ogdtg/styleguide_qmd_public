@@ -1,0 +1,175 @@
+<head>
+	<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highmaps.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts-more.js"></script>
+	<script src="https://code.highcharts.com/mapdata/countries/ch/ch-all.js"></script>
+</head>
+
+<center>
+	<div id="2017_BipVergleichSchweizKarte" style="height: 500px; max-width: 800px;"></div>
+</center>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+	var chart = {
+		map: Highcharts.maps['countries/ch/ch-all'],
+		spacingBottom: 30
+	};
+
+	var title = {
+		text: 'Thurgauer BIP pro Einwohner ist gesunken und liegt unter dem Schweizer Schnitt',
+		align: 'left'
+	};
+
+	var subtitle = {
+		text: 'Schweiz und Kantone, 2015, provisorische Daten',
+		align: 'left'
+	};
+
+	var mapNavigation = {
+		enabled: true,
+		buttonOptions: {
+			verticalAlign: 'bottom',
+			align: "right"
+		}
+	};
+
+	// ✅ CATEGORY COLORS
+	var categoryColors = {
+		'mehr als -2': '#f5a951',
+		'zw. -1 und -2': '#f9c087',
+		'zw. 0 und -1': '#f8d8bb',
+		'gleich': '#e7e7e7',
+		'zw. 0 und 1': '#b2c1d6',
+		'zw. 1 und 2': '#7294bc',
+		'2 und mehr': '#1d6aa2'
+	};
+
+
+	var series = [{
+		data: [
+			{ 'hc-key': 'ch-ge', category: 'mehr als -2', value: 98436 },
+			{ 'hc-key': 'ch-ag', category: 'zw. -1 und -2', value: 61689 },
+			{ 'hc-key': 'ch-ju', category: 'zw. -1 und -2', value: 63477 },
+			{ 'hc-key': 'ch-gr', category: 'zw. -1 und -2', value: 71240 },
+			{ 'hc-key': 'ch-vd', category: 'zw. 0 und -1', value: 68257 },
+			{ 'hc-key': 'ch-ti', category: 'zw. 0 und -1', value: 82479 },
+			{ 'hc-key': 'ch-tg', category: 'zw. 0 und -1', value: 60409 },
+			{ 'hc-key': 'ch-be', category: 'zw. 0 und -1', value: 76897 },
+			{ 'hc-key': 'ch-fr', category: 'zw. 0 und -1', value: 59407 },
+			{ 'hc-key': 'ch-nw', category: 'gleich', value: 68730 },
+			{ 'hc-key': 'ch-so', category: 'gleich', value: 66024 },
+			{ 'hc-key': 'ch-sg', category: 'zw. 0 und 1', value: 72479 },
+			{ 'hc-key': 'ch-gl', category: 'zw. 0 und 1', value: 68116 },
+			{ 'hc-key': 'ch-vs', category: 'zw. 0 und 1', value: 53383 },
+			{ 'hc-key': 'ch-ar', category: 'zw. 0 und 1', value: 56527 },
+			{ 'hc-key': 'ch-bl', category: 'zw. 0 und 1', value: 70259 },
+			{ 'hc-key': 'ch-bs', category: 'zw. 0 und 1', value: 168891 },
+			{ 'hc-key': 'ch-lu', category: 'zw. 1 und 2', value: 66220 },
+			{ 'hc-key': 'ch-zh', category: 'zw. 1 und 2', value: 96613 },
+			{ 'hc-key': 'ch-zg', category: 'zw. 1 und 2', value: 152708 },
+			{ 'hc-key': 'ch-ni', category: 'zw. 1 und 2', value: 66019 },
+			{ 'hc-key': 'ch-ai', category: 'zw. 1 und 2', value: 61570 },
+			{ 'hc-key': 'ch-sz', category: '2 und mehr', value: 59867 },
+			{ 'hc-key': 'ch-ur', category: '2 und mehr', value: 53347 },
+			{ 'hc-key': 'ch-sh', category: '2 und mehr', value: 86478 },
+			{ 'hc-key': 'ch-ne', category: '2 und mehr', value: 87582 }
+		],
+		joinBy: 'hc-key',
+		name: 'Kantone',
+		showInLegend: false,
+		dataLabels: {
+			enabled: true,
+			style: {
+				fontWeight: 'bold',
+				color: '#000000',
+				textOutline: 'none',
+				fontSize: '11px'
+			},
+			formatter: function () {
+				return cantonAbbrev[this.point.name] || '';
+			}
+		},
+		states: {
+			hover: {
+				color: '#B5B5B5'
+			}
+		}
+	}];
+
+	// ✅ APPLY COLORS
+	series[0].data.forEach(function (point) {
+		point.color = categoryColors[point.category];
+	});
+
+	// ✅ LEGEND (dummy series)
+	var legendCategories = [
+		'mehr als -2',
+		'zw. -1 und -2',
+		'zw. 0 und -1',
+		'gleich',
+		'zw. 0 und 1',
+		'zw. 1 und 2',
+		'2 und mehr'
+	];
+
+	var legendSeries = legendCategories.map(function (cat) {
+	return {
+		name: cat,
+		color: categoryColors[cat],
+		type: 'map',
+		showInLegend: true,
+
+		// 🔴 CRITICAL FIXES
+		enableMouseTracking: false,
+		visible: true,
+		linkedTo: null,
+		data: []
+	};
+});
+	var tooltip = {
+		useHTML: true,
+		formatter: function () {
+			if (!this.point || !this.point.value) return false;
+
+			return '<b>' + this.point.name + '</b><br>' +
+				'Veränderung BIP: <b>' + this.point.category + '</b><br>' +
+				'BIP pro Einwohner/in: <b>' +
+				Highcharts.numberFormat(this.point.value, 0, '.', "'") +
+				'</b>';
+		}
+	};
+
+	var plotOptions = {
+		map: {
+			borderColor: '#ffffff',
+			nullColor: '#f0f0f0'
+		}
+	};
+
+	var legend = {
+		title: {
+			text: 'Veränderung BIP'
+		},
+		layout: 'vertical',
+		align: 'right',
+		verticalAlign: 'middle',
+		symbolRadius: 0
+	};
+
+	Highcharts.mapChart('2017_BipVergleichSchweizKarte', {
+		chart: chart,
+		title: title,
+		subtitle: subtitle,
+		mapNavigation: mapNavigation,
+		series: series.concat(legendSeries),
+		tooltip: tooltip,
+		plotOptions: plotOptions,
+		legend: legend
+	});
+
+});
+</script>

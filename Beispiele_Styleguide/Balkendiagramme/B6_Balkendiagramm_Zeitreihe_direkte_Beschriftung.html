@@ -1,0 +1,259 @@
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+
+<div id="2024_06_GroessteThurgauerMuseen_2018_2023" style="height: 550px; max-width: 800px;"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const chart = Highcharts.chart('2024_06_GroessteThurgauerMuseen_2018_2023', {
+        "chart": {
+            spacingBottom: 50,
+            //backgroundColor: "lightgrey",   //Einblenden um die Position der Credits zu Überprüfen
+            animation: false,
+            events: {
+                load() {
+                    const chart = this;
+                    const series = chart.series;
+
+                    series.forEach(series => {
+                        series.points.forEach(p => {
+                            if (p.color === '#ADD9A1') {
+                                p.update({
+                                    borderColor: '#8aae81'
+                                });
+                            } else if (p.color === '#1d6aa2') {
+                                p.update({
+                                    borderColor: '#175582'
+                                });
+                            } else {
+                                p.update({
+                                    borderColor: 'red'
+                                });
+                            }
+                        });
+                    });
+
+                    this.redraw();
+                }
+            }
+        },
+        "title": {
+            "text": "Besucherstärkste Museen",
+            "style": {
+                "fontSize": "18px"
+            },
+            "align": "left"
+        },
+        "subtitle": {
+            "text": "Kanton Thurgau, 2018-2023 (" + 
+                '<span style="color: #6E9B61"><b>Kantonale Museen</b> </span>' + ", " + 
+                '<span style="color: #175582"><b>übrige Museen</b> </span>' + ")",
+            "style": {
+                "fontSize": "12px"
+            },
+            "align": "left"
+        },
+        "yAxis": {
+            "title": {
+                "text": " "
+            },
+            min: 0,
+            max: 40000,
+            tickInterval: 10000,
+            "visible": false,
+            gridLineWidth: 1,
+            labels: { //fügt tausender Trennzeichen auf Y-achse hinzu
+                    formatter: function() {
+                    return Highcharts.numberFormat( (this.value), 0);
+                    }
+                }
+
+        },
+        "credits": {
+            text: '<br>Amt für Daten und Statistik Thurgau <br>Datenquelle: Kulturamt Kanton Thurgau (Stand: August 2024)',
+            href: false,
+            style: {
+                color: '#999999',
+                cursor: false,
+                fontSize: '10px'
+            },
+            position: {
+                align: 'left',
+                x: 10,
+                y: -20 
+            }
+        },
+        "boost": {
+            "enabled": false
+        },
+        "plotOptions": {
+            container_museen: {
+                colorByPoint: true
+            },
+            line: {
+                marker: {
+                    enabled: false
+                }
+            },
+            series: {
+                events: {
+                    show: (function() {
+                        var chart = this.chart,
+                            series = chart.series,
+                            i = series.length,
+                            otherSeries;
+                        console.log(series);
+                        while (i--) {
+                            otherSeries = series[i];
+                            if (otherSeries != this && otherSeries.visible) {
+                                otherSeries.hide();
+                            }
+                        }
+                    })
+                }, 
+                dataLabels: {
+                    "enabled": true
+                }
+            },
+            bar: {
+                borderWidth: 2,
+                borderRadius: 1,
+                //pointWidth: 22	
+            }
+        },
+        colors: [
+            '#ADD9A1', '#ADD9A1', '#1d6aa2', '#1d6aa2', '#ADD9A1', '#ADD9A1',
+            '#1d6aa2', '#1d6aa2', '#1d6aa2', '#1d6aa2', '#1d6aa2', '#1d6aa2'
+        ],
+        "series": [
+            {
+                "data": [25867, 24871, 24246, 22780, 18934, 17860, 16500, 15345],
+                "type": "bar",
+                "name": "2023",
+                colorByPoint: true,
+                borderColor: '#175582',
+                "showInLegend": true,
+                dataSorting: { enabled: true }
+            },
+            {
+                "data": [23628, 23780, 23084, 18889, 15199, 12834, 13557, 11463],
+                "type": "bar",
+                "name": "2022",
+                colorByPoint: true,
+                "showInLegend": true,
+                "visible": false,
+                dataSorting: { enabled: false }
+            },
+            {
+                "data": [23418, 23150, 22151, 17000, 15260, 11204, 5600, 11586],
+                "type": "bar",
+                "name": "2021",
+                colorByPoint: true,
+                "showInLegend": true,
+                "visible": false,
+                dataSorting: { enabled: false }
+            },
+            {
+                "data": [19799, 16303, 17412, 13813, 10199, 7809, 6500, 8272],
+                "type": "bar",
+                "name": "2020",
+                colorByPoint: true,
+                "showInLegend": true,
+                "visible": false,
+                dataSorting: { enabled: false }
+            },
+            {
+                "data": [30590, 24222, 30283, 17055, 22196, 15687, 11000, 9852],
+                "type": "bar",
+                "name": "2019",
+                colorByPoint: true,
+                "showInLegend": true,
+                "visible": false,
+                dataSorting: { enabled: false },
+                animation: false
+            },
+            {
+                "data": [25404, 25492, 8558, 17000, 17376, 17087, 10800, 9965],
+                "type": "bar",
+                "name": "2018",
+                colorByPoint: true,
+                "showInLegend": true,
+                "visible": false,
+                dataSorting: { enabled: false }
+            }
+        ],
+        "xAxis": {
+            "categories": [
+                'Kunstmuseum Thurgau & Ittinger Museum', 'Napoleonmuseum und Park Arenenberg',
+                'MoMö Mosterei- und<br>Brennereimuseum Möhl,<br>Arbon', 'Autobau Erlebniswelt',
+                'Museum für Archäologie und <br>Naturmuseum Thurgau <br>(gemeinsam erhoben)',
+                'Historisches Museum Thurgau', 'Bodensee Planetarium', 'SAURER Museum Arbon'
+            ],
+            "tickmarkPlacement": "on",
+            "opposite": false,
+            "labels": {
+                "rotation": 0
+            }
+        },
+        "legend": {
+            itemStyle: {
+                color: '#000000',
+                fontWeight: 'bold',
+                fontSize: "15px",
+                textDecoration: 'none',
+                symbolColor: "#000000"
+            },
+            itemHiddenStyle: {
+                color: '#A0A0A0',
+                fontSize: "12px",
+                textDecoration: 'none'
+            },
+            itemCheckboxStyle: {
+                color: '#A0A0A0'
+            },
+            verticalAlign: 'top',
+            align: "left",
+            reversed: "true"
+        },
+        "tooltip": {
+            "valueDecimals": 0,
+            "pointFormat": "{series.name}: {point.y} Eintritte"
+        },
+        "exporting": {
+            allowHTML: true,
+            enabled: true,
+            filename: '2024_06_GroessteThurgauerMuseen_2018_2023',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            }
+        },
+        "highchartsOptions": Highcharts.setOptions({
+            lang: {
+                numericSymbols: null,
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle ein-/ausblenden',
+                hideData: 'Datentabelle ein-/ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                exitFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+            }
+        })
+    });
+});
+</script>
+

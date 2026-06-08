@@ -1,0 +1,159 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts-more.js"></script>
+    <script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/series-label.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/annotations.js"></script>
+</head>
+<center>
+    <div id="2024_01_Arbeitsplatzdichte_2005_2021" style="max-width: 800px; height: 500px"></div>
+</center>
+<script>
+    $(document).ready(function () {
+        var chart = {
+            type: 'line',
+            spacingBottom: 50,
+            //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+        };
+
+        var plotOptions = {
+            line: {
+                lineWidth: 3,
+                connectNulls: true,
+                label: {
+                    connectorAllowed: false
+                },
+                marker: {
+                    enabled: true
+                },
+                events: {
+                    legendItemClick: function () {
+                        return false;
+                    }
+                }
+            }
+        };
+
+        var title = {
+            text: 'Siedlungsfläche pro Einwohner, in Quadratmeter ',
+            style: {
+                fontSize: '15px'
+            },
+            align: 'left'
+        };
+
+        var yAxis = {
+            gridLineWidth: 1,
+            lineWidth: 0,
+            title: {
+                text: ''
+            },
+            min: 0,
+            labels: { //fügt tausender Trennzeichen auf Y-achse hinzu
+                formatter: function () {
+                    return Highcharts.numberFormat((this.value), 0);
+                }
+            }
+        };
+
+        var xAxis = {
+            categories: ["1984", "1985", "1986", "1987", "1988", "1989", "1990","1991","1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999","2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007/08", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016/17", "2018", "2019", "2020", "2021", "2022", "2023"],
+            tickPositions: [0, 12, 23, 31],
+            //categories: ["1984","1996","2007/2008","2016/2017"],
+        };
+
+        var tooltip = {
+            useHTML: true,
+            	formatter: function() {
+            	return '<span style="font-size:11px">' + this.point.category + "<br>" +" Siedlungsfläche pro Einwohner" +  " "    + '</span>: <b>' + Highcharts.numberFormat(this.point.y,1) + " m&sup2";
+            }
+    	};
+
+        var series = [{
+            name: "Siedlungsfläche pro Einwohner",
+            color: '#0355ac',
+            data:[508.4,"","","","","","","","","","","", 487.2,"","","","","","","","","","",506.0,"","","","","","","",479.5]     
+        }];
+
+
+        var legend = {
+            enabled: false,
+            layout: 'horizontal',
+            align: 'center',
+            verticalAlign: 'bottom',
+            padding: 25,
+            symbolPadding: 10,
+            symbolWidth: 25,
+            margin: -20,
+            itemStyle: {
+                fontWeight: 'normal'
+            }
+        };
+
+        var credits = {
+            text: 'Amt für Daten und Statistik Thurgau <br>Datenquelle: Bundesamt für Statistik, Arealstatistik (Stand 11.2018), ESPOP/STATPOP',
+            style: {
+                color: '#999999',
+                cursor: false,
+                fontSize: '10px'
+            },
+            position: {
+                align: 'left',
+                x: 10,
+                y: -25
+            }
+        };
+
+        var exporting = {
+            allowHTML: true,
+            enabled: true,
+            filename: '2024_01_Arbeitsplatzdichte_2005_2021',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            }
+        };
+
+        var highchartsOptions = Highcharts.setOptions({
+            lang: {
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle ein-/ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+            }
+        });
+
+        var json = {};
+        json.chart = chart;
+        json.plotOptions = plotOptions;
+        json.title = title;
+        json.yAxis = yAxis;
+        json.xAxis = xAxis;
+        json.tooltip = tooltip;
+        json.series = series;
+        json.legend = legend;
+        json.credits = credits;
+        json.exporting = exporting;
+        json.highchartsOptions = highchartsOptions;
+
+        $('#2024_01_Arbeitsplatzdichte_2005_2021').highcharts(json);
+    });
+</script>

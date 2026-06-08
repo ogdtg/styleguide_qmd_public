@@ -1,0 +1,223 @@
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts-more.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/dumbbell.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/accessibility.js"></script>
+
+
+<center>
+    <div id="2024_11_Entwicklung_ALQuote_Bezirke" style="max-width: 800px; height: 500px"></div>
+</center>
+
+<script>
+    $(document).ready(function() {
+        var chart = {
+            type: 'dumbbell',
+            spacingBottom: 55,
+            marginBottom: 70,
+            inverted: true,
+            //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+        };
+
+        var accessibility = {
+            point: {
+                valueDescriptionFormat: '{index}. {xDescription}, {point.y}.'
+            }
+        };
+
+        var plotOptions = {
+            series: {
+                connectorWidth: 3.5, // Dicke der Linie
+                marker: {
+                    symbol: 'circle',
+                    radius: 6,
+                    lineWidth: 2,
+                    fillColor: "#f28f1c"
+                },
+                color: '#979797', // Farbe der Linien
+                lowColor: '#0355ac', // Farbe der unteren Punkte
+                highColor: "#f28f1c", // Farbe der oberen Punkte
+                dataLabels: [{
+                    enabled: true,
+                    align: 'left', // Beschriftung linksbündig ausrichten
+                    formatter: function () {
+                        return Highcharts.numberFormat(this.point.high,1);
+                    },
+                    style: {
+                        color: '#f28f1c',
+                        textOutline: 'none',
+                        fontSize: '16px'
+                    },
+                    x: 10 // Horizontaler Abstand für den orangen Punkt
+                }, {
+                    enabled: true,
+                    align: 'left', // Beschriftung linksbündig ausrichten
+                    formatter: function () {
+                        return Highcharts.numberFormat(this.point.low,1);
+                    },
+                    style: {
+                        color: '#0355ac',
+                        textOutline: 'none',
+                        fontSize: '16px'
+                    },
+                    x: -40 // Horizontaler Abstand für den blauen Punkt
+                }]
+            }
+        };
+
+        var legend = {
+            enabled: false
+        };
+
+        var title = {
+            text: 'In allen Bezirken steigen die Arbeitslosenquoten',
+            style: {
+                fontSize: '18px'
+            },
+            align: 'left'
+        };
+
+        var subtitle = {
+            text: 'Arbeitslosenquote in Thurgauer Bezirken, <span style="color: #0355ac; font-weight: bold;">Oktober 2023</span> bis <span style="color: #f28f1c; font-weight: bold;">Oktober 2024',
+            style: {
+                fontSize: '12px'
+            },
+            align: 'left'
+        };
+
+        var yAxis = {
+            title: null,
+            min: 0,
+            max: 11,
+            reversed: false,
+            gridLineWidth: 1,
+            tickInterval: 1,
+            max: 3,
+            opposite: true,
+            labels: { //fügt tausender Trennzeichen auf Y-achse hinzu
+                                formatter: function() {
+                                return Highcharts.numberFormat( (this.value), 1);
+                                }
+                            }
+        };
+
+        var xAxis = {
+            categories: ["Arbon", "Frauenfeld", "Kreuzlingen", "Münchwilen", "Weinfelden"],
+            labels: {
+                rotation: 0
+            },
+            title: {
+                text: ''
+            },
+            lineWidth: 1,
+            opposite: false
+        };
+
+        var tooltip = {
+            useHTML: true,
+            shared: false,
+            formatter: function () {
+                var colorLow = '#0355ac';
+                var colorHigh = '#f28f1c';
+                var difference = this.point.high - this.point.low;
+                var sign = difference > 0 ? '+' : ''; // Pluszeichen für positive Differenzen
+                
+                return '<b>' + this.key + '</b><br/>' +
+                    '<span style="color:' + colorLow + '">Arbeitslosenquote Oktober 2023: ' + Highcharts.numberFormat( (this.point.low), 1) + '</span><br/>' +
+                    '<span style="color:' + colorHigh + '">Arbeitslosenquote Oktober 2024: ' + Highcharts.numberFormat( (this.point.high), 1) + ' </span><br/>' +
+                    '<b>Veränderung: ' + sign + Highcharts.numberFormat( ( difference), 1) + ' Prozentpunkte</b>';
+            }
+        };
+
+
+        var series = [{
+            name: 'Freie Wohnungen', 
+            data: [{
+                low: 2.4,
+                high: 2.6
+            }, {
+                low: 1.8,
+                high: 2.1
+            }, {
+                low: 1.8,
+                high: 2.3
+            }, {
+                low: 1.5,
+                high: 2.0
+            }, {
+                low: 1.5,
+                high: 1.8
+            }]
+        }];
+
+        var credits = {
+            text: 'Erwerbspersonen anhand einer Stichprobe geschätzt <br>Amt für Daten und Statistik Thurgau <br>Datenquelle: Staatssekretariat für Wirtschaft (SECO), Arbeitsmarktstatistik',
+            href: false,
+            style: {
+                color: '#999999',
+                cursor: 'default',
+                fontSize: '10px'
+            },
+            position: {
+                align: 'left',
+                x: 10,
+                y: -35
+            }
+        };
+
+        var exporting = {
+            allowHTML: true,
+            enabled: true,
+            filename: 'Entwicklung_ALQuote_Bezirke',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            }
+        };
+
+        var highchartsOptions = Highcharts.setOptions({
+            lang: {
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle ein-/ausblenden',
+                hideData: 'Datentabelle ein-/ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                numericSymbols: null,
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                 exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+            }
+        });
+
+        var json = {
+            chart: chart,
+            plotOptions: plotOptions,
+            title: title,
+            subtitle: subtitle,
+            xAxis: xAxis,
+            yAxis: yAxis,
+            legend: legend,
+            series: series,
+            credits: credits,
+            exporting: exporting,
+            tooltip: tooltip,
+            accessibility: accessibility,
+            highchartsOptions: highchartsOptions
+        };
+
+        Highcharts.chart('2024_11_Entwicklung_ALQuote_Bezirke', json);
+    });
+</script>

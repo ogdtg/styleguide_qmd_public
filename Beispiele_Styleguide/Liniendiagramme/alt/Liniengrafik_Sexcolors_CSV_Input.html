@@ -1,0 +1,278 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/series-label.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/broken-axis.js"></script>
+</head>
+
+<body>
+    <div id="2024_09_Lebenserwartung_TG_1981_2023" style="max-width: 800px; height: 500px"></div>
+    <pre id="csv_lebenserwartung_tg" style="display:none">
+Jahr,Mann,Frau
+"1980/81",,
+"1981/82",73.1,79.5
+"1982/83",72.8,79.9
+"1983/84",73.2,80.8
+"1984/85",73.9,80.8
+"1985/86",74.5,80.3
+"1986/87",75.3,80.9
+"1987/88",74.8,81.2
+"1988/89",74.2,81.4
+"1989/90",74.5,81.2
+"1990/91",74.8,81.2
+"1991/92",74.4,81.1
+"1992/93",74.6,80.9
+"1993/94",75.3,81.1
+"1994/95",75.4,81.7
+"1995/96",75.5,81.9
+"1996/97",76,82
+"1997/98",76.3,82.2
+"1998/99",76.7,82.4
+"1999/2000",76.9,82.7
+"2000/01",77.2,83.2
+"2001/02",78,83.2
+"2002/03",77.8,83
+"2003/04",77.8,83.2
+"2004/05",78.5,83.5
+"2005/06",78.9,83.9
+"2006/07",79.1,83.9
+"2007/08",79.3,83.5
+"2008/09",79.7,84.1
+"2009/10",80.1,84.4
+"2010/11",80.3,83.8
+"2011/12",80.6,84.2
+"2012/13",80.4,84.3
+"2013/14",80.2,84.7
+"2014/15",80.4,85
+"2015/16",81.4,84.6
+"2016/17",81.5,85.1
+"2017/18",81.4,85.2
+"2018/19",81.7,85.0
+"2019/20",81.1,85.2
+"2020/21",80.7,85.2
+"2021/22",81.2,84.9
+"2022/23",81.6,85.1
+
+</pre>
+
+<script>
+$(document).ready(function() {
+  Highcharts.wrap(Highcharts.Axis.prototype, 'getLinePath', function(proceed, lineWidth) {
+    var axis = this,
+        brokenAxis = axis.brokenAxis,
+        path = proceed.call(this, lineWidth),
+        start = path[0],
+        x = start[1],
+        y = start[2];
+
+        (brokenAxis.breakArray || []).forEach(function(brk) {
+        if (axis.horiz) {
+            x = axis.toPixels(brk.from);
+            path.splice(1, 0,
+            ['L', x - 4, y], // stop
+            ['M', x - 9, y + 5],
+            ['L', x + 1, y - 5], // left slanted line
+            ['M', x - 1, y + 5],
+            ['L', x + 9, y - 5], // higher slanted line
+            ['M', x + 4, y]
+            );
+        } else {
+            y = axis.toPixels(brk.from);
+            path.splice(1, 0,
+            ['L', x, y - 4], // stop
+            ['M', x + 5, y - 9], 
+            ['L', x - 5, y + 1], // lower slanted line
+            ['M', x + 5, y - 1],
+            ['L', x - 5, y + 9], // higher slanted line
+            ['M', x, y + 4]
+            );
+        }
+        });
+        return path;
+    });
+
+	var chart = {
+		type: 'line',
+        marginBottom: 80,
+        /*backgroundColor: '#e6e6e6',*/
+
+	};
+
+
+
+  	var title = {
+                text: 'Lebenserwartung bei Geburt für Männer erreicht 2022/2023 wieder das Vorpandemieniveau',
+                style: {
+                    fontSize: '18px'
+                },
+                align: 'left'
+            };
+
+	var subtitle = {
+                text: 'Lebenserwartung bei Geburt, Kanton Thurgau, 1981/82-2022/23',
+                style: {
+                        fontSize: '12px'},
+                 align: 'left'
+                    };
+
+            
+                        
+    var xAxis = {
+            tickInterval: 10,
+            showFirstLabel: true,
+            labels: {
+            allowOverlap: true,
+            formatter: function() {
+                var label = this.value.toString();
+                var newLabel = label.replace(/-/g, '/');
+                return newLabel
+            },
+            }
+        };
+        
+    var yAxis = {
+                gridLineWidth: 1,
+				lineWidth: 1,
+                lineColor: '#bebebe',
+                title: '',
+                tickInterval: 5,
+                min: 0,
+                max: 90,
+                breaks: [{
+                	from:3,
+                    to: 62
+                }]
+            };
+      
+    var tooltip = {
+                formatter: function() {
+                var label = this.key.toString();
+                var newLabel = label.replace(/-/g, '/');
+                return newLabel + '</br>' + this.series.name + ': ' + '<b>' + this.point.y + '</b> Jahre'
+                }
+            };
+      
+    var legend = {
+                enabled: true,
+                align: 'left',
+                verticalAlign: 'top',
+                layout: 'horizontal',
+                padding: 10,
+                symbolWidth: 25,
+                itemStyle: {
+                        fontWeight: 'bold',
+                        fontSize: "12px"
+                    }
+    };
+
+    var  plotOptions = {
+          	line: {lineWidth: 3,
+        		marker: {
+            		enabled: false
+        			}
+                 },
+            series: {
+                label: {
+                    connectorAllowed: true,
+                    enable: true,
+                }
+            }
+        };
+
+    var series= [{
+            name: 'Mann',
+            color: '#2CA02C',
+        	}, {
+            name: 'Frau',
+            color: '#91308e',
+            marker: {
+            		symbol: 'circle'
+        		} 
+            }
+        ];
+        
+    var data = {
+           csv: document.getElementById('csv_lebenserwartung_tg').innerHTML
+                    };
+                    
+    var credits = {
+    			text: "Dienststelle für Statistik Kanton Thurgau <br>Datenquelle: Bundesamt für Statistik, Zweijährige Sterbetafeln",
+    			href: false,
+                style: {
+                    cursor: false,
+                    fontSize:'10px'
+                },
+    			position: {
+      				align: 'left',
+      				x: 10,
+      				y: -30
+    			}
+  			};
+
+    var exporting = {
+            	allowHTML: true,
+            	enabled: true,
+                filename:'2024_09_Lebenserwartung_TG_1981_2023',
+            	buttons: {
+                	contextButton: {
+                        menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                    }
+            	} 
+            };
+
+	var lang = {
+            	contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPDF: 'Download PDF Dokument',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                viewData: 'Datentabelle ein-/ausblenden',
+		        hideData: 'Datentabelle ein-/ausblenden',
+                printChart: 'Bild drucken',
+                numericSymbols: null,
+                decimalPoint: '.',
+                thousandsSep: "'",
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+            };
+
+     var highchartsOptions = Highcharts.setOptions ({
+     			lang: {
+        			months: ['Januar', 'Februar', 'M?rz', 'April', 'Mai', 'Juni', 'Juli',
+                    'August', 'September', 'Oktober', 'November', 'Dezember'],
+                    shortMonths:['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug',
+                    'Sep', 'Okt', 'Nov', 'Dez'],
+
+            	}
+       	});
+       
+              
+        var json = {};
+        json.title = title;
+        json.subtitle = subtitle;
+        json.chart = chart;
+        json.credits= credits;
+        json.xAxis = xAxis;
+        json.yAxis = yAxis;
+        json.tooltip = tooltip;
+        json.legend = legend;
+        json.plotOptions = plotOptions;
+        json.series = series;
+        json.data =data;
+        json.exporting = exporting;
+        json.lang = lang;
+        json.highchartsOptions = highchartsOptions;
+
+$('#2024_09_Lebenserwartung_TG_1981_2023').highcharts(json);
+        
+    });
+</script>
+
+
+
+	

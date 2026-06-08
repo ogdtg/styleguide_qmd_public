@@ -1,0 +1,482 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/annotations.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/series-label.js"></script>
+</head>
+<center>
+    <div id="2024_06_Gemeindesteuerfuss_Scatter_2014_2024_neu_labels" style="max-width: 800px; height: 750px"></div>
+</center>
+<script>
+
+    const data = [
+        { name: 'Arbon', x: 72, y: -4 },
+        { name: 'Dozwil', x: 39, y: -8 },
+        { name: 'Egnach', x: 55, y: -2 },
+        { name: 'Hefenhofen', x: 66, y: 0 },
+        { name: 'Horn', x: 34, y: 2 },
+        { name: 'Kesswil', x: 45, y: -5 },
+        { name: 'Roggwil', x: 44, y: -8 },
+        { name: 'Romanshorn', x: 70, y: -2 },
+        { name: 'Salmsach', x: 59, y: -10 },
+        { name: 'Sommeri', x: 55, y: -4 },
+        { name: 'Uttwil', x: 48, y: 0 },
+        { name: 'Amriswil', x: 63, y: 0 },
+        { name: 'Bischofszell', x: 68, y: -2 },
+        { name: 'Erlen', x: 52, y: -3 },
+        { name: 'Hauptwil-Gottshaus', x: 55, y: -11 },
+        { name: 'Hohentannen', x: 50, y: -14 },
+        { name: 'Kradolf-Schönenberg', x: 55, y: -4 },
+        { name: 'Sulgen', x: 50, y: 0 },
+        { name: 'Zihlschlacht-Sitterdorf', x: 65, y: 10 },
+        { name: 'Basadingen-Schlattingen', x: 50, y: 1 },
+        { name: 'Diessenhofen', x: 47, y: 0 },
+        { name: 'Schlatt', x: 48, y: -2 },
+        { name: 'Aadorf', x: 61, y: 6 },
+        { name: 'Felben-Wellhausen', x: 50, y: -8 },
+        { name: 'Frauenfeld', x: 62, y: 2 },
+        { name: 'Gachnang', x: 42, y: 0 },
+        { name: 'Hüttlingen', x: 60, y: 6 },
+        { name: 'Matzingen', x: 56, y: -5 },
+        { name: 'Neunforn', x: 39, y: -7 },
+        { name: 'Stettfurt', x: 48, y: -4 },
+        { name: 'Thundorf', x: 52, y: -5 },
+        { name: 'Uesslingen-Buch', x: 57, y: -3 },
+        { name: 'Warth-Weiningen', x: 30, y: -5 },
+        { name: 'Altnau', x: 53, y: -6 },
+        { name: 'Bottighofen', x: 34, y: -5 },
+        { name: 'Ermatingen', x: 40, y: 0 },
+        { name: 'Gottlieben', x: 47, y: 7 },
+        { name: 'Güttingen', x: 54, y: -6 },
+        { name: 'Kemmental', x: 58, y: 0 },
+        { name: 'Kreuzlingen', x: 64, y: -6 },
+        { name: 'Langrickenbach', x: 60, y: -8 },
+        { name: 'Lengwil', x: 54, y: -9 },
+        { name: 'Münsterlingen', x: 37, y: -4 },
+        { name: 'Tägerwilen', x: 33, y: -4 },
+        { name: 'Wäldi', x: 52, y: -3 },
+        { name: 'Affeltrangen', x: 51, y: 5 },
+        { name: 'Bettwiesen', x: 47, y: 4 },
+        { name: 'Bichelsee-Balterswil', x: 54, y: 10 },
+        { name: 'Braunau', x: 49, y: 0 },
+        { name: 'Eschlikon', x: 48, y: -2 },
+        { name: 'Fischingen', x: 60, y: -8 },
+        { name: 'Lommis', x: 42, y: -7 },
+        { name: 'Münchwilen', x: 58, y: 1 },
+        { name: 'Rickenbach', x: 51, y: 5 },
+        { name: 'Schönholzerswilen', x: 58, y: 8 },
+        { name: 'Sirnach', x: 52, y: 2 },
+        { name: 'Tobel-Tägerschen', x: 55, y: 5 },
+        { name: 'Wängi', x: 49, y: 2 },
+        { name: 'Wilen', x: 42, y: -4 },
+        { name: 'Wuppenau', x: 53, y: -5 },
+        { name: 'Berlingen', x: 50, y: -3 },
+        { name: 'Eschenz', x: 49, y: -5 },
+        { name: 'Herdern', x: 54, y: -9 },
+        { name: 'Homburg', x: 50, y: -14 },
+        { name: 'Hüttwilen', x: 48, y: -2 },
+        { name: 'Mammern', x: 47, y: 7 },
+        { name: 'Müllheim', x: 48, y: -7 },
+        { name: 'Pfyn', x: 63, y: -10 },
+        { name: 'Raperswilen', x: 63, y: -12 },
+        { name: 'Salenstein', x: 44, y: 0 },
+        { name: 'Steckborn', x: 50, y: -16 },
+        { name: 'Wagenhausen', x: 56, y: 2 },
+        { name: 'Amlikon-Bissegg', x: 65, y: -5 },
+        { name: 'Berg', x: 42, y: -3 },
+        { name: 'Birwinken', x: 57, y: -8 },
+        { name: 'Bürglen', x: 52, y: -14 },
+        { name: 'Bussnang', x: 47, y: -3 },
+        { name: 'Märstetten', x: 55, y: -4 },
+        { name: 'Weinfelden', x: 55, y: -10 },
+        { name: 'Wigoltingen', x: 59, y: -6 }
+
+
+    ];
+
+    const series1 = data.filter(point => point.x < 55.7 && point.y > 0);  // Tiefer Steuerfuss / Höher als vor 10 Jahren
+    const series2 = data.filter(point => point.x < 55.7 && point.y <= 0); // Tiefer Steuerfuss / Tiefer als vor 10 Jahren
+    const series3 = data.filter(point => point.x > 55.7 && point.y > 0);  // Hoher Steuerfuss / Höher als vor 10 Jahren
+    const series4 = data.filter(point => point.x > 55.7 && point.y <= 0); // Hoher Steuerfuss / Tiefer als vor 10 Jahren
+
+
+    $(document).ready(function () {
+        var chart = {
+            type: 'scatter',
+            zoomType: 'xy',
+            spacingBottom: 65,
+            marginLeft: 30
+        };
+        var title = {
+            text: 'Gemeindesteuerfüsse sind über die letzten 10 Jahre gesunken',
+            style: {
+                fontSize: '18px'
+            },
+            align: 'left'
+        };
+
+
+        var subtitle = {
+            text: 'Steuerfüsse der Politischen Gemeinden und Veränderung in den letzten 10 Jahren, Kanton Thurgau, 2024, in Prozent/Prozentpunkten',
+            style: {
+                fontSize: '12px'
+            },
+            align: 'left'
+        };
+
+        var annotations = [{
+            labelOptions: {
+                backgroundColor: 'transparent',
+                verticalAlign: 'top',
+                borderColor: 'transparent',
+                style: {
+                    fontSize: '10px',
+                    fontWeight: 'normal',
+                    color: '#7689a1'
+                }
+            },
+            labels: [{
+                text: "Tiefer Steuerfuss /<br>Höher als vor 10 Jahren",
+                point: {
+                    xAxis: 0,
+                    yAxis: 0,
+                    x: 10,
+                    y: 2
+                },
+            }]
+        }, {
+            labelOptions: {
+                backgroundColor: 'transparent',
+                verticalAlign: 'top',
+                borderColor: 'transparent',
+                style: {
+                    fontSize: '10px',
+                    fontWeight: 'normal',
+                    color: '#175582'
+                }
+            },
+            labels: [{
+                text: "Tiefer Steuerfuss /<br>Tiefer als vor 10 Jahren",
+                point: {
+                    xAxis: 0,
+                    yAxis: 0,
+                    x: 10,
+                    y: -2
+                },
+
+
+            }]
+        }, {
+            labelOptions: {
+                backgroundColor: 'transparent',
+                verticalAlign: 'top',
+                borderColor: 'transparent',
+                style: {
+                    fontSize: '10px',
+                    fontWeight: 'normal',
+                    color: '#c48741'
+                }
+            },
+            labels: [{
+                text: "Hoher Steuerfuss /<br>Höher als vor 10 Jahren",
+                point: {
+                    xAxis: 0,
+                    yAxis: 0,
+                    x: 85,
+                    y: 2
+                },
+
+
+            }]
+        }, {
+            labelOptions: {
+                backgroundColor: 'transparent',
+                verticalAlign: 'top',
+                borderColor: 'transparent',
+                style: {
+                    fontSize: '10px',
+                    fontWeight: 'normal',
+                    color: '#c7a381'
+                }
+            },
+            labels: [{
+                text: "Hoher Steuerfuss /<br>Tiefer als vor 10 Jahren",
+                point: {
+                    xAxis: 0,
+                    yAxis: 0,
+                    x: 85,
+                    y: -2
+                }
+
+
+            }]
+        }];
+
+        var plotOptions = {
+            scatter: {
+                opacity: 0.8,
+                marker: {
+                    symbol: 'square',
+                    //radius: 20,
+                    lineWidth: 1,
+
+                    states: {
+                        hover: {
+                            enabled: true,
+                            lineColor: 'rgb(100,100,100)'
+                        }
+                    }
+                },
+                states: {
+                    hover: {
+                        marker: {
+                            enabled: false
+                        }
+                    }
+                },
+                tooltip: {
+                    headerFormat: '',
+                    pointFormat: '<b>{point.name}</b> <br> {series.name}<br> Gemeindesteuerfuss: {point.x} %<br>Veränderung ggü. 2014: {point.y} Prozentpunkte'
+                }
+            }
+        };
+
+        var xAxis = {
+            title: {
+                text: "<b>Gemeindesteuerfuss 2024, in %",
+                align: 'high', // Position the label at the top
+                rotation: 0, // Rotate the label (0 for horizontal)
+                offset: -20, // Move the title to the right of the maximum value
+                y: 0,
+                x: 0
+            },
+            min: 10,
+            max: 90,
+            lineWidth: 1,
+            tickLenght: 0,
+            tickColor: "transparent",
+            gridLineWidth: 0.5
+        };
+
+        var yAxis = {
+            gridLineWidth: 0.5,
+            lineWidth: 1,
+            gridLineColor: "#ccd6eb",
+            title: {
+                text: "<b>Veränderung gegenüber<br>vor 10 Jahren, in Prozentpunkten",
+                align: 'high', // Position the label at the top
+                textAlign: "left",
+                rotation: 0, // Rotate the label (0 for horizontal)
+                offset: -25, // Move the title to the right of the maximum value
+                y: 15,
+            },
+            min: -25,
+            tickIntervall: 5,
+            max: 20
+        };
+
+
+
+        var series = [
+            {
+                name: 'Tiefer Steuerfuss / Höher als vor 10 Jahren',
+                data: series1,
+                color: '#93abc9',
+                marker: {
+                    lineColor: "#7689a1"
+                },
+                dataLabels: {
+                enabled: true,
+                formatter: function() {
+                if ( this.x < 40 ) {
+                    return this.point.name;
+                }
+                return ''; 
+            }
+        }
+            },
+            {
+                name: 'Tiefer Steuerfuss / Tiefer als vor 10 Jahren',
+                data: series2,
+                color: '#1d6aa2',
+                marker: {
+                    lineColor: "#175582"
+                },
+                dataLabels: {
+                enabled: true,
+                formatter: function() {
+                if (this.y < -14 ||  this.x < 34) {
+                    return this.point.name;
+                }
+                return ''; 
+            }
+        }
+            },
+            {
+                name: 'Hoher Steuerfuss / Höher als vor 10 Jahren',
+                data: series3,
+                color: '#f5a951',
+                marker: {
+                    lineColor: "#c48741"
+                },
+                dataLabels: {
+                enabled: true,
+                formatter: function() {
+                if ( this.y > 8 || this.x > 60 ) {
+                    return this.point.name;
+                }
+                return ''; 
+            }
+        }
+            },
+            {
+                name: 'Hoher Steuerfuss / Tiefer als vor 10 Jahren',
+                data: series4,
+                color: '#f9cca1',
+                marker: {
+                    lineColor: "#c7a381"
+                },
+                dataLabels: {
+                enabled: true,
+                formatter: function() {
+                if (this.y < -10 || this.x > 64
+                ) {
+                    return this.point.name;
+                }
+                return ''; 
+            }
+        }
+            },
+            {
+            type: 'line',
+            color: '#727272',
+            lineWidth: 2,
+            name: 'Durchschnittlicher<br>Gemeindesteuerfuss',
+            label: {
+                enabled: true,
+                style: {
+                    color: '#727272',
+                    fontSize: "10px"
+                }
+            },
+            data: [
+                [55.7, -25],
+                [55.7, 20]
+            ],
+            marker: {
+                enabled: false,
+                symbol: 'circle'
+            },
+            tooltip: {
+                headerFormat: '<b>Kantonsmittel<br>',
+                pointFormat: 'Durchschnittlicher Gemeindesteuerfuss: 55.7 %'
+            }
+        }, {
+            type: 'line',
+            color: '#727272',
+            label: {
+                enabled: false
+            },
+            lineWidth: 2,
+            name: 'Keine Veränderung gegenüber <br>vor 10 Jahren',
+            data: [
+                [0, 0],
+                [100, 0]
+            ],
+            marker: {
+                enabled: false,
+                symbol: 'circle'
+            },
+            tooltip: {
+                headerFormat: '',
+                pointFormat: 'Keine Veränderung gegenüber vor 10 Jahren'
+            }
+        }
+        ];
+
+        var legend = {
+            enabled: false,
+            layout: 'horizontal',
+            align: 'center',
+            verticalAlign: 'bottom',
+            padding: 25,
+            symbolPadding: 10,
+            symbolWidth: 25,
+            margin: -10,
+            itemStyle: {
+                fontWeight: 'normal'
+            }
+        };
+
+        var credits = {
+            text: '<span style="font-size: 12px; font-weight: bold; color: #1d6aa2">Hinweis: Markieren Sie den gewünschten Bereich mit der Maus, um den Ausschnitt </span><br><span style="font-size: 12px; font-weight: bold; color: #1d6aa2">zu vergrössern.</span><br>Amt für Daten und Statistik Thurgau <br>Datenquelle: Steuerverwaltung Thurgau',
+            href: false,
+            style: {
+                color: '#999999',
+                cursor: false,
+                fontSize: '10px'
+            },
+            position: {
+                align: 'left',
+                x: 10,
+                y: -45
+            }
+        };
+        var exporting = {
+            allowHTML: true,
+            enabled: true,
+            filename: '2024_06_Gemeindesteuerfuss_Scatter_2014_2024_neu_labels',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            },
+
+        };
+
+        var highchartsOptions = Highcharts.setOptions({
+            lang: {
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle ein-/ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                numericSymbols: null,
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                exitFullscreen: 'Im Vollbildmodus ein-/ausblenden' 
+            }
+        });
+
+        var json = {};
+        json.chart = chart;
+        json.title = title;
+        json.plotOptions = plotOptions;
+        json.annotations = annotations;
+        json.subtitle = subtitle;
+        json.yAxis = yAxis;
+        json.xAxis = xAxis;
+        json.series = series;
+        json.legend = legend;
+        json.credits = credits;
+        json.exporting = exporting;
+        json.highchartsOptions = highchartsOptions;
+
+
+        $('#2024_06_Gemeindesteuerfuss_Scatter_2014_2024_neu_labels').highcharts(json);
+    });
+
+</script>

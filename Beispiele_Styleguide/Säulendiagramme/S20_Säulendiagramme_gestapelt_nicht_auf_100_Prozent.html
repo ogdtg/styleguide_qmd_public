@@ -1,0 +1,239 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/series-label.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+</head>
+
+<div class="box">
+    <center>
+        <div id="2024_08_Statuswechsel" style="height: 650px; max-width: 800px;"></div>
+
+        <pre id="csv_Statuswechsel" style="display:none">
+        Jahr, "Schutzbedüftige (Ausweis S)", "Personen im Asylprozess (Ausweis F und N)", "B-Aufenthalter oder L-Kurzaufenthalter >= 12 Mte.", "Andere, ohne Angabe"
+        2015, 0, 205, 713, 12
+        2016, 0, 507, 611, 9
+        2017, 0, 172, 560, 8
+        2018, 0, 55, 602, 15
+        2019, 0, 87, 694, 13
+        2020, 0, 80, 661, 12
+        2021, 0, 48, 635, 15
+        2022, 3, 148, 692, 7
+        2023, 1486, 424, 821, 14
+        </pre>
+    </center>
+</div>
+
+<script>
+$(document).ready(function() {
+    var chart = {
+        type: 'column',
+        spacingBottom: 60,
+        zoomType: 'x',
+        backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+    };
+
+    var plotOptions = {
+        column: {
+            stacking: 'normal',
+            borderWidth: 2,
+            borderRadius: 1,
+            pointWidth: 35,
+            dataLabels: {
+                enabled: true,
+                formatter: function () {
+                // Zeige nur Beschriftungen an, wenn der Wert größer als 100 ist
+                if (this.y > 90) {
+                    return Highcharts.numberFormat( (this.y), 0);
+                } else {
+                    return null; 
+                }
+            },
+                style: {
+                    textOutline: 'none',// Entfernt den Textumriss
+                    fontSize: '12px' 
+                }
+            },
+            events: {
+                legendItemClick: function () {
+                    return false;
+                }
+            }}
+        }
+    ;
+
+    var title = {
+        text: 'Viele Wechsel von der nichtständigen zur ständigen<br>Wohnbevölkerung im Jahr 2023',
+        style: {
+            fontSize: '18px'
+        },
+        align: 'left'
+    };
+
+    var subtitle = {
+        text: 'Anzahl Übertritte von der nichtständigen in die ständige Wohnbevölkerung nach Aufenthaltskategorie, Kanton Thurgau, 2015-2023, in Personen',
+        style: {
+            fontSize: '12px'
+        },
+        align: 'left'
+    };
+
+    var xAxis = {
+        showFirstLabel: true,
+        tickColor: '#ffffff',
+        tickInterval: 1,
+        categories: ['2015','2016','2017','2018','2019','2020','2021','2022','2023'],
+        plotLines: [
+            {
+                color: '#e6e6e6',
+                width: 1,
+                dashStyle: 'dash',
+                value: 5
+            },
+            {
+                color: '#e6e6e6',
+                width: 1,
+                dashStyle: 'dash',
+                value: 23
+            }
+        ]
+    };
+
+    var yAxis = {
+        lineWidth: 0,
+        gridLineWidth: 1,
+        title: '',
+        min: 0,
+        tickInterval: 500,
+        labels: {
+            formatter: function() {
+                return Highcharts.numberFormat( (this.value), 0);
+            }
+        }
+    };
+
+    var tooltip = {
+        formatter: function() {
+            return '<b>'+ this.series.name +'</b><br/>'+ this.point.category +': '+ Highcharts.numberFormat( (this.y), 0) +' Personen';
+        }
+    };
+
+    var series = [
+        {
+            name: 'Schutzbedüftige',
+            color: '#F5A951',
+            borderColor: "#c48741",
+            visible: true,
+            index:1
+        },
+        {
+            name: 'Personen im Asylprozess (Ausweise F und N)',
+            color: '#ADD9A1',
+            borderColor: "#8aae81",
+            visible: true,
+            index:2
+        },
+        {
+            name: 'B-Aufenthalter oder Kurzaufenthalter >= 12 Mte.',
+            color: '#1D6AA2',
+            borderColor: "#175582",
+            visible: true,
+            index:3
+        },
+        {
+            name: 'Andere, ohne Angabe',
+            color: '#bebebe',
+            borderColor: "#989898",
+            visible: true,
+            index:0
+        }
+    ];
+
+    var data = {
+        csv: document.getElementById('csv_Statuswechsel').innerHTML
+    };
+
+    var legend = {
+            reversed: false,
+            layout: 'horizontal', // Horizontale Anordnung der Legende
+            align: 'left', // Linksbündige Ausrichtung der Legende
+            verticalAlign: 'top', // Legende oberhalb des Diagramms
+            y: 0, // Abstand der Legende vom oberen Rand (verringert)
+            symbolHeight: 17, // Höhe der Legenden-Symbole
+            symbolWidth: 17, // Breite der Legenden-Symbole
+            symbolRadius: 0, // Eckenradius der Legenden-Symbole (0 für eckig)
+            itemStyle: {
+                fontSize: '11.5px',
+                fontWeight: 'bold'
+            }
+        };
+
+    var credits = {
+        text: 'Amt für Daten und Statistik Thurgau <br>Datenquelle: Bundesamt für Statistik, STATPOP',
+        href: false,
+        position: {
+            align: 'left',
+            x: 10,
+            y: -20
+        }
+    };
+
+    var exporting = {
+        allowHTML: true,
+        enabled: true,
+        filename: '2024_08_Statuswechsel',
+        buttons: {
+            contextButton: {
+                menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+            }
+        }
+    };
+
+    var lang = {
+        contextButtonTitle: 'Drucken, Download, Export',
+        downloadJPEG: 'Download JPEG Bild',
+        downloadPDF: 'Download PDF Dokument',
+        downloadPNG: 'Download PNG Bild',
+        downloadSVG: 'Download SVG Vektor Bild',
+        downloadXLS: 'Download XLS',
+        viewData: 'Datentabelle ein-/ausblenden',
+        hideData: 'Datentabelle ein-/ausblenden',
+        printChart: 'Bild drucken',
+        numericSymbols: null,
+        viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+        exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+
+    };
+
+    Highcharts.setOptions({
+        lang: {
+            decimalPoint: '.',
+            thousandsSep: "'",
+            months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+            shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
+        }
+    });
+
+    var json = {
+        title: title,
+        subtitle: subtitle,
+        chart: chart,
+        credits: credits,
+        xAxis: xAxis,
+        yAxis: yAxis,
+        tooltip: tooltip,
+        legend: legend,
+        plotOptions: plotOptions,
+        series: series,
+        data: data,
+        exporting: exporting,
+        lang: lang
+    };
+
+    $('#2024_08_Statuswechsel').highcharts(json);
+});
+</script>

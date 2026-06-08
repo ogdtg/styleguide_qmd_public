@@ -1,0 +1,246 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts-more.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/series-label.js"></script>
+</head>
+<center>
+    <div id="2024_10_Bruttolohn_Geschlecht_Alter_2022" style="max-width: 800px; height: 500px"></div>
+</center>
+<script>
+    $(document).ready(function() {
+        var chart = {
+            type: 'line',
+            spacingBottom: 80,
+            zoomType: 'xy',
+            //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+        };
+
+        var plotOptions = {
+            line: {
+                lineWidth: 3,
+                label: {
+                    connectorAllowed: false
+                },
+                marker: {
+                    enabled: false
+                },
+                events: {
+                    legendItemClick: function() {
+                        return false;
+                    }
+                }
+            }
+        };
+
+        var title = {
+            text: 'Lohnschere zwischen Frauen und Männern öffnet sich<br>nach dem 30. Lebensjahr',
+            style: {
+                fontSize: '18px'
+            },
+            align: 'left'
+        };
+
+        var subtitle = {
+            text: 'Monatlicher Bruttolohn (Median) in der Privatwirtschaft nach Geschlecht und Alter (in Jahren), Kanton Thurgau, 2022, in Franken',
+            style: {
+                fontSize: '12px'
+            },
+            align: 'left'
+        };
+
+        var yAxis = {
+            gridLineWidth: 1,
+            lineWidth: 0,
+            min: 0,
+            title: '',
+            labels: { //fügt tausender Trennzeichen auf Y-achse hinzu
+                    formatter: function() {
+                    return Highcharts.numberFormat( (this.value), 0);
+                    }
+                }
+        };
+
+        var xAxis = {
+            labels: {
+                groupedOptions: [{
+                    style: {
+                        color: 'black'
+                    },
+                    x: 270,
+                    width: 10,
+                    rotation: 0,
+                    align: 'right'
+                }],
+                style: {
+                    width: 100
+                }
+            },
+            align: 'left',
+            tickColor: '#ffffff',
+            categories: ['20-24', '25-29', '30-34', '35-39', '40-44', '45-49', '50-54', '55-59', '60-64/<br>65']
+        };
+
+        var series = [{
+            name: 'Männer',
+            color: "#449a58",
+            index: 1,
+            data: [4961, 5663, 6161, 6508, 6659, 7021, 6934, 7258, 7238],
+            marker: {
+                symbol: 'circle'
+            },
+            tooltip: {
+                pointFormat: '<span style="font-weight: bold; color: {series.color}">{series.name}</span>: <b>{point.y} Franken</b> '
+            }
+        }, {
+            name: '95%-VI Männer',
+            type: 'arearange',
+            color: '#77cd8b',
+            fillOpacity: 0.3,
+            index: 2,
+            data: [
+                [4861, 5065],
+                [5562, 5728],
+                [5984, 6284],
+                [6320, 6685],
+                [6553, 6884],
+                [6771, 7249],
+                [6831, 7177],
+                [7073, 7484],
+                [7041, 7367]
+            ],
+            marker: {
+                symbol: 'circle',
+                enabled: false
+            },
+            showInLegend: false,
+            tooltip: {
+                pointFormat: '(95%-VI: {point.low}-{point.high} Franken)<br/>'
+            }
+        }, {
+            name: 'Frauen',
+            color: '#680C64',
+            index: 3,
+            data: [4640, 5383, 5771, 5716, 5704, 5660, 5929, 5750, 5912],
+            marker: {
+                symbol: 'circle'
+            },
+            tooltip: {
+                pointFormat: '<span style="font-weight: bold; color: {series.color}">{series.name}</span>: <b>{point.y} Franken</b> '
+            }
+        }, {
+            name: '95%-VI Frauen',
+            type: 'arearange',
+            color: '#a46da2',
+            fillOpacity: 0.3,
+            index: 4,
+            data: [
+                [4556, 4721],
+                [5202, 5539],
+                [5581, 5926],
+                [5585, 5881],
+                [5540, 5938],
+                [5421, 5785],
+                [5765, 6129],
+                [5559, 5945],
+                [5756, 6155]
+            ],
+            marker: {
+                symbol: 'circle',
+                enabled: false
+            },
+            showInLegend: false,
+            tooltip: {
+                pointFormat: '(95%-VI: {point.low}-{point.high} Franken)<br/>'
+            }
+        }];
+
+        var tooltip = {
+            shared: true
+        };
+
+        var legend = {
+                enabled: true,
+                align: 'left',
+                verticalAlign: 'top',
+                layout: 'horizontal',
+                padding: 10,
+                symbolWidth: 25,
+                itemStyle: {
+                        fontWeight: 'bold',
+                        fontSize: "12px"
+                    }
+        };
+
+        var credits = {
+            text: 'Das Vertrauensintervall VI (heller Bereich um die Linie) gibt den Bereich an, in welchem sich der Wert mit<br> einer 95 %-igen Wahrscheinlichkeit befindet.<br>Amt für Daten und Statistik Thurgau <br>Datenquelle: Bundesamt für Statistik, Lohnstrukturerhebung 2022',
+            href: false,
+            style: {
+                color: '#999999',
+                cursor: false,
+                fontSize: '10px'
+            },
+            position: {
+                align: 'left',
+                x: 10,
+                y: -45
+            }
+        };
+
+        var exporting = {
+            allowHTML: true,
+            enabled: true,
+            filename: '2024_10_Bruttolohn_Geschlecht_Alter_2022',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            }
+        };
+
+        var highchartsOptions = Highcharts.setOptions({
+            lang: {
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle ein-/ausblenden',
+                hideData: 'Datentabelle ein-/ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                numericSymbols: null, //otherwise by default ['k', 'M', 'G', 'T', 'P', 'E']
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+            }
+        });
+
+
+        var json = {};
+        json.chart = chart;
+        json.plotOptions = plotOptions;
+        json.title = title;
+        json.subtitle = subtitle;
+        json.yAxis = yAxis;
+        json.xAxis = xAxis;
+        json.tooltip = tooltip;
+        json.series = series;
+        json.legend = legend;
+        json.credits = credits;
+        json.exporting = exporting;
+        json.highchartsOptions = highchartsOptions;
+
+        $('#2024_10_Bruttolohn_Geschlecht_Alter_2022').highcharts(json);
+    });
+</script>

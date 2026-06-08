@@ -1,0 +1,225 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+
+</head>
+<center>
+    <div id="2023_4_Klima" style="max-width: 800px; height: 500px"></div>
+</center>
+<script>
+    const data = [
+        { y: -1.3, x: 1971 },
+        { y: -1.6, x: 1972 },
+        { y: -1.4, x: 1973 },
+        { y: -0.5, x: 1974 },
+        { y: -0.9, x: 1975 },
+        { y: -1.0, x: 1976 },
+        { y: -0.5, x: 1977 },
+        { y: -1.6, x: 1978 },
+        { y: -0.9, x: 1979 },
+        { y: -1.4, x: 1980 },
+        { y: -0.7, x: 1981 },
+        { y: -0.2, x: 1982 },
+        { y: 0.1, x: 1983 },
+        { y: -1.0, x: 1984 },
+        { y: -1.2, x: 1985 },
+        { y: -1.0, x: 1986 },
+        { y: -1.1, x: 1987 },
+        { y: 0.2, x: 1988 },
+        { y: 0.1, x: 1989 },
+        { y: 0.4, x: 1990 },
+        { y: -0.7, x: 1991 },
+        { y: 0.2, x: 1992 },
+        { y: -0.2, x: 1993 },
+        { y: 1.2, x: 1994 },
+        { y: 0.0, x: 1995 },
+        { y: -1.2, x: 1996 },
+        { y: 0.0, x: 1997 },
+        { y: 0.1, x: 1998 },
+        { y: 0.0, x: 1999 },
+        { y: 0.9, x: 2000 },
+        { y: 0.2, x: 2001 },
+        { y: 0.7, x: 2002 },
+        { y: 0.4, x: 2003 },
+        { y: 0.1, x: 2004 },
+        { y: 0.0, x: 2005 },
+        { y: 0.5, x: 2006 },
+        { y: 0.7, x: 2007 },
+        { y: 0.3, x: 2008 },
+        { y: 0.6, x: 2009 },
+        { y: -0.4, x: 2010 },
+        { y: 0.9, x: 2011 },
+        { y: 0.4, x: 2012 },
+        { y: -0.2, x: 2013 },
+        { y: 1.3, x: 2014 },
+        { y: 1.1, x: 2015 },
+        { y: 0.6, x: 2016 },
+        { y: 0.9, x: 2017 },
+        { y: 1.8, x: 2018 },
+        { y: 1.2, x: 2019 },
+        { y: 1.5, x: 2020 },
+        { y: 0.4, x: 2021 },
+        { y: 2.0, x: 2022 }
+    ];
+
+
+    const series1 = data.filter(point => point.y >= 0); //positive Werte
+    const series2 = data.filter(point => point.y < 0);  //negative Werte
+
+
+    $(document).ready(function () {
+        var chart = {
+            type: 'column',
+            spacingBottom: 40,
+            //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+        };
+
+        var plotOptions = {
+            column: {
+                stacking: 'normal',
+                borderWidth: 2,
+                borderRadius: 1,
+                //pointWidth: 45
+            }
+        };
+
+        var title = {
+            text: 'Abweichung der Jahresmitteltemperatur von der Normperiode<br>1981 bis 2010 (Zeitraum der Messwerte: 1971-2022),<br>in Grad Celsius',
+            style: {
+                fontSize: '14px'
+            },
+            align: 'left'
+        };
+
+
+
+        var yAxis = {
+            gridLineWidth: 1,
+            lineWidth: 0,
+            title: {
+                text: ''
+            },
+            formatter: function () {
+                return Highcharts.numberFormat((this.value), 0);
+            }
+        };
+
+        var xAxis = {
+            type: 'linear',
+            tickPositions: [1971, 1980, 1990, 2000, 2010,2022],
+            tickLength: 0
+        };
+
+
+
+        var tooltip = {
+            formatter: function () {
+                return '<span style="font-size:11px">' + this.point.category + '</span>: <br>' + this.series.name + '</span> <b>' + this.point.y.toFixed(1) + ' Grad Celsius</b><br/>';
+            }
+        };
+
+        var series = [
+            {
+                name: 'Vorjahresveränderung',
+                data: series1, //postive Serie
+                color: '#c4003d',
+                borderColor: "#862a47",
+                dataLabels: {
+                    enabled: false
+                }
+            },
+            {
+                name: 'Vorjahresveränderung',
+                data: series2, //negative Serie
+                color: '#1d6aa2',
+                borderColor: "#175582",
+                dataLabels: {
+                    enabled: false,
+                }
+            },
+        ];
+
+        var legend = {
+            enabled: false,
+            layout: 'horizontal',
+            align: 'center',
+            verticalAlign: 'bottom',
+            padding: 25,
+            symbolPadding: 10,
+            symbolWidth: 25,
+            margin: -10,
+            itemStyle: {
+                fontWeight: 'normal'
+            },
+            reversed: true
+        };
+
+        var credits = {
+            text: 'Amt für Daten und Statistik Thurgau <br>Datenquelle: Bundesamt für Meteorologie und Klimatologie MeteoSchweiz',
+            href: false,
+            style: {
+                color: '#999999',
+                cursor: false,
+                fontSize: '10px'
+            },
+            position: {
+                align: 'left',
+                x: 10,
+                y: -20
+            }
+        };
+        var exporting = {
+            allowHTML: true,
+            enabled: true,
+            filename: '2023_4_Klima',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            },
+        };
+
+        var highchartsOptions = Highcharts.setOptions({
+            lang: {
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle ein-/ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                numericSymbols: null,
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+
+            }
+        });
+
+        var json = {};
+        json.chart = chart;
+        json.plotOptions = plotOptions;
+        json.title = title;
+        json.yAxis = yAxis;
+        json.xAxis = xAxis;
+        json.tooltip = tooltip;
+        json.series = series;
+        json.legend = legend;
+        json.credits = credits;
+        json.exporting = exporting;
+        json.highchartsOptions = highchartsOptions;
+
+        $('#2023_4_Klima').highcharts(json);
+    });
+</script>

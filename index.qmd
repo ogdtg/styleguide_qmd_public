@@ -1,0 +1,990 @@
+---
+title: "Design Styleguide"
+# author: "Amt für Daten und Statistik"
+# date: " `r format(Sys.Date(), '%d.%m.%Y')`"
+format: 
+  html:
+    anchor-sections: true
+    page-layout: full
+    theme: cosmo
+    css: style.css
+    toc: true
+    toc-depth: 2
+    raw-html: true
+custom-callout:
+  color:
+    icon-symbol: "🎨"
+    color: "#327a1e"
+    collapse: true
+  example:
+    icon-symbol: "📈"
+    color: "#fde303"
+    collapse: true
+filters:
+- custom-callout
+- remove-callout-numbers.lua
+editor: visual
+lang: de
+execute: 
+  echo: false
+number-sections: true
+crossref:
+  chapters: true
+---
+```{r message=FALSE, include=FALSE}
+Sys.setlocale("LC_TIME", "de_CH.UTF-8")
+Sys.setlocale("LC_TIME", "German_Germany")
+
+options(scipen = 999) 
+```
+
+**Herausgeberin**: Amt für Daten und Statistik Thurgau   
+
+Stand: `r format(Sys.Date(), '%d.%m.%Y')`
+
+
+# Einleitung: Um was geht es?
+
+Das Amt für Daten und Statistik hat basierend auf grundlegenden Erkenntnissen und Empfehlung zu grafischen Darstellungen von Daten und Informationen den so genannten Design Styleguide entwickelt. 
+
+Dieser enthält: 
+
+- Allgemeine Empfehlungen resp. Leitlinien zur grafischen Darstellung von Daten 
+- Spezifische Empfehlungen pro Grafiktyp
+- Farbpaletten, die in grafischen Darstellungen verwendet werden sollen 
+
+Ziel ist, dass durch die Einhaltung der hier beschriebenen Vorgaben alle Grafiken in Publikationen der KVTG möglichst einheitlich, klar und einfach lesbar gestaltet sind. 
+
+<!-- <ul style="list-style-type: '✔ '; padding-left: 1.2em;"> -->
+<!--   <li>First item</li> -->
+<!--   <li>Second item</li> -->
+<!-- </ul> -->
+
+<div class="page-break"></div>
+
+
+# Prinzipien / Leitlinien {#sec-prinzipien}
+- Jede Grafik hat **eine klar erkennbare Botschaft**.  
+- **Weniger ist mehr**: Lieber mehrere Grafiken mit je einer Botschaft darstellen als eine überladene und damit schwer lesbare Grafik.
+- **Verständlichkeit** der Grafiken geht über «Schönheit».  
+- Die Leserinnen und Leser werden geleitet, indem **Wichtiges hervorgehoben** und **Kontext** durch gute Titel/Untertitel und Anmerkungen **geschaffen** wird.  
+- Verwendung von **klarer und möglichst einfacher Sprache**: Die Grafiken sollen für alle **zugänglich und verständlich** und nicht nur an Expertinnen und Experten gerichtet sein. 
+- Daten werden nicht beschönigt, sondern **wahrheitsgetreu dargestellt**.   
+- Mit Anwendung des Styleguides für alle Grafiken wird ein **einheitliches Bild für die KVTG** geschaffen.  
+
+# Generelle Empfehlungen {#sec-empfehlungen}
+
+#### Titel
+
+Der Titel soll klar, prägnant und beschreibend formuliert sein. Je nach Information, die in der Grafik dargestellt wird, können sprechende, beschreibende oder fragebasierte Titel gewählt werden.
+
+#### Untertitel
+
+Der Untertitel enthält Angaben zu:  
+
+- Kurze Hinweise zur Methodik bzw. Berechnung (z.B. gewichtet, bereinigt, für detaillierte methodische Erläuterungen vgl. Hinweis unter *Quellenangaben und Anmerkungen*)
+- Einschränkungen (bspw. Bevölkerung zwischen 15 und 64 Jahren)  
+- Geografischer Bezug (z.B. Kanton Thurgau)  
+- Zeitspanne, Bezugspunkt (z.B. Stand am 31.12)  
+- Einheiten (z.B. in %)  
+
+
+::: {.callout-tip collapse=true}
+## Hinweis zu Angaben im Untertitel  
+Falls Informationen wie z.B. die Zeitspanne direkt in der Grafik abgebildet werden (z.B. Jahreszahlen auf der x-Achse), können diese nicht  im Untertitel weggelassen werden, um Doppelungen zu vermeiden.
+:::
+
+#### Achsen  
+- Bei Achsenbeschriftungen gilt die Prämisse: So viel wie nötig, so wenig wie möglich: 
+  - Empfehlung: Maximal 10-15 Datenpunkte beschriften.  
+  - Wenn möglich auf Achsentitel verzichten.  
+  - Falls Achsen beschriftet werden, wird die Beschriftung horizontal gesetzt (vertikale Beschriftungen gelten als benutzerunfreundlich).
+- Grafiken mit doppelten Achsen mit unterschiedlichen Skalen sehr sparsam einsetzen.  
+- Achsen, die Daten abbilden, nicht als durchgezogenge Linien anzeigen  
+
+#### Rasterlinien  
+- Rasterlinien oder Gridlines erleichtern das Lesen und den Vergleich von Daten. Der Abstand zwischen den Rasterlinien sollte genügend gross sein, um die Lesbarkeit zu erleichtern. Zu viele Rasterlininen erschweren hingegen die Lesbarkeit.
+
+#### Farben  
+- Verwendung der empfohlenen Farben (siehe @sec-farben)  
+- Balken und Säulen werden mit einem Rahmen dargestellt, das erhöht den Kontrast und damit die Lesbarkeit.  
+- Linien werden mit Highlight-Farben dargestellt.  
+- Zur Hervorhebung bestimmter Datenpunkte wird die Kombination einer Farbe mit Grautönen empfohlen.  
+
+
+#### Legende  
+- Wenn immer möglich, sollten Kategorien direkt in der Grafik angeschrieben werden und entsprechend auf eine Legende verzichtet werden. Je näher die Beschriftung der Daten, desto einfacher ist die Grafik lesbar.  
+- Die Legende wird oben links platziert.  
+- Die Reihenfolge der Kategorien entspricht der Reihenfolge in der Grafik.  
+
+
+#### Quellenangaben und Anmerkungen   
+- Die Grafik enthält immer Angaben zum Ersteller und zur Datenquelle (falls die Datenquelle dem Ersteller entspricht genügt eine Angabe).  
+- Beispiel für Angabe zum Ersteller/zur Erstellerin: Amt für Daten und Statistik Thurgau  
+- Beispiel für Datenquelle: Bundesamt für Statistik, Lohnstrukturerhebung 2024  
+- Mehrere Datenquellen werden durch Strichpunkte getrennt (z.B. Amt für Daten und Statistik, Kantonale Bevölkerungserhebung; Bundesamt für Statistik, Statpop). Mehrere Erhebungen derselben Stelle werden durch Kommas getrennt (z.B. Bundesamt für Statistik, Lohnstrukturerhebung, Strukturerhebung, Statpop).  
+- Angaben zum Ersteller, der Datenquelle und weitere Anmerkungen werden linksbündig unterhalb der Grafik platziert.  
+
+::: {.callout-tip collapse=true} 
+## Hinweis zu ausführlicheren Angaben wie Beschreibungen 
+Falls es sich um längere Beschreibungen zur Methodik oder Berechnung Methodik oder Berechnungen handelt, sollen diese nicht wie oben beschrieben im Untertitel, sondern als Anmerkung oder Fussnote unter der Grafik platziert werden.
+:::
+
+#### Tooltip  
+-  Tooltips können hilfreich sein, sind aber nicht mobilfreundlich. Daher sollen wichtige Information nicht im Tooltip «versteckt», sondern direkt in der Grafik platziert werden.  
+- Tooltips können als ergänzende Informationen für Personen mit vertieftem Interesse verstanden werden.  
+
+#### Interaktivität  
+- Interaktive Features wie die Möglichkeit des Ein- und Ausblendens von Kategorien sollen sparsam eingesetzt werden. Einerseits sind sie nicht mobilfreundlich, andererseits werden sie teilweis nicht intuitiv verstanden.  
+
+# Farben und deren Einsatz {#sec-farben}
+Farben werden eingesetzt für alleinstehende Kategorien (siehe @sec-hauptfarben), fortlaufende Kategorien (siehe @sec-sequentiell) und divergierende Kategorien (siehe @sec-divergierend). Folgende Grundsätze gelten hierbei:   
+
+- Grundsätzlich gibt es 6 Hauptfarben, die für die Visualisierungen verwendet werden. Benötigte Unterpaletten oder Signalfarben (Linien/Punkte) sind von diesen Hauptfarben abgeleitet.  
+- Abstufungen der Hauptfarben werden für Spezialfälle verwendet, wenn es sich um Daten der gleichen Gruppen handelt. So wird eine bessere Anpassungsfähigkeit der Palette gewährleistet. Die Abstufungen der Hauptfarbe werden nicht eigenständig verwendet.  
+- Grautöne: Wann immer möglich sollen neutrale Farben (Grautöne) verwendet und wichtige Datenpunkte oder Trends mit einer Akzentfarbe hervorgehoben werden.
+- Für die fortlaufende Farbpalette wird ein Farbverlauf von 2 Farben der Hauptpalette (<span style="color: #1d6aa2;">**Blau**</span> – <span style="color: #cee8c7;">**Grün**</span>) verwendet. Die [WCAG Konformität](https://www.w3.org/TR/WCAG21/) dieser Paletten muss gegeben sein.  
+-  Für die divergierende Palette wird ein Farbverlauf von 2 Farben (<span style="color: #1d6aa2;">**Blau**</span> – <span style="color: #f5a951;">**Orange**</span>) über einen neutralen Mittelwert verwendet. Die Farben müssen qualitativ auseinander liegen.  
+
+
+
+Wiederkehrende Kategorien bekommen die gleiche Farbe:   
+
+- Die meisten wiederkehrenden Kategorien werden von der bestehenden Grundpalette abgeleitet.   
+- Die Farben für Geschlechter orientieren sich an den Farben, die vom Bundesamt für Statistik verwendet werden (<span style="color: #77cd8b;">**Mann**</span> – <span style="color: #a46da2;">**Frau**</span>) (siehe @sec-farben-geschlecht).   
+- <span style="color: #87bf77;">**Thurgau**</span> – <span style="color: #1D6AA2;">**Schweiz**</span> bekommen leicht angepasste Farbtöne der Hauptpalette (siehe @sec-farben-regionen).
+- Die Farben für Parteien orientieren sich an der Farbgebungen von SRF (siehe @sec-farben-parteien).
+
+::: {.callout-note collapse="true" appearance="simple"}
+## <span style="font-size: 100%;">**Vorteile einheitlicher Farbverwendung**</span>
+
+**Konsistenz**:  
+Die Verwendung derselben Farben für Kategorien erleichtert es den Betrachtern, die Kategorien über verschiedene Visualisierungen hinweg schnell zu erkennen und zu verstehen.
+
+**Wiedererkennbarkeit**:  
+Konsistente Farbgebung hilft, ein Schema oder eine Legende zu etablieren, sodass Betrachter die Informationen intuitiver erfassen können, ohne jedes Mal die Legende überprüfen zu müssen.
+
+**Kohärenz**:  
+In Berichten, Dashboards, Webseiten oder Präsentationen wird eine einheitliche Farbcodierung als professionell und gut durchdacht wahrgenommen.
+Es zeigt, dass die Daten sorgfältig organisiert und präsentiert werden.
+
+**Effizienz**:  
+Für regelmässige Betrachter der Visualisierungen wird die Konsistenz die Verarbeitungsgeschwindigkeit der Informationen erhöhen, da sie sich nicht jedes Mal an neue Farben gewöhnen müssen.
+
+:::  
+<br>  
+
+## Hauptfarben{#sec-hauptfarben}
+
+| Name     | Blau | Gelbgrün | Orange | Dunkelrot | Hellblau | Petrol |
+|----------|------|----------|--------|-----------|----------|--------|
+| Hex      | `#1D6AA2` | `#ADD9A1` | `#F5A951` | `#A73559` | `#96C2E8` | `#5399A0` |
+| RGB      | 29,106,162 | 173,217,161 | 245,169,81 | 167,53,89 | 150,194,232 | 83,153,160 |
+| Vorschau | ![](https://singlecolorimage.com/get/1D6AA2/80x40) | ![](https://singlecolorimage.com/get/ADD9A1/80x40) | ![](https://singlecolorimage.com/get/F5A951/80x40) | ![](https://singlecolorimage.com/get/A73559/80x40) | ![](https://singlecolorimage.com/get/96C2E8/80x40) | ![](https://singlecolorimage.com/get/5399A0/80x40) |
+
+
+<br>  
+
+## Abstufungen und Highlights{#sec-highlight-farben}
+::: {.callout-note collapse="false" appearance="simple"}
+**Hinweis**: Die [HEX-Codes](https://de.wikipedia.org/wiki/Hexadezimale_Farbdefinition) auf der ersten Zeile entsprechen jeweils der Füllfarbe, jene auf der zweiten Zeile der Rahmenfarbe. 
+:::
+
+| Abstufung  | Blau | Gelbgrün | Orange | Dunkelrot | Hellblau | Petrol | Neutral |
+|------------|------|----------|--------|-----------|----------|--------|---------|
+| +40%       | ![](https://singlecolorimage.com/get/114061/80x30)<br>`#114061`<br>`#0e334e` | ![](https://singlecolorimage.com/get/688261/80x30)<br>`#688261`<br>`#53684e` | ![](https://singlecolorimage.com/get/936531/80x30)<br>`#936531`<br>`#765127` | ![](https://singlecolorimage.com/get/642035/80x30)<br>`#642035`<br>`#501a2a` | ![](https://singlecolorimage.com/get/5a748b/80x30)<br>`#5a748b`<br>`#485d6f` | ![](https://singlecolorimage.com/get/325c60/80x30)<br>`#325c60`<br>`#284a4d` | ![](https://singlecolorimage.com/get/2e2e2e/80x30)<br>`#2e2e2e`<br>`#252525` |
+| +20%       | ![](https://singlecolorimage.com/get/175582/80x30)<br>`#175582`<br>`#124468` | ![](https://singlecolorimage.com/get/8aae81/80x30)<br>`#8aae81`<br>`#6e8b67` | ![](https://singlecolorimage.com/get/c48741/80x30)<br>`#c48741`<br>`#9d6c34` | ![](https://singlecolorimage.com/get/862a47/80x30)<br>`#862a47`<br>`#6b2239` | ![](https://singlecolorimage.com/get/789bba/80x30)<br>`#789bba`<br>`#607c95` | ![](https://singlecolorimage.com/get/427a80/80x30)<br>`#427a80`<br>`#356266` | ![](https://singlecolorimage.com/get/4f4f4f/80x30)<br>`#4f4f4f`<br>`#3f3f3f` |
+| Hauptfarbe | ![](https://singlecolorimage.com/get/1D6AA2/80x30)<br>`#1D6AA2`<br>`#175582`<br>(Schweiz) | ![](https://singlecolorimage.com/get/ADD9A1/80x30)<br>`#ADD9A1`<br>`#8aae81` | ![](https://singlecolorimage.com/get/F5A951/80x30)<br>`#F5A951`<br>`#c48741`<br>(Ost-CH) | ![](https://singlecolorimage.com/get/A73559/80x30)<br>`#A73559`<br>`#862a47` | ![](https://singlecolorimage.com/get/96C2E8/80x30)<br>`#96C2E8`<br>`#789bba`<br>(Ausland) | ![](https://singlecolorimage.com/get/5399A0/80x30)<br>`#5399A0`<br>`#427a80` | ![](https://singlecolorimage.com/get/727272/80x30)<br>`#727272`<br>`#5b5b5b` |
+| -20%       | ![](https://singlecolorimage.com/get/4a88b5/80x30)<br>`#4a88b5`<br>`#3b6d91` | ![](https://singlecolorimage.com/get/bde1b4/80x30)<br>`#bde1b4`<br>`#97b490` | ![](https://singlecolorimage.com/get/f7ba74/80x30)<br>`#f7ba74`<br>`#c6955d` | ![](https://singlecolorimage.com/get/b95d7a/80x30)<br>`#b95d7a`<br>`#944a62` | ![](https://singlecolorimage.com/get/abceed/80x30)<br>`#abceed`<br>`#89a5be` | ![](https://singlecolorimage.com/get/75adb3/80x30)<br>`#75adb3`<br>`#5e8a8f` | ![](https://singlecolorimage.com/get/979797/80x30)<br>`#979797`<br>`#797979`<br>(Linien) |
+| -40%       | ![](https://singlecolorimage.com/get/77a6c7/80x30)<br>`#77a6c7`<br>`#4a88b5` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` | ![](https://singlecolorimage.com/get/f9cb97/80x30)<br>`#f9cb97`<br>`#c7a279` | ![](https://singlecolorimage.com/get/ca869b/80x30)<br>`#ca869b`<br>`#a26b7c` | ![](https://singlecolorimage.com/get/c0daf1/80x30)<br>`#c0daf1`<br>`#9aaec1` | ![](https://singlecolorimage.com/get/98c2c6/80x30)<br>`#98c2c6`<br>`#7a9b9e` | ![](https://singlecolorimage.com/get/bebebe/80x30)<br>`#bebebe`<br>`#989898`<br>(Balken, Säulen) |
+| Highlight  | ![](https://singlecolorimage.com/get/0355ac/80x30)<br>`#0355ac`<br>`#02448a`<br>(Schweiz) | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77`<br>`#6c995f`<br>(Thurgau) | ![](https://singlecolorimage.com/get/f28f1c/80x30)<br>`#f28f1c`<br>`#c27216`<br>(Ost-CH) | ![](https://singlecolorimage.com/get/c4003d/80x30)<br>`#c4003d`<br>`#9d0031` | ![](https://singlecolorimage.com/get/50b5e0/80x30)<br>`#50b5e0`<br>`#4091b3`<br>(Ausland) | ![](https://singlecolorimage.com/get/3fc6cd/80x30)<br>`#3fc6cd`<br>`#329ea4` | ![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7`<br>`#b9b9b9`<br>(Balken, Säulen, Fläche) |
+| Linien (1)    | ![](https://singlecolorimage.com/get/0355ac/80x30)<br>`#0355ac` | ![](https://singlecolorimage.com/get/559F41/80x30)<br>`#559F41` | ![](https://singlecolorimage.com/get/f28f1c/80x30)<br>`#f28f1c` | ![](https://singlecolorimage.com/get/c4003d/80x30)<br>`#c4003d` | ![](https://singlecolorimage.com/get/50b5e0/80x30)<br>`#50b5e0` | ![](https://singlecolorimage.com/get/3fc6cd/80x30)<br>`#3fc6cd` | ![](https://singlecolorimage.com/get/bebebe/80x30)<br>`#bebebe` (zum Beispiel Schweiz) <br>`#979797`<br>`#727272` |
+| Linien (2)    || ![](https://singlecolorimage.com/get/1E8501/80x30)<br>`#1E8501` (TG-Linie) |  |  | | | ![](https://singlecolorimage.com/get/979797/80x30)<br>`#979797` ![](https://singlecolorimage.com/get/727272/80x30)<br>`#727272` |
+
+
+<br>  
+
+## Sequentielle Farbpalette{#sec-sequentiell}
+
+### Für Flächen, Balken, Säulen, Pie und Donut Chart (2–6 Kategorien)
+
+| Kategorien | Farbe 1 | Farbe 2 | Farbe 3 | Farbe 4 | Farbe 5 | Farbe 6 |
+|------------|---------|---------|---------|---------|---------|---------|
+| **2** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |  |  |
+| **3** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/52afb3/80x30)<br>`#52afb3`<br>`#428c8f` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |  |
+| **4** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/2899b1/80x30)<br>`#2899b1`<br>`#207a8e` | ![](https://singlecolorimage.com/get/7cc3b5/80x30)<br>`#7cc3b5`<br>`#639c91` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |
+| **5** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/118eaf/80x30)<br>`#118eaf`<br>`#0e728c` | ![](https://singlecolorimage.com/get/52afb3/80x30)<br>`#52afb3`<br>`#428c8f` | ![](https://singlecolorimage.com/get/91ccb8/80x30)<br>`#91ccb8`<br>`#74a393` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |
+| **6** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/0587ae/80x30)<br>`#0587ae`<br>`#046c8b` | ![](https://singlecolorimage.com/get/39a2b2/80x30)<br>`#39a2b2`<br>`#2e828e` | ![](https://singlecolorimage.com/get/6bbbb4/80x30)<br>`#6bbbb4`<br>`#569690` | ![](https://singlecolorimage.com/get/9dd2ba/80x30)<br>`#9dd2ba`<br>`#7ea895` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |
+
+
+
+### Für Linien und Punkte (2–5 Kategorien)
+
+| Kategorien | Farbe 1 | Farbe 2 | Farbe 3 | Farbe 4 | Farbe 5 |
+|------------|---------|---------|---------|---------|---------|
+| **2** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/12a8ae/80x30)<br>`#12a8ae`<br>`#0e868b` |  |  |  |
+| **3** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/51baa8/80x30)<br>`#51baa8`<br>`#419586` | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77`<br>`#6c995f` |  |  |
+| **4** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/008baf/80x30)<br>`#008baf`<br>`#006f8c` | ![](https://singlecolorimage.com/get/69c3a5/80x30)<br>`#69c3a5`<br>`#549c84` | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77`<br>`#6c995f` |  |
+| **5** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/0084ae/80x30)<br>`#0084ae`<br>`#006a8b` | ![](https://singlecolorimage.com/get/009db0/80x30)<br>`#009db0`<br>`#007e8d` | ![](https://singlecolorimage.com/get/3cb3ab/80x30)<br>`#3cb3ab`<br>`#308f89` | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77`<br>`#6c995f` |
+
+
+<br>  
+
+## Divergierende Farbpalette{#sec-divergierend}
+
+
+→ Für 2–9 Kategorien  
+⚪ Grau = Falls es neutralen Mittelwert gibt
+
+| Kategorien | Farbe 1 | Farbe 2 | Farbe 3 | Farbe 4 | Farbe 5 | Farbe 6 | Farbe 7 | Farbe 8 | Farbe 9 |
+|------------|---------|---------|---------|---------|---------|---------|---------|---------|---------|
+| **2** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |  |  |  |  |  |
+| **3 (mit neutralem Mittelwert)** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7`<br>`#b9b9b9` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |  |  |  |  |
+| **4** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/93abc9/80x30)<br>`#93abc9`<br>`#7689a1` | ![](https://singlecolorimage.com/get/f9cca1/80x30)<br>`#f9cca1`<br>`#c7a381` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |  |  |  |
+| **5 (mit neutralem Mittelwert)** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/93abc9/80x30)<br>`#93abc9`<br>`#7689a1` | ![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7`<br>`#b9b9b9` | ![](https://singlecolorimage.com/get/f9cca1/80x30)<br>`#f9cca1`<br>`#c7a381` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |  |  |
+| **6** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/7294bc/80x30)<br>`#7294bc`<br>`#5b7696` | ![](https://singlecolorimage.com/get/b2c1d6/80x30)<br>`#b2c1d6`<br>`#8e9aab` | ![](https://singlecolorimage.com/get/f8d8bb/80x30)<br>`#f8d8bb`<br>`#c6ad96` | ![](https://singlecolorimage.com/get/f9c087/80x30)<br>`#f9c087`<br>`#c79a6c` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |  |
+| **7 (mit neutralem Mittelwert)** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/7294bc/80x30)<br>`#7294bc`<br>`#5b7696` | ![](https://singlecolorimage.com/get/b2c1d6/80x30)<br>`#b2c1d6`<br>`#8e9aab` | ![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7`<br>`#b9b9b9` | ![](https://singlecolorimage.com/get/f8d8bb/80x30)<br>`#f8d8bb`<br>`#c6ad96` | ![](https://singlecolorimage.com/get/f9c087/80x30)<br>`#f9c087`<br>`#c79a6c` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |
+| **8** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/6189b6/80x30)<br>`#6189b6`<br>`#4e6e92` | ![](https://singlecolorimage.com/get/93abc9/80x30)<br>`#93abc9`<br>`#7689a1` | ![](https://singlecolorimage.com/get/c2cddd/80x30)<br>`#c2cddd`<br>`#9ba4b1` | ![](https://singlecolorimage.com/get/f7dec8/80x30)<br>`#f7dec8`<br>`#c6b2a0` | ![](https://singlecolorimage.com/get/f9cca1/80x30)<br>`#f9cca1`<br>`#c7a381` | ![](https://singlecolorimage.com/get/f8bb79/80x30)<br>`#f8bb79`<br>`#c69661` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |
+| **9 (mit neutralem Mittelwert)** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/6189b6/80x30)<br>`#6189b6`<br>`#4e6e92` | ![](https://singlecolorimage.com/get/93abc9/80x30)<br>`#93abc9`<br>`#7689a1` | ![](https://singlecolorimage.com/get/c2cddd/80x30)<br>`#c2cddd`<br>`#9ba4b1` | ![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7`<br>`#b9b9b9` | ![](https://singlecolorimage.com/get/f7dec8/80x30)<br>`#f7dec8`<br>`#c6b2a0` | ![](https://singlecolorimage.com/get/f9cca1/80x30)<br>`#f9cca1`<br>`#e0b891` | ![](https://singlecolorimage.com/get/f8bb79/80x30)<br>`#f8bb79`<br>`#c69661` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |
+
+<br>  
+
+## Farben für spezielle Kategorien {#sec-farben-kategorien}
+### Mann-Frau {#sec-farben-geschlecht}
+
+
+
+| Abstufung | Mann | Frau | Kommentar|
+|------------|------|-----|----------|
+| **+60%** | ![](https://singlecolorimage.com/get/337442/80x30)<br>`#337442`<br>`#295d35` | ![](https://singlecolorimage.com/get/530a50/80x30)<br>`#530a50`<br>`#420840` ||
+| **+40%** | ![](https://singlecolorimage.com/get/449a58/80x30)<br>`#449a58`<br>`#367b46` | ![](https://singlecolorimage.com/get/680C64/80x30)<br>`#680C64`<br>`#530a50` |u.a. Linie bei Kombigrafik|
+| **Linie bei Kombigrafik (+20%)** | ![](https://singlecolorimage.com/get/55c16e/80x30)<br>`#55c16e` | ![](https://singlecolorimage.com/get/863d83/80x30)<br>`#863d83` |
+| **Hauptfarbe** | ![](https://singlecolorimage.com/get/77cd8b/80x30)<br>`#77cd8b`<br>`#5fa46f` | ![](https://singlecolorimage.com/get/a46da2/80x30)<br>`#a46da2`<br>`#835782` |Für Balken/Alterspyramide|
+| **Für Balken / Alterspyramide (-20%)** | ![](https://singlecolorimage.com/get/99daa8/80x30)<br>`#99daa8`<br>`#7aae86` | ![](https://singlecolorimage.com/get/c39ec1/80x30)<br>`#c39ec1`<br>`#9c7e9a` |Balken bei Kombigrafik|
+| **Balken bei Kombigrafik (-40%)** | ![](https://singlecolorimage.com/get/bbe6c5/80x30)<br>`#bbe6c5`<br>`#96b89e` | ![](https://singlecolorimage.com/get/e1cee0/80x30)<br>`#e1cee0`<br>`#b4a5b3` |
+| **Highlight (Linien)** | ![](https://singlecolorimage.com/get/2CA02C/80x30)<br>`#2CA02C` | ![](https://singlecolorimage.com/get/91308e/80x30)<br>`#91308e` |Als Linien|
+
+Ev. ergänzen mit Grautönen.
+
+*Bemerkung: Grün/violett Töne werden auch verwendet von: BFS, OBSAN, NZZ.*
+
+
+
+### Regionale Kategorien {#sec-farben-regionen}
+
+
+| **Kategorie** | **Farbe** | **Linie** |
+|----------------|-----------|-----------|
+| **Ausland** | ![](https://singlecolorimage.com/get/96C2E8/80x30)<br>`#96C2E8`<br>`#789bba`<br>oder grau |![](https://singlecolorimage.com/get/50b5e0/80x30)<br>`#50b5e0`<br>oder grau | 
+| **Schweiz** | ![](https://singlecolorimage.com/get/1D6AA2/80x30)<br>`#1D6AA2`<br>`#175582`<br>oder grau|![](https://singlecolorimage.com/get/0355ac/80x30)<br>`#0355ac`<br>oder grau |
+| **Andere Kantone oder Schweiz** | ![](https://singlecolorimage.com/get/bebebe/80x30)<br>`#bebebe`<br>`#989898` <br><br>![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7`<br>`#b9b9b9` <br><br>|![](https://singlecolorimage.com/get/979797/80x30)<br>`#979797`<br><br>   ![](https://singlecolorimage.com/get/bebebe/80x30) <br>`#bebebe `<br> |
+| **Ostschweiz** | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741`|![](https://singlecolorimage.com/get/f28f1c/80x30)<br>`#f28f1c` | 
+| **Thurgau** | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77`<br>`#6c995f`|![](https://singlecolorimage.com/get/1E8501/80x30)<br>`#1E8501`  *(TG Linie)*| 
+
+
+
+### Parteien {#sec-farben-parteien}
+
+
+
+| **Abstufung** | **SVP** | **Die Mitte** | **FDP** | **SP** | **GRÜNE** | **GLP** | **EVP** | **EDU** | **AUFTG** | **MASS-VOLL** |
+|----------------|----------|---------------|----------|----------|------------|----------|----------|----------|---------------|
+| **+40%** | ![](https://singlecolorimage.com/get/2d5325/80x30)<br>`#2d5325` | ![](https://singlecolorimage.com/get/80501a/80x30)<br>`#80501a` | ![](https://singlecolorimage.com/get/22446d/80x30)<br>`#22446d` | ![](https://singlecolorimage.com/get/90332e/80x30)<br>`#90332e` | ![](https://singlecolorimage.com/get/4f6d2b/80x30)<br>`#4f6d2b` | ![](https://singlecolorimage.com/get/767625/80x30)<br>`#767625` | ![](https://singlecolorimage.com/get/856618/80x30)<br>`#856618` | ![](https://singlecolorimage.com/get/643828/80x30)<br>`#643828` | ![](https://singlecolorimage.com/get/6b1c1e/80x30)<br>`#6b1c1e` | ![](https://singlecolorimage.com/get/2a194a/80x30)<br>`#2a194a` |
+| **+20%** | ![](https://singlecolorimage.com/get/3c6e32/80x30)<br>`#3c6e32` | ![](https://singlecolorimage.com/get/ab6b22/80x30)<br>`#ab6b22` | ![](https://singlecolorimage.com/get/2d5b91/80x30)<br>`#2d5b91` | ![](https://singlecolorimage.com/get/c0443e/80x30)<br>`#c0443e` | ![](https://singlecolorimage.com/get/6a9139/80x30)<br>`#6a9139` | ![](https://singlecolorimage.com/get/9d9d31/80x30)<br>`#9d9d31` | ![](https://singlecolorimage.com/get/b28820/80x30)<br>`#b28820` | ![](https://singlecolorimage.com/get/854b35/80x30)<br>`#854b35` | ![](https://singlecolorimage.com/get/8f2528/80x30)<br>`#8f2528` | ![](https://singlecolorimage.com/get/382263/80x30)<br>`#382263` |
+| **Hauptfarbe** | ![](https://singlecolorimage.com/get/4B8A3E/80x30)<br>`#4B8A3E` | ![](https://singlecolorimage.com/get/D6862B/80x30)<br>`#D6862B` | ![](https://singlecolorimage.com/get/3872B5/80x30)<br>`#3872B5` | ![](https://singlecolorimage.com/get/F0554D/80x30)<br>`#F0554D` | ![](https://singlecolorimage.com/get/84B547/80x30)<br>`#84B547` | ![](https://singlecolorimage.com/get/C4C43D/80x30)<br>`#C4C43D` | ![](https://singlecolorimage.com/get/DEAA28/80x30)<br>`#DEAA28` | ![](https://singlecolorimage.com/get/A65E42/80x30)<br>`#A65E42` | ![](https://singlecolorimage.com/get/B32E32/80x30)<br>`#B32E32` | ![](https://singlecolorimage.com/get/462A7C/80x30)<br>`#462A7C` |
+| **-20%** | ![](https://singlecolorimage.com/get/6fa165/80x30)<br>`#6fa165` | ![](https://singlecolorimage.com/get/de9e55/80x30)<br>`#de9e55` | ![](https://singlecolorimage.com/get/608ec4/80x30)<br>`#608ec4` | ![](https://singlecolorimage.com/get/f37771/80x30)<br>`#f37771` | ![](https://singlecolorimage.com/get/9dc46c/80x30)<br>`#9dc46c` | ![](https://singlecolorimage.com/get/d0d064/80x30)<br>`#d0d064` | ![](https://singlecolorimage.com/get/e5bb53/80x30)<br>`#e5bb53` | ![](https://singlecolorimage.com/get/b87e68/80x30)<br>`#b87e68` | ![](https://singlecolorimage.com/get/c2585b/80x30)<br>`#c2585b` | ![](https://singlecolorimage.com/get/6b5596/80x30)<br>`#6b5596` |
+| **-40%** | ![](https://singlecolorimage.com/get/93b98b/80x30)<br>`#93b98b` | ![](https://singlecolorimage.com/get/e6b680/80x30)<br>`#e6b680` | ![](https://singlecolorimage.com/get/88aad3/80x30)<br>`#88aad3` | ![](https://singlecolorimage.com/get/f69994/80x30)<br>`#f69994` | ![](https://singlecolorimage.com/get/b5d391/80x30)<br>`#b5d391` | ![](https://singlecolorimage.com/get/dcdc8b/80x30)<br>`#dcdc8b` | ![](https://singlecolorimage.com/get/ebcc7e/80x30)<br>`#ebcc7e` | ![](https://singlecolorimage.com/get/ca9e8e/80x30)<br>`#ca9e8e` | ![](https://singlecolorimage.com/get/d18284/80x30)<br>`#d18284` | ![](https://singlecolorimage.com/get/907fb0/80x30)<br>`#907fb0` |
+
+Quelle: [SRF](https://github.com/srfdata/swiss-party-colors/tree/master)
+
+# Diagrammtypen  
+
+Je nach Datengrundlage und Botschaft, die grafisch vermittelt werden soll, eignen sich unterschiedliche Diagrammtypen für die Darstellung. Im Folgenden werden die gängigsten Diagrammtypen kurz vorgestellt, inkl. Empfehlungen für deren Verwendung, Stärken und Schwächen sowie Best Practice Tipps. 
+
+
+## Säulendiagramme  
+
+Säulendiagramme werden oft für die Darstellung kategorischer oder gruppierter Daten verwendet. Die Länge der dargestellten Säulen ist proportional zum abgebildeten Wert, was Säulendiagramme zu verhältnismässig einfach lesbaren Grafiken macht.
+
+
+### Verwendung  
+- **Kategorische Vergleiche**: Vergleiche von geordneten oder nicht-geordneten Kategorien  
+- **Zeitreihen mit wenigen Zeitpunkten** (weniger als 15)  
+- **Häufigkeitsverteilungen** nach unterschiedlichen Gruppen, z.B. Altersgruppen  
+- **Rangfolgen oder Hierarchien**  
+- **Vergleiche von Anteilen im Verhältnis zum Ganzen**  
+- **Darstellung von negativen Werten**  
+- **Darstellung von Umfrageergebnissen** (z.B. Likert-Skalen)  
+
+
+### Stärken und Schwächen  
+
+| ✅ Stärken | ❌ Schwächen |
+|-----------|--------------|
+| **Intuitive Lesbarkeit:** Säulendiagramme sind leicht zu verstehen und zu interpretieren. | **Platzbedarf:** Bei vielen Kategorien können Säulendiagramme viel Platz beanspruchen. |
+| **Effektiver Vergleich:** Sie ermöglichen einen schnellen und einfachen Vergleich zwischen verschiedenen Kategorien. | **Begrenzte Trenddarstellung:** Weniger geeignet für die Darstellung von kontinuierlichen Trends über die Zeit (lange Zeitreihen mit vielen Datenpunkten). |
+| **Präzise Wertdarstellung:** Genaue Werte können leicht abgelesen werden. | **Überfüllung:** Mit zunehmender Anzahl Säulen wird das Diagramm unübersichtlicher (ab 5 Kategorien überlegen, ob sich nicht eine andere Darstellung besser eignet oder gewisse Kategorien in einer Sammelkategorie zusammengefasst werden können). |
+
+
+<!-- ### Best Practices -->
+
+### Beispiele
+
+**Farben**  
+
+::: {.color title="Farben Säulendiagramme" }
+
+**Einfaches Säulendiagramm**  
+
+|          | 
+|----------|
+| `#1D6AA2`<br> `#175582` | 
+| ![](https://singlecolorimage.com/get/1D6AA2/80x40) | 
+
+**Gestapeltes Säulendiagramm**  
+
+
+| 1 | 2/3 | 2/3 | 4 | 5 | 6 | Plus Grautöne, wann immer möglich |
+|----------|----------|--------|-----------|----------|--------|--------|
+| `#1D6AA2`<br> `#175582` | `#ADD9A1` <br> `#8aae81` | `#F5A951` <br> `#c48741`| `#A73559` <br> `#862a47`| `#96C2E8`<br> `#789bba` | `#5399A0` <br> `#427a80`| `#727272` <br> `#5b5b5b`|
+| ![](https://singlecolorimage.com/get/1D6AA2/80x40) | ![](https://singlecolorimage.com/get/ADD9A1/80x40) | ![](https://singlecolorimage.com/get/F5A951/80x40) | ![](https://singlecolorimage.com/get/A73559/80x40) | ![](https://singlecolorimage.com/get/96C2E8/80x40) | ![](https://singlecolorimage.com/get/5399A0/80x40) | ![](https://singlecolorimage.com/get/727272/80x40) |
+
+   
+**Gruppiertes Säulendiagramm**  
+
+
+| 1 | 2/3 | 2/3 | 4 | 5 | 6 | Plus Grautöne, wann immer möglich |
+|----------|----------|--------|-----------|----------|--------|--------|
+| `#1D6AA2`<br> `#175582` | `#ADD9A1` <br> `#8aae81` | `#F5A951` <br> `#c48741`| `#A73559` <br> `#862a47`| `#96C2E8`<br> `#789bba` | `#5399A0` <br> `#427a80`| `#727272` <br> `#5b5b5b`|
+| ![](https://singlecolorimage.com/get/1D6AA2/80x40) | ![](https://singlecolorimage.com/get/ADD9A1/80x40) | ![](https://singlecolorimage.com/get/F5A951/80x40) | ![](https://singlecolorimage.com/get/A73559/80x40) | ![](https://singlecolorimage.com/get/96C2E8/80x40) | ![](https://singlecolorimage.com/get/5399A0/80x40) | ![](https://singlecolorimage.com/get/727272/80x40) |
+
+⚠️ **Achtung**: Ab 3 Kategorien nimmt die Übersichtlichkeit der Darstellung extrem ab!
+
+
+**Gruppiertes Säulendiagramm fortlaufend**  
+
+|  | Farbe 1 | Farbe 2 | Farbe 3 | Farbe 4 | Farbe 5 | Farbe 6 |
+|------------|---------|---------|---------|---------|---------|---------|
+| **2** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |  |  |
+| **3** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/52afb3/80x30)<br>`#52afb3`<br>`#428c8f` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |  |
+| **4** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/2899b1/80x30)<br>`#2899b1`<br>`#207a8e` | ![](https://singlecolorimage.com/get/7cc3b5/80x30)<br>`#7cc3b5`<br>`#639c91` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |
+| **5** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/118eaf/80x30)<br>`#118eaf`<br>`#0e728c` | ![](https://singlecolorimage.com/get/52afb3/80x30)<br>`#52afb3`<br>`#428c8f` | ![](https://singlecolorimage.com/get/91ccb8/80x30)<br>`#91ccb8`<br>`#74a393` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |
+| **6** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/0587ae/80x30)<br>`#0587ae`<br>`#046c8b` | ![](https://singlecolorimage.com/get/39a2b2/80x30)<br>`#39a2b2`<br>`#2e828e` | ![](https://singlecolorimage.com/get/6bbbb4/80x30)<br>`#6bbbb4`<br>`#569690` | ![](https://singlecolorimage.com/get/9dd2ba/80x30)<br>`#9dd2ba`<br>`#7ea895` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |
+
+
+ℹ️ Bei Zeitreihen: Je dunkler desto aktueller   
+
+⚠️ **Achtung**: Ab 3 Kategorien nimmt die Übersichtlichkeit der Darstellung extrem ab. 
+
+:::
+
+
+**Einfaches Säulendiagramm**  
+
+::: {.example title="Beispiel Einfaches Säulendiagramm"}
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S1_Einfaches_Säulendiagramm.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+💡 Säulen wenn möglich/sinnvoll der Grösse nach ordnen, wenn keine natürliche Reihenfolge vorliegt (wie z.B Zeit)  
+<br>  
+:::
+
+::: {.example title="Beispiel Einfaches Säulendiagramm mit direkter Beschriftung"}
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S2_Einfaches_Säulendiagramm_annotations.html" width="600" height="400" frameborder="0"></iframe>
+:::
+💡 Bei ca. 3-10 Säulen: direkte Labels verwenden und horizontale Gitterlinien entfernen!
+<br>  
+
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S5_Einfaches_Säulendiagramm_highlights_annotations.html" width="600" height="400" frameborder="0"></iframe>
+:::
+💡 Highlight-Farbe für das wichtigste, hervorzuhebende Jahr verwenden, Grau für die Übrigen.
+
+:::
+
+**Säulendiagramme mit mehreren Kategorien**  
+
+::: {.example title="Beispiel Säulendiagramm mit mehreren Kategorien"}
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S11_Säulendiagramm_gruppiert_4Kategorien.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+::: {.example title="Beispiel Gruppiertes Säulendiagramm mit hervorgehobener Kategorie"}
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S13_Säulendiagramm_gruppiert_Highlights.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+💡 Nutzung von Grautönen und Verwendung von Highlight-Farben, um Wichtiges hervorzuheben 
+<br>  
+:::
+
+**Gestapelte Säulendiagramme**  
+
+::: {.example title="Beispiel Gestapeltes Säulendiagramm mit zwei Kategorien"}
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S15_Säulendiagramm_gestapelt_2Kategorien.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+::: {.example title="Beispiel Gestapeltes Säulendiagramm mit Hervorhebung"}
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S22_Säulendiagramm_gestapelt_Hervorhebung.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+💡 Nutzung von Grautönen und Verwendung von Highlight-Farben um Wichtiges hervorzuheben
+<br>  
+:::
+  
+**Gruppierte Säulendiagramme**  
+
+::: {.example title="Beispiel Gruppiertes Säulendiagramm"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S23_Säulendiagramm_gruppiert_fortlaufend.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+  
+## Balkendiagramme  
+
+Bei Balkendiagrammen handelt es sich grundsätzlich um Säulendiagramme, wobei die Balken horizontal und nicht vertikal dargestellt werden. 
+
+
+### Stärken und Schwächen
+
+| ✅ Stärken | ❌ Schwächen |
+|--------------------|--------------------|
+| gleiche Stärken wie Säulendiagramm | «Überfüllung»: Verwendung von maximal 10-15 Balken |
+| Lange Beschriftungen möglich | Balkendiagramme eignen sich nicht für Zeitreihen |
+| Mehr Datenpunkte darstellbar als mit Säulendiagrammen | Bei sehr vielen Datenpunkten Alternativen erwägen (z.B. Flächendiagramme, siehe @sec-flaechendiagramme) |
+
+---
+
+
+### Beispiele
+
+**Farben**  
+
+::: {.color title="Farben Balkendiagramme" }
+**Einfaches Balkendiagramm**  
+
+|          | 
+|----------|
+| `#1D6AA2`<br> `#175582` | 
+| ![](https://singlecolorimage.com/get/1D6AA2/80x40) | 
+
+**Gestapeltes Balkendiagramm**  
+
+|  |  |  | 
+|----------|----------|--------|
+| `#1D6AA2`<br> `#175582` | `#ADD9A1` <br> `#8aae81` | `#F5A951` <br> `#c48741`| 
+| ![](https://singlecolorimage.com/get/1D6AA2/80x40) | ![](https://singlecolorimage.com/get/ADD9A1/80x40) | ![](https://singlecolorimage.com/get/F5A951/80x40) | 
+
+
+**Gruppiertes Balkendiagramm**  
+
+| 1 | 2/3 | 2/3 | 4 | 5 | 6 | Plus Grautöne, wann immer möglich |
+|----------|----------|--------|-----------|----------|--------|--------|
+| `#1D6AA2`<br> `#175582` | `#ADD9A1` <br> `#8aae81` | `#F5A951` <br> `#c48741`| `#A73559` <br> `#862a47`| `#96C2E8`<br> `#789bba` | `#5399A0` <br> `#427a80`| `#727272` <br> `#5b5b5b`|
+| ![](https://singlecolorimage.com/get/1D6AA2/80x40) | ![](https://singlecolorimage.com/get/ADD9A1/80x40) | ![](https://singlecolorimage.com/get/F5A951/80x40) | ![](https://singlecolorimage.com/get/A73559/80x40) | ![](https://singlecolorimage.com/get/96C2E8/80x40) | ![](https://singlecolorimage.com/get/5399A0/80x40) | ![](https://singlecolorimage.com/get/727272/80x40) |
+
+⚠️ **Achtung**: Ab 3 Kategorien nimmt die Übersichtlichkeit der Darstellung extrem ab!
+
+:::
+  
+  
+**Einfaches Balkendiagramme**  
+
+::: {.example title="Beispiel Einfaches Balkendiagramm ohne Labels"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B1_Einfaches_Balkendiagramm.html" width="600" height="400" frameborder="0"></iframe>  
+
+:::
+:::
+
+::: {.example title="Beispiel Einfaches Balkendiagramm mit Labels"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B1.1_Einfaches_Balkendiagramm_direkteLabels.html" width="600" height="400" frameborder="0"></iframe>  
+⚠️ Hinweis: Werden die Balken direkt beschriftet, kann die x-Achse weggelassen werden.
+ 
+:::
+:::
+
+  
+**Gruppierte Balkendiagramme**  
+
+::: {.example title="Beispiel Gruppiertes Balkendiagramm mit Kategorien"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B7_Gruppiertes_Balkendiagramm_Kategorien.html" width="600" height="400" frameborder="0"></iframe>  
+
+:::
+:::
+
+::: {.example title="Beispiel Gruppiertes Balkendiagramm nach Geschlecht"}  
+   
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B7_1_Gruppiertes_Balkendiagramm_Kategorien_Geschlecht.html" width="600" height="400" frameborder="0"></iframe>  
+
+:::
+:::
+
+**Gestapelte Balkendiagramme**  
+
+::: {.example title="Beispiel Gestapeltes Balkendiagramm mit Prozentangaben"}   
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B9_Gestapelte_Balkendiagramme_Kategorien.html" width="600" height="400" frameborder="0"></iframe>  
+
+:::
+::: 
+
+  
+::: {.example title="Beispiel Gestapeltes Balkendiagramm mit absoluten Werten"}   
+
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B10_Gestapelte_Balkendiagramme_Nicht_in_Prozent_2.html" width="600" height="400" frameborder="0"></iframe>  
+
+:::
+:::  
+
+::: {.example title="Beispiel Gestapeltes Balkendiagramm mit fortlaufenden Kategorien in Prozent"}   
+
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B11_Gestaplte_Balkendiagramme_Fortlaufende_Kategorien.html" width="600" height="400" frameborder="0"></iframe>  
+
+:::
+:::  
+
+
+## Liniendiagramme  
+
+Liniendiagramme eignen sich insbesondere zur Darstellung von Daten im zeitlichen Verlauf, z.B. Visualisierung von Veränderungen, Mustern oder Trends.
+
+### Verwendung 
+- **Zeitreihenanalyse:** Darstellung von Daten über einen Zeitraum, u.a. zur Erkennung von Trends oder Mustern  
+
+- **Kontinuierliche Daten:** Aufzeigen von Beziehungen zwischen den Datenpunkten  
+
+- **Vergleich mehrerer Datensätze:**  Vergleich mehrerer Datensätze in derselben Grafik  
+
+- **Darstellung von Korrelationen:** Visualisierung von Beziehungen zwischen zwei Variablen  
+
+
+---
+
+### Stärken und Schwächen  
+
+| ✅ Stärken | ❌ Schwächen|
+|------------|--------------|
+| Sehr gute Trendvisualisierung | Nicht geeignet für Daten mit sehr wenigen Datenpunkten (diskrete Daten ohne Zwischenwerte) |
+| Effektive Vergleiche | Achtung bei mehreren Linien: Überlappungen beeinträchtigen Lesbarkeit stark. Ab mehr als 3 Linien eignen sich je nachdem andere Diagrammtypen besser |
+| Einfache Interpretation |  |
+
+### Beispiele  
+
+::: {.color title="Farben Liniendiagramme" }
+**Einfaches Liniendiagramm**   
+
+| 1 | 2/3 | 2/3 | 4 | 5 | 6 |
+|---|---|---|---|---|---------|
+| ![](https://singlecolorimage.com/get/0355ac/80x30)<br>`#0355ac` | ![](https://singlecolorimage.com/get/559F41/80x30)<br>`#559F41` | ![](https://singlecolorimage.com/get/f28f1c/80x30)<br>`#f28f1c` | ![](https://singlecolorimage.com/get/C4003D/80x30)<br>`#C4003D` | ![](https://singlecolorimage.com/get/50B5E0/80x30)<br>`#50B5E0` | ![](https://singlecolorimage.com/get/979797/80x30)<br>`#979797` |
+
+---  
+
+**Liniendiagramm mit positiven und negativen Werten**  
+
+|  |  |  | 
+|---|---|---|
+| ![](https://singlecolorimage.com/get/1D6AA2/80x40) | ![](https://singlecolorimage.com/get/96c2e8/80x40) | ![](https://singlecolorimage.com/get/F5A951/80x40) | 
+| `#1d6aa2`<br> `#175582` | `#96c2e8` <br> `#789bba` | `#F5A951` <br> `#c48741`| 
+
+---  
+
+**Liniendiagramm mit Markern**
+
+|  |  | |
+|---|---|---|
+| ![](https://singlecolorimage.com/get/0355ac/80x30)<br>`#0355ac` | ![](https://singlecolorimage.com/get/559F41/80x30)<br>`#559F41` | ![](https://singlecolorimage.com/get/f28f1c/80x30)<br>`#f28f1c` | 
+
+---  
+
+
+**Liniendiagramm mit fortlaufenden Kategorien**
+
+
+|  | Farbe 1 | Farbe 2 | Farbe 3 | Farbe 4 | Farbe 5 |
+|------------|---------|---------|---------|---------|---------|
+| **2** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2` | ![](https://singlecolorimage.com/get/12a8ae/80x30)<br>`#12a8ae` |  |  |  |
+| **3** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2` | ![](https://singlecolorimage.com/get/51baa8/80x30)<br>`#51baa8` | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77` |  |  |
+| **4** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2` | ![](https://singlecolorimage.com/get/008baf/80x30)<br>`#008baf` | ![](https://singlecolorimage.com/get/69c3a5/80x30)<br>`#69c3a5` | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77` |  |
+| **5** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2` | ![](https://singlecolorimage.com/get/0084ae/80x30)<br>`#0084ae` | ![](https://singlecolorimage.com/get/009db0/80x30)<br>`#009db0` | ![](https://singlecolorimage.com/get/3cb3ab/80x30)<br>`#3cb3ab` | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77` |
+
+
+⚠️ **ACHTUNG:** Bei schlechter Lesbarkeit (z.B. starke Überlappungen der Linien) kann man hier auch auf die «normalen» Linienfarben zurückgreifen. Die Kategorien sollten dann einfach konsistent über die Seite gleich eingefärbt sein.
+:::
+
+**Einfache Liniendiagramme**  
+
+::: {.example title="Beispiel Einfaches Liniendiagramm mit zwei Kategorien"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L2_Liniendiagramm_2Kat.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+::: {.example title="Beispiel Einfaches Liniendiagramm mit drei Kategorien und Anmerkungen"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L4_Liniendiagramm_3Kat_Annotations.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+::: {.example title="Beispiel Einfaches Liniendiagramm mit mehreren Kategorien und Vertrauensintervallen"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L7_Liniendiagramm_Vertrauensintervall_4Farben.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+**Weitere Liniendiagramme**  
+
+::: {.example title="Beispiel Liniendiagramm mit positiven und negativen Werten"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L10_1_Liniendiagramm_PlusMinus.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+::: {.example title="Beispiel Liniendiagramm mit Markern"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L12_Liniendiagramm_Marker.html" width="600" height="400" frameborder="0"></iframe>  
+
+Marker (Punkte bei den erhobenen Daten) machen Sinn bei:  
+- unterschiedliche Periodizität der Erhebung
+- Wenig Daten  
+:::
+:::
+
+::: {.example title="Beispiel Liniendiagramm mit fortlaufenden Kategorien"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L8_Liniendiagramm_fortlaufend.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+## Donut-/ Kuchendiagramme   
+
+Donut- und Kuchendiagramme sind sehr verbreitet, wobei heute zu einem sparsamen und überlegten Gebrauch geraten wird, da sich häufig andere Diagrammtypen besser eignen. Sie machen dort Sinn, wo eine Beziehung zwischen einzelnen Kategorien und dem Ganzen dargestellt werden soll.   
+Bei Donutdiagramme handelt es sich um eine Spezialform des Kuchendiagramms, wo die Segmente als Ring mit einem «Loch» in der Mitte dargestellt werden. Daher werden sie auch Ringdiagramme genannt. 
+
+### Verwendung 
+
+- **Sparsamer Einsatz:** Kuchen- und Donatdiagramme sollten sparsam eingesetzt werden, meist ist ein Balken- oder Säulendiagramm besser geeignet, da die Grösse von Flächen für das menschliche Auge schwer abschätzbar ist.  
+- **Prozentuale Verteilungen:** Donut-Diagramme eignen sich hervorragend zur Darstellung von Beziehungen von Teilen zum Ganzen.
+- **Daten mit wenigen Kategorien:** Geeignet um relative Beziehung zwischen 2 bis 3 Kategorien darzustellen.  
+- **Hervorhebung von Daten:** Donut-Diagramme können verwendet werden, um bestimmte Datenpunkte hervorzuheben. Beispielsweise kann ein Segment des Donuts hervorgehoben werden, um besondere Aufmerksamkeit auf diesen Teil im Vergleich zum Ganzen zu lenken.  
+
+### Stärken und Schwächen  
+
+| ✅ Stärken | ❌ Schwächen |
+|-----------|--------------|
+| Visuell ansprechend | Vergleiche von vielen, ähnlich grossen Segmenten für menschliches Auge schwierig |
+| Benötigt wenig Platz | Donut-Diagramme nicht geeignet für die Darstellung von Zeitreihen oder Trends |
+| Bis 3 Kategorien kann man sehr gut Anteile darstellen |  |
+| Vorteil Donutdiagramme gegenüber Kuchendiagramm = einfachere Vergleiche der Anteile möglich und die Mitte des Diagramms kann für Totale verwendet werden. |  |
+
+
+### Beispiele  
+
+::: {.color title="Farben Donut-/Kuchendiagramme" }
+**Donut-Grafik mit Kategorien **  
+
+| 1 | 2/3 | 2/3 | 4 | 5 als Ausnahme | Grautöne |
+|---|---|---|---|---|---------|
+| ![](https://singlecolorimage.com/get/0355ac/80x30)<br>`#0355ac` | ![](https://singlecolorimage.com/get/559F41/80x30)<br>`#559F41` | ![](https://singlecolorimage.com/get/f28f1c/80x30)<br>`#f28f1c` | ![](https://singlecolorimage.com/get/C4003D/80x30)<br>`#C4003D` | ![](https://singlecolorimage.com/get/50B5E0/80x30)<br>`#50B5E0` | ![](https://singlecolorimage.com/get/979797/80x30)<br>`#979797` <br> ![](https://singlecolorimage.com/get/bebebe/80x30)<br>`#bebebe`<br> ![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7` |
+
+---
+
+**Donut-Grafik mit fortlaufenden Kategorien**  
+
+
+|  | Farbe 1 | Farbe 2 | Farbe 3 | Farbe 4 | Farbe 5 |
+|------------|---------|---------|---------|---------|---------|
+| **2** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2` | ![](https://singlecolorimage.com/get/12a8ae/80x30)<br>`#12a8ae` |  |  |  |
+| **3** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2` | ![](https://singlecolorimage.com/get/51baa8/80x30)<br>`#51baa8` | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77` |  |  |
+| **4** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2` | ![](https://singlecolorimage.com/get/008baf/80x30)<br>`#008baf` | ![](https://singlecolorimage.com/get/69c3a5/80x30)<br>`#69c3a5` | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77` |  |
+| **5** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2` | ![](https://singlecolorimage.com/get/0084ae/80x30)<br>`#0084ae` | ![](https://singlecolorimage.com/get/009db0/80x30)<br>`#009db0` | ![](https://singlecolorimage.com/get/3cb3ab/80x30)<br>`#3cb3ab` | ![](https://singlecolorimage.com/get/87bf77/80x30)<br>`#87bf77` |
+
+:::
+
+
+::: {.example title="Beispiel Donutdiagramm mit 2 Kategorien"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Donutgrafiken/D1_Donut_2_Farben.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+
+::: {.example title="Beispiele Donutdiagramm mit 5 Kategorien"}  
+**Beispiel mit unterschiedlichen Farben**  
+ 
+
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Donutgrafiken/D2_Donut_5Kat.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+
+----  
+
+**Beispiel mit einer Farbe und Grautönen** 
+
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Donutgrafiken/D3_Donut_1Farbe_mit_Grau.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+::: {.example title="Beispiel Donutdiagramm mit fortlaufenden Kategorien"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Donutgrafiken/D5_Donut_Fortlaufend.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+##  Flächendiagramme  {#sec-flaechendiagramme}
+
+Flächendiagramme, auch Area Charts genannt, sind eine Spezialform von Liniendiagrammen, wobei die Abschnitte zwischen den Linien ausgefüllt sind. Sie eignen sich insbesondere zur Visualisierung von Veränderungen über die Zeit und zur Darstellung, wie sich einzelne Kategorien im Verhältnis zum Ganzen verändern.
+
+
+### Verwendung 
+
+- **Zeitreihenanalyse:** Flächendiagramme sind ideal, um Veränderungen über einen bestimmten Zeitraum darzustellen. Sie zeigen, wie sich Werte im Laufe der Zeit entwickeln und können Trends und Muster verdeutlichen.  
+
+- **Darstellung kumulativer Daten:** Sie eignen sich gut, um kumulative Daten zu visualisieren, da die Fläche unter der Linie die Gesamtsumme der Datenpunkte bis zu einem bestimmten Zeitpunkt darstellt.  
+
+- **Vergleich mehrerer Kategorien:** Wenn man mehrere Kategorien über die Zeit vergleichen möchte, kann man gestapelte Flächendiagramme verwenden. Diese zeigen, wie sich die einzelnen Kategorien zur Gesamtsumme addieren.  
+
+- **Hervorhebung von Volumenänderungen:** Flächendiagramme sind nützlich, um Zuwachs oder Abnahme der Kategorien zu betonen, da die Fläche unter der Linie die Menge darstellt.  
+
+- **Trenddarstellung:**  Flächendiagramme eignen sich für die Darstellung von Trends, wenn der Fokus nicht auf einzelnen Datenpunkten liegt. 
+  
+
+### Stärken und Schwächen  
+
+| ✅ Stärken | ❌ Schwächen |
+|-----------|--------------|
+| Betonung von Beziehungen eines Teils zum Gesamten, wenn ein Teil sich z.B. stark verändert hat |  Komplexität bei vielen Kategorien: Bei zu vielen Kategorien wird ein Flächendiagramm schnell unübersichtlich  und schwer interpretierbar.  |
+| Darstellung des Anstiegs oder der Abnahme bestimmter Kategorien über die Zeit | Verzerrung durch Flächen: Die Darstellung von Daten durch Flächen kann manchmal zu einer Verzerrung der Wahrnehmung führen, insbesondere wenn die Unterschiede zwischen den Kategorien gering sind. |
+|  |  Schwierigkeiten bei der genauen Ablesung: Es kann schwierig sein, genaue Werte aus einem Flächendiagramm abzulesen, insbesondere wenn die Datenpunkte dicht beieinander liegen. |
+|  | Liniendiagramme oft besser geeignet: Sie bieten eine klarere Darstellung einzelner Datenpunkte und sind besser für viele Kategorien geeignet. |
+
+### Beispiele  
+
+::: {.color title="Farben Flächendiagramme" }
+**Flächendiagramm mit Kategorien**  
+
+| 1 | 2/3 | 2/3 | 4 | 5 | 6 | Plus Grautöne, wann immer möglich |
+|----------|----------|--------|-----------|----------|--------|--------|
+| `#1D6AA2`<br> `#175582` | `#ADD9A1` <br> `#8aae81` | `#F5A951` <br> `#c48741`| `#A73559` <br> `#862a47`| `#96C2E8`<br> `#789bba` | `#5399A0` <br> `#427a80`| `#727272` <br> `#5b5b5b`|
+| ![](https://singlecolorimage.com/get/1D6AA2/80x40) | ![](https://singlecolorimage.com/get/ADD9A1/80x40) | ![](https://singlecolorimage.com/get/F5A951/80x40) | ![](https://singlecolorimage.com/get/A73559/80x40) | ![](https://singlecolorimage.com/get/96C2E8/80x40) | ![](https://singlecolorimage.com/get/5399A0/80x40) | ![](https://singlecolorimage.com/get/727272/80x40) |
+
+---  
+
+**Flächendiagramm mit fortlaufenden Kategorien**  
+
+|  | Farbe 1 | Farbe 2 | Farbe 3 | Farbe 4 | Farbe 5 | Farbe 6 |
+|------------|---------|---------|---------|---------|---------|---------|
+| **2** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |  |  |
+| **3** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/52afb3/80x30)<br>`#52afb3`<br>`#428c8f` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |  |
+| **4** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/2899b1/80x30)<br>`#2899b1`<br>`#207a8e` | ![](https://singlecolorimage.com/get/7cc3b5/80x30)<br>`#7cc3b5`<br>`#639c91` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |
+| **5** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/118eaf/80x30)<br>`#118eaf`<br>`#0e728c` | ![](https://singlecolorimage.com/get/52afb3/80x30)<br>`#52afb3`<br>`#428c8f` | ![](https://singlecolorimage.com/get/91ccb8/80x30)<br>`#91ccb8`<br>`#74a393` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |
+| **6** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/0587ae/80x30)<br>`#0587ae`<br>`#046c8b` | ![](https://singlecolorimage.com/get/39a2b2/80x30)<br>`#39a2b2`<br>`#2e828e` | ![](https://singlecolorimage.com/get/6bbbb4/80x30)<br>`#6bbbb4`<br>`#569690` | ![](https://singlecolorimage.com/get/9dd2ba/80x30)<br>`#9dd2ba`<br>`#7ea895` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |
+
+:::
+
+
+::: {.example title="Beispiel Flächendiagramm mit zwei Kategorien"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Flächendiagramme/F1_Flächendiagramm_Kategorien.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+::: {.example title="Beispiel Flächendiagramm mit Anteilen addiert auf 100 %"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Flächendiagramme/F4_Flächendiagramm_4Kategorien_Prozent.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::
+
+
+
+## Karten
+
+Karten sind eine Möglichkeit, numerische Werte über geografische Einheiten darzustellen. Die Ebene der geografischen Gruppierung gibt die Grenzen der dargestellten Regionen oder Punkte vor. Am weitesten verbreitet sind so genannte Choroplethenkarten, wo Einheiten als Flächen dargestellt werden und die Farben Hinweise auf die Werte geben (z.B. je höher ein Wert, desto dunkler die Farbe).
+Nebst «klassischen» Kartendarstellungen geografischer Einheiten gibt es weitere Kartentypen wie Heatmaps oder Treemaps. In Heatmaps werden Farben zur Visualisierung von Datenwerten eingesetzt. Typischerweise stehen kältere Farbtöne wie Blau oder Grün für tiefere Werte und wärmere Farbtöne wie Orange oder Rot für höhere Werte. Sie können als Matrix oder Raster angeordnet sein. Treemap-Darstellungen werden vor allem für die Visualisierung von hierarchisch strukturierten Daten, also Daten mit Haupt- und Unterkategorien, verwendet. Die einzelnen Kategorien werden dabei als Rechtecke dargestellt, wobei die Grösse des Rechtecks dem Wert entspricht.
+
+
+### Verwendung 
+
+- **Kartentypen**: (nicht abschliessend)  
+  - Choroplethenkarten (für flächenbezogene Daten)  
+  - Punktkarten (für ortsbezogene Daten)  
+  - Heatmaps (für Dichteverteilungen)  
+  - Treemaps (für hierarchisch strukturierte Daten)
+
+
+### Stärken und Schwächen von Choroplethenkarten
+
+| ✅ Stärken | ❌ Schwächen |
+|--------------|--------------|
+| Räumliche Muster erkennen: Karten ermöglichen es, geografische Verteilungen und räumliche Zusammenhänge auf einen Blick zu erfassen |  Interpretation kann dann schwierig sein, wenn grössere Flächen kleiner Flächen optisch überlagern (z.B. bei der Darstellung von absoluten Werten, wenn grössere Einheiten per se grössere Werte aufweisen).  |
+| Kontextualisierung: Sie bieten einen geografischen Kontext für statistische Daten, was das Verständnis erleichtert |  Bei sehr unterschiedlich grossen Einheiten können grössere Einheiten prominenter wirken als kleinere Einheiten. |
+| Intuitive Darstellung: Karten sind für die meisten Menschen leicht verständlich und interpretierbar |  Nur weil Daten nach geografischen Einheiten vorliegen, müssen Karten nicht immer die beste Wahl zur Darstellung der Daten sein. |
+| Vergleichbarkeit: Sie ermöglichen einfache Vergleiche zwischen verschiedenen Regionen oder Gebieten |  |
+| Interaktivität: Digitale Karten können interaktive Elemente enthalten, die tiefere Einblicke ermöglichen |  |
+
+### Stärken und Schwächen von Heatmaps und Treemaps
+
+| ✅ Stärken | ❌ Schwächen |
+|--------------|--------------|
+| Muster erkennen: Heatmaps erlauben eine rasche Identifizierung von Mustern und Trends innerhalb eines Datensatzes | Je nach verwendeten Farben oder einer grossen Anzahl dargestellter Kategorien sind Heatmaps für nicht geübte Nutzerinnen und Nutzer schwierig zu interpretieren |
+| Grosse Datensätze: Bei grossen Datensätzen können Heatmaps eine effiziente Art zur Darstellung von Mustern und Trends sein. |  Einzelne Datenpunkte sind je nach dargestellter Datenmenge bei Heatmaps nicht mehr so einfach erkenn- und vergleichbar. | 
+| Im Gegensatz zu bspw. Kuchendiagrammen kann mit einer Treemap auch eine grössere Anzahl von Kategorien dargestellt werden, solange kein präzisier Vergleich zwischen den Kategorien visualisiert werden soll. |  Wie bei anderen Flächendiagrammen sind Vergleich zwischen ähnlich grossen Segmenten auch hier von Auge aus schwierig auszumachen. |
+| Treemaps eignen sich besonders für die Darstellung hierarchisch strukturierter Daten. |  Treemaps sind nicht so weit verbreitet, sind daher für nicht geübte Nutzende je nachdem schwierig lesbar. |
+| |  Treemaps eignen sich nur für Daten, bei denen jeder Wert grösser als 0 ist. |
+
+### Beispiele  
+
+::: {.color title="Farben Karten" }
+**Choroplethenkarte **  
+
+|  | Farbe 1 | Farbe 2 | Farbe 3 | Farbe 4 | Farbe 5 | Farbe 6 |
+|------------|---------|---------|---------|---------|---------|---------|
+| **2** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |  |  |
+| **3** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/52afb3/80x30)<br>`#52afb3`<br>`#428c8f` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |  |
+| **4** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/2899b1/80x30)<br>`#2899b1`<br>`#207a8e` | ![](https://singlecolorimage.com/get/7cc3b5/80x30)<br>`#7cc3b5`<br>`#639c91` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |  |
+| **5** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/118eaf/80x30)<br>`#118eaf`<br>`#0e728c` | ![](https://singlecolorimage.com/get/52afb3/80x30)<br>`#52afb3`<br>`#428c8f` | ![](https://singlecolorimage.com/get/91ccb8/80x30)<br>`#91ccb8`<br>`#74a393` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |  |
+| **6** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/0587ae/80x30)<br>`#0587ae`<br>`#046c8b` | ![](https://singlecolorimage.com/get/39a2b2/80x30)<br>`#39a2b2`<br>`#2e828e` | ![](https://singlecolorimage.com/get/6bbbb4/80x30)<br>`#6bbbb4`<br>`#569690` | ![](https://singlecolorimage.com/get/9dd2ba/80x30)<br>`#9dd2ba`<br>`#7ea895` | ![](https://singlecolorimage.com/get/cee8c7/80x30)<br>`#cee8c7`<br>`#a5ba9f` |
+
+---  
+
+**Divergierenden Chloroplethenkarte**
+
+| Kategorien | Farbe 1 | Farbe 2 | Farbe 3 | Farbe 4 | Farbe 5 | Farbe 6 | Farbe 7 | Farbe 8 | Farbe 9 |
+|------------|---------|---------|---------|---------|---------|---------|---------|---------|---------|
+| **2** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |  |  |  |  |  |
+| **3 (mit neutralem Mittelwert)** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7`<br>`#b9b9b9` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |  |  |  |  |
+| **4** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/93abc9/80x30)<br>`#93abc9`<br>`#7689a1` | ![](https://singlecolorimage.com/get/f9cca1/80x30)<br>`#f9cca1`<br>`#c7a381` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |  |  |  |
+| **5 (mit neutralem Mittelwert)** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/93abc9/80x30)<br>`#93abc9`<br>`#7689a1` | ![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7`<br>`#b9b9b9` | ![](https://singlecolorimage.com/get/f9cca1/80x30)<br>`#f9cca1`<br>`#c7a381` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |  |  |
+| **6** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/7294bc/80x30)<br>`#7294bc`<br>`#5b7696` | ![](https://singlecolorimage.com/get/b2c1d6/80x30)<br>`#b2c1d6`<br>`#8e9aab` | ![](https://singlecolorimage.com/get/f8d8bb/80x30)<br>`#f8d8bb`<br>`#c6ad96` | ![](https://singlecolorimage.com/get/f9c087/80x30)<br>`#f9c087`<br>`#c79a6c` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |  |
+| **7 (mit neutralem Mittelwert)** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/7294bc/80x30)<br>`#7294bc`<br>`#5b7696` | ![](https://singlecolorimage.com/get/b2c1d6/80x30)<br>`#b2c1d6`<br>`#8e9aab` | ![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7`<br>`#b9b9b9` | ![](https://singlecolorimage.com/get/f8d8bb/80x30)<br>`#f8d8bb`<br>`#c6ad96` | ![](https://singlecolorimage.com/get/f9c087/80x30)<br>`#f9c087`<br>`#c79a6c` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |  |
+| **8** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/6189b6/80x30)<br>`#6189b6`<br>`#4e6e92` | ![](https://singlecolorimage.com/get/93abc9/80x30)<br>`#93abc9`<br>`#7689a1` | ![](https://singlecolorimage.com/get/c2cddd/80x30)<br>`#c2cddd`<br>`#9ba4b1` | ![](https://singlecolorimage.com/get/f7dec8/80x30)<br>`#f7dec8`<br>`#c6b2a0` | ![](https://singlecolorimage.com/get/f9cca1/80x30)<br>`#f9cca1`<br>`#c7a381` | ![](https://singlecolorimage.com/get/f8bb79/80x30)<br>`#f8bb79`<br>`#c69661` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |  |
+| **9 (mit neutralem Mittelwert)** | ![](https://singlecolorimage.com/get/1d6aa2/80x30)<br>`#1d6aa2`<br>`#175582` | ![](https://singlecolorimage.com/get/6189b6/80x30)<br>`#6189b6`<br>`#4e6e92` | ![](https://singlecolorimage.com/get/93abc9/80x30)<br>`#93abc9`<br>`#7689a1` | ![](https://singlecolorimage.com/get/c2cddd/80x30)<br>`#c2cddd`<br>`#9ba4b1` | ![](https://singlecolorimage.com/get/e7e7e7/80x30)<br>`#e7e7e7`<br>`#b9b9b9` | ![](https://singlecolorimage.com/get/f7dec8/80x30)<br>`#f7dec8`<br>`#c6b2a0` | ![](https://singlecolorimage.com/get/f9cca1/80x30)<br>`#f9cca1`<br>`#e0b891` | ![](https://singlecolorimage.com/get/f8bb79/80x30)<br>`#f8bb79`<br>`#c69661` | ![](https://singlecolorimage.com/get/f5a951/80x30)<br>`#f5a951`<br>`#c48741` |
+
+---  
+
+**Punktkarte**
+
+|          | 
+|----------|
+| `#1D6AA2`<br> `#175582` | 
+| ![](https://singlecolorimage.com/get/1D6AA2/80x40) | 
+
+:::
+
+
+::: {.example title="Beispiel Choroplethenkarte mit kontinuierlicher Farbpalette"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Karten/1_1_Karte_Kantone_kontinuierlich.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::  
+
+::: {.example title="Beispiel Choroplethenkarte mit divergierender Farbpalette"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Karten/1_1_Karte_Kantone_divergierend.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::  
+
+::: {.example title="Beispiel Heatmap mit kontinuierlicher Farbpalette"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Karten/2_Heatmap_Fortlaufend.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::  
+
+::: {.example title="Beispiel Treemap"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Karten/T1_treemap.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::  
+
+
+## Dumbbell-Diagramme  
+Dumbbell- oder Hantel-Diagramme sind verbundene Punktdiagramme, die verwendet werden, um zwei Beobachtungen (bspw. Männer und Frauen oder zwei Zeitpunkte) für verschiedene Kategorien miteinander zu vergleichen. Je grösser der Abstand zwischen den beiden Punkten, desto grösser die Differenz.
+
+
+### Verwendung 
+- **Darstellung von Veränderungen (über Zeit, zwischen Gruppen oder Bedingungen):**  
+  Visualisierung der Veränderungen zwischen zwei Zeitpunkten oder Zuständen pro Kategorie
+  
+- **Fokus auf «Bewegung»:**  
+  Fokus richtet sich auf die Veränderung oder Bewegung zwischen zwei Werten anstatt auf die absoluten Werten
+
+- **Reduzierte visuelle Überfrachtung:**  
+  Im Vergleich zu Balkendiagrammen verringern sie den visuellen «Ballast» und ermöglichen eine klarere Darstellung.  
+
+- **Intuitive Vergleichbarkeit:**  
+  Sie bieten eine intuitive und effektive Möglichkeit, zwei Beobachtungssätze visuell zu vergleichen. 
+
+### Stärken und Schwächen  
+| ✅ Stärken | ❌ Schwächen |
+|--------------|--------------|
+| Sie lenken die Aufmerksamkeit auf die Veränderung oder Bewegung zwischen zwei Werten, anstatt auf die absoluten Grössen. | Nicht geeignet, wenn der Fokus auf den absoluten Werten per se und nicht der Differenz oder Veränderung liegt |
+| Sie bieten eine intuitive und effektive Möglichkeit, zwei Beobachtungssätze visuell zu vergleichen. | Nicht geeignet für Daten mit mehr als zwei Beobachtungen pro Kategorie |
+| Im Vergleich zu Balkendiagrammen verringern sie den visuellen «Ballast» und ermöglichen eine klarere Darstellung. | Weniger verbreitete Darstellungsart |
+
+
+### Beispiele  
+
+::: {.color title="Farben Dumbbell-Grafiken" }
+
+| 1 | 2/3 | 2/3 | 4 | 5 | 6 |
+|---|---|---|---|---|---------|
+| ![](https://singlecolorimage.com/get/0355ac/80x30)<br>`#0355ac` | ![](https://singlecolorimage.com/get/559F41/80x30)<br>`#559F41` | ![](https://singlecolorimage.com/get/f28f1c/80x30)<br>`#f28f1c` | ![](https://singlecolorimage.com/get/C4003D/80x30)<br>`#C4003D` | ![](https://singlecolorimage.com/get/50B5E0/80x30)<br>`#50B5E0` | ![](https://singlecolorimage.com/get/979797/80x30)<br>`#979797` |
+  
+:::
+  
+  
+::: {.example title="Beispiel Dumbbell-Grafik"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Hantel_Dumbellgrafiken/H1_Dumbell_Punkte.html" width="600" height="400" frameborder="0"></iframe>  
+:::
+:::  
+
+
+
+## Lollipop-Diagramme  
+Bei Lollipop-Diagrammen handelt es sich um eine Art Balkendiagramm, wo aber statt Balken eine dünne Linie mit einem Punkt am Ende der Linie verwendet wird, um den jeweiligen Wert der Kategorie abzubilden. Die Linie dient als «Leitplanke» und der Punkt fokussiert auf den eigentlich darzustellenden Wert.  
+
+### Verwendung 
+- Für grosse Zahlen gut geeignet und wenn alle Zahlen sehr gross sind (z.B. alle über 80%), weil dann Balken «dominant» wirken. 
+- Trends und Ausreisser lassen sich leichter erkennen → Farblich markieren.  
+- Als Alternative zu Balken- und Säulendiagrammen einsetzbar (sowohl horizontal als auch vertikal verwendbar).  
+
+### Stärken und Schwächen  
+| ✅ Stärken | ❌ Schwächen |
+|--------------|--------------|
+| Visuell ansprechend, fesselt die Aufmerksamkeit |  Nicht geeignet für geschichtete Daten |
+|  Platzsparend: Es können mehr Daten auf wenig Platz gezeigt werden als bei Balkendiagrammen. | Bei kleinen Datensätzen mit lediglich zwei oder drei Kategorien kann die Grafik karg und unzusammenhängend wirken.  |
+
+### Beispiele  
+
+::: {.color title="Farben Karten" }
+
+| 1 | 2/3 | 2/3 | 4 | 5 | 6 |
+|---|---|---|---|---|---------|
+| ![](https://singlecolorimage.com/get/0355ac/80x30)<br>`#0355ac` | ![](https://singlecolorimage.com/get/559F41/80x30)<br>`#559F41` | ![](https://singlecolorimage.com/get/f28f1c/80x30)<br>`#f28f1c` | ![](https://singlecolorimage.com/get/C4003D/80x30)<br>`#C4003D` | ![](https://singlecolorimage.com/get/50B5E0/80x30)<br>`#50B5E0` | ![](https://singlecolorimage.com/get/979797/80x30)<br>`#979797`<br> ![](https://singlecolorimage.com/get/bebebe/80x30)<br>`#bebebe` |
+  
+:::
+  
+  
+::: {.example title="Beispiel Lollipop-Diagramm mit Kategorien in drei Gruppen"}  
+::: {.iframe-container}
+<iframe src="Beispiele_Styleguide/Lollipop/LP4_Lollipop_3Farben.html" width="600" height="350" frameborder="0"></iframe>  
+:::
+:::  
+
+
+
+<!-- # Umsetzung in Highcharts -->
+
+<!--  <https://www.highcharts.com/> -->
+
+

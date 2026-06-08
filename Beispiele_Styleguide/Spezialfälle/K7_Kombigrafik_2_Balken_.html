@@ -1,0 +1,265 @@
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+  <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts-more.js"></script>
+</head>
+<center>
+  <div id="2024_06_Religion_Nationalitaet_2010_20_2" style="max-width: 800px; height: 500px"></div>
+</center>
+<script>
+  $(document).ready(function () {
+    var chart = {
+      type: 'bar',
+      spacingBottom: 45,
+      //plotBorderWidth: 1,
+      marginTop: 120,
+      events: {
+        render: function () {
+          if (!this.title1) {
+            this.title1 = this.renderer.text('Schweiz', this.plotWidth * 0.41, this.plotTop - 10).add().toFront();
+            this.title2 = this.renderer.text('Ausland', this.plotWidth * 0.86, this.plotTop - 10).add().toFront();
+          
+          } else {
+            this.title1.attr({ x: this.plotWidth * 0.41 })
+            this.title2.attr({ x: this.plotWidth * 0.86 })
+          }
+        }
+      }
+    };
+
+    var plotOptions = {
+      bar: {
+        stacking: 'normal',
+        dataLabels: {
+          enabled: true,
+          formatter: function () {
+            return `${Math.round(this.y)}%`;
+          },
+          useHTML: true
+        },
+        //  borderColor: "#175582",
+        borderWidth: 2,
+        //          pointWidth: 18,
+        borderRadius: 1
+      }
+
+    };
+
+    var title = {
+      text: 'Religionszugehörigkeit nach Staatsbürgerschaft',
+      style: {
+        fontSize: '25px'
+      },
+      align: 'left'
+    };
+
+    var subtitle = {
+      text: 'Ausländische Wohnbevölkerung und schweizerische Wohnbevölkerung ab 15 Jahren nach Religion/Konfession, Kanton Thurgau, 2010/12 und 2020/22, Anteile in %',
+      style: {
+        fontSize: '12px'
+      },
+      align: 'left'
+    };
+
+    var yAxis = [{
+      min: 0,
+      tickInterval: 10,
+      labels: {
+        enabled: false
+      },
+      width: '45%',
+      title: {
+        text: ''
+      },
+      gridLineWidth: 1,
+      plotLines: [{
+        value: 0, // 0er-Linie
+        width: 1.3,
+        zIndex: 1,
+        color: "#616161"
+    }]
+      
+    }, {
+      width: '45%',
+      offset: 0,
+      labels: {
+        enabled: false
+      },
+      left: '45%',
+      tickInterval: 10,
+      title: {
+        text: "",
+      },      plotLines: [{
+        value: 0, // 0er-Linie
+        width: 1.3,
+        zIndex: 1,
+        color: "#616161"
+    }]
+    }];
+
+    var xAxis = {
+      zIndex: 1,
+      tickColor: '#ffffff',
+      categories: ['Evangelisch-reformiert',
+                'Römisch-katholisch',
+                'Andere christliche<br>Glaubensgemeinschaften',
+                'Islamische<br>Glaubensgemeinschaften',
+                'Andere<br>Religionsgemeinschaften',
+                'Ohne<br>Religionszugehörigkeit',
+                'Religionszugehörigkeit<br>unbekannt'],
+      labels: {
+        useHTML: true,
+
+      }
+    };
+
+    var tooltip = {
+            useHTML: true,
+            shared: true, // Gemeinsamer Tooltip für beide Serien
+            formatter: function () {
+                let tooltipContent = '<b>' + this.point.category + '</b><br>';
+                this.points.forEach(function (point) {
+                    if (point.series.type === 'errorbar') {
+                        // Darstellung für das Vertrauensintervall
+                        var low = Highcharts.numberFormat(point.point.low, 1, '.', "'");
+                        var high = Highcharts.numberFormat(point.point.high, 1, '.', "'");
+                        tooltipContent += '(Vertrauensintervall: ' + low + "" + '-' + high + "" + ' %) <br>';
+                    } else {
+                        // Darstellung für die Hauptserie
+                        tooltipContent += '<span style="color:' + point.color + '">\u25CF</span> ' +
+                            point.series.name + ': <b>' + Highcharts.numberFormat(point.y, 1, '.', "'") + "" + ' %</b><br>';
+                    }
+                });
+                return tooltipContent;
+            }
+        };
+
+
+    var series = [{
+    name: 'Schweizer Staatsbürgerschaft',
+    color: '#1d6aa2',
+    borderColor: "#175582",
+    yAxis: 0,
+    data: [36.9, 27.1, 6.0, 2.8, 0.7, 26.1, 0.5],
+},{
+    name: 'Vertrauensintervalle (Schweiz)',
+    type: 'errorbar',
+    yAxis: 0,
+    data: [
+        [35.5, 38.3],
+        [25.9, 28.3],
+        [5.5, 6.5],
+        [2.5, 3.1],
+        [0.6, 0.8],
+        [25.1, 27.1],
+        [0.4, 0.6]
+    ]
+}, {
+    name: 'Ausländische Staatsbürgerschaft',
+    color: '#96C2E8',
+    borderColor: "#789bba",
+    yAxis: 1,
+    data: [6.9, 32.5, 7.1, 17.5, 1.8, 33.6, 0.8],
+},  {
+    name: 'Vertrauensintervalle (Ausland)',
+    type: 'errorbar',
+    yAxis: 1,
+    data: [
+        [6.2, 7.6],
+        [31.5, 33.5],
+        [6.8, 7.4],
+        [16.8, 18.2],
+        [1.6, 2.0],
+        [32.6, 34.6],
+        [0.7, 0.9]
+    ]
+}];
+
+    var legend = {
+      enabled: false,
+      layout: 'horizontal',
+      align: 'center',
+      verticalAlign: 'bottom',
+      padding: 25,
+      reversed: true,
+      symbolPadding: 10,
+      symbolWidth: 25,
+      margin: -20,
+      itemStyle: {
+        fontWeight: 'normal'
+      },
+      itemHiddenStyle: {
+        "text-decoration": "none"
+      },
+    };
+
+    var credits = {
+      text: 'Amt für Daten und Statistik Thurgau <br>Datenquelle: Bundesamt für Statistik, Stukturerhebungen 2020-2022',
+      href: false,
+      style: {
+        color: '#999999',
+        cursor: false,
+        fontSize: '10px'
+      },
+      position: {
+        align: 'left',
+        x: 10,
+        y: -20
+      }
+    };
+
+    var exporting = {
+      allowHTML: true,
+      enabled: true,
+      filename: '2024_06_Religion_Nationalitaet_2010_20_2',
+      buttons: {
+        contextButton: {
+          menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+        }
+      },
+    };
+
+    var highchartsOptions = Highcharts.setOptions({
+      lang: {
+        decimalPoint: '.',
+        thousandsSep: "'",
+        months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+        weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+        shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+        contextButtonTitle: 'Drucken, Download, Export',
+        downloadJPEG: 'Download JPEG Bild',
+        downloadPNG: 'Download PNG Bild',
+        downloadSVG: 'Download SVG Vektor Bild',
+        downloadXLS: 'Download XLS',
+        printChart: 'Bild drucken',
+        viewData: 'Datentabelle ein-/ausblenden',
+        resetZoom: "Zoom zurücksetzen",
+        resetZoomTitle: "Zoom zurücksetzen",
+        drillUpText: "Zurück",
+        viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+        exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+      }
+    });
+
+
+    var json = {};
+    json.chart = chart;
+    json.plotOptions = plotOptions;
+    json.title = title;
+    json.subtitle = subtitle;
+    json.yAxis = yAxis;
+    json.xAxis = xAxis;
+    json.tooltip = tooltip;
+    json.series = series;
+    json.legend = legend;
+    json.credits = credits;
+    json.exporting = exporting;
+    json.highchartsOptions = highchartsOptions;
+
+    $('#2024_06_Religion_Nationalitaet_2010_20_2').highcharts(json);
+  });
+</script>

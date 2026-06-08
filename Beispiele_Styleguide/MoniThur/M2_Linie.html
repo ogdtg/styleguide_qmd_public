@@ -1,0 +1,196 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts-more.js"></script>
+    <script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/annotations.js"></script>
+   
+</head>
+<center>
+    <div id="2025_03_G7_2a_Gewaltstraftaten_2008_2024" style="max-width: 800px; height: 500px"></div>
+</center>
+<script>
+    $(document).ready(function() {
+        var chart = {
+            type: 'line',
+            spacingBottom: 60,
+            //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+        };
+
+        var plotOptions = {
+            line: {
+                lineWidth: 3,
+                connectNulls: true,  
+                label: {
+                    connectorAllowed: false
+                },
+                marker: {
+                    enabled: false
+                },
+                events: {
+                    legendItemClick: function() {
+                        return false;
+                    }
+                }
+            }
+        };
+
+        var title = {
+            text: "Gewaltstraftaten pro 100'000 Einwohner",
+            style: {
+                    fontSize: '15px'
+                },
+                align: 'left'
+        };
+
+        var yAxis = {
+            gridLineWidth: 1,
+            lineWidth: 0,
+            title: {
+                text: ''
+            },
+            min: 0
+        };
+
+        var xAxis = {
+            categories: ['2000','2001','2002','2003','2004','2005','2006','2007','2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+            tickPositions: [0,8,10,15,20,24],
+            plotBands: [{ // Hinzufügen des grauen Hintergrunds
+                from: 0, // Start bei 2000 (Index 0)
+                to: 8, // Ende bei 2012 (Index 12)
+                color: 'rgba(200, 200, 200, 0.2)', // Graue Farbe mit Transparenz
+                zIndex: 0 // Hinter alle anderen Elemente
+            }]
+        };
+
+        var annotations = [{
+            labelOptions: {
+                backgroundColor: 'transparent',
+                verticalAlign: 'top',
+                borderColor: 'transparent',
+                style: {
+                    fontSize: '12px',
+                    fontWeight: 'normal',
+                    color: '#7689a1'
+                }
+            },
+            labels: [{
+                point: {
+                    x: 4, // Position in den Kategorien (2006)
+                    y: 15, // Y-Wert (auf Y-Achse)
+                    xAxis: 0,
+                    yAxis: 0
+                },
+                text: 'Für diesen Zeitraum<br>sind keine Daten verfügbar'
+            }]
+        }];
+
+        var tooltip = {
+            	formatter: function() {
+            	return '<span style="font-size:11px">' + this.point.category +  '</span> <br>' + this.series.name + '</span>: <b>' + this.point.y.toFixed(1) + ' % </b><br/>';
+            }
+    	};
+
+        var series = [{
+            name: "3-Jahresdurchschnitt Gewaltstraftaten pro 100'000 Einwohner",
+            color: '#0355ac',  
+            data: ['','','','','','','','','',8.5,8.8,10.5,11.0,9.3,8.0,8.9,11.0,13.0,12.6,12.3,12.2,16.6,19.4,20.1],
+            marker: {
+                enabled: false,
+                radius: 4,
+              	symbol: 'circle'
+            },
+            zIndex: 11
+        }, {
+            name: "Gewaltstraftaten pro 100'000 Einwohner",   
+            color: '#bebebe',  
+            data: ['','','','','','','','',9.9,8.2,7.3,10.8,13.4,8.9,5.7,9.4,11.5,12.1,15.2,10.4,11.3,14.7,23.5,19.8,17.1],
+            marker: {
+                enabled: false,
+                radius: 4,
+              	symbol: 'circle'
+            },
+            zIndex: 2
+        },];
+
+        var legend = {
+            enabled: true,
+            align: 'left',
+            verticalAlign: 'top',
+            layout: 'horizontal',
+            padding: 10,
+            symbolWidth: 25,
+            itemStyle: {
+                fontWeight: 'bold',
+                fontSize: "12px"}
+            };
+
+            var credits = {
+    			text: 'Amt für Daten und Statistik Thurgau <br>Datenquelle: Kantonspolizei Thurgau, Thurgauer Kriminalstatistik; Amt für Daten und Statistik Thurgau, Kantonale Bevölkerungserhebung',
+    			href: false,
+                style: {
+                	color:'#999999',
+                    cursor: false,
+                    fontSize:'10px',
+                    width: '300px'
+                },
+    			position: {
+      				align: 'left',
+      				x: 10,
+      				y: -30
+    			}
+  			};
+
+        var exporting = {
+            allowHTML: true,
+            enabled: true,
+            filename: '2024_03_G7_2a_Gewaltstraftaten_2008_2023',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            }
+        };
+
+        var highchartsOptions = Highcharts.setOptions({
+            lang: {
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle ein-/ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+            }
+        });
+
+        var json = {};
+        json.chart = chart;
+        json.annotations = annotations;
+        json.plotOptions = plotOptions;
+        json.title = title;
+        json.yAxis = yAxis;
+        json.xAxis = xAxis;
+        json.tooltip = tooltip;
+        json.series = series;
+        json.legend = legend;
+        json.credits = credits;
+        json.exporting = exporting;
+        json.highchartsOptions = highchartsOptions;
+
+        $('#2025_03_G7_2a_Gewaltstraftaten_2008_2024').highcharts(json);
+    });
+</script>

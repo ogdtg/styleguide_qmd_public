@@ -1,0 +1,177 @@
+<head>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+  <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+  <script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/drilldown.js"></script>
+</head>
+
+<center>
+  <div id="2024_08_Doppelbuerger_ArtErwerb" style="height: 450px; max-width: 800px;"></div>
+</center>
+
+<script>
+  $(document).ready(function() {
+    var chart = {
+      type: 'pie',
+      spacingBottom: 50,
+      //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+    };
+
+    var plotOptions = {
+      series: {
+        allowPointSelect: true,
+        minSize: 160, // legt die minimale Grösse des Containers fest
+        cursor: 'pointer',
+        dataLabels: [{
+          enabled: true,
+          distance: 10
+        }, {
+          enabled: true,
+          distance: -30,
+          format: '{point.percentage:.0f}%',
+          style: {
+            fontSize: '15px',
+            textOutline: 'none',
+            opacity: 0.8
+          },
+          filter: {
+            operator: '>',
+            property: 'percentage',
+            value: 7
+          }
+        }]
+      }
+    };
+
+    var title = {
+      text: 'Fast jeder dritte Doppelbürger besitzt die Schweizer<br>Staatsangehörigkeit seit Geburt',
+      style: {
+        fontSize: '18px',
+      },
+      align: 'left'
+    };
+
+    var subtitle = {
+      text: 'Ständige schweizerische Wohnbevölkerung ab 15 Jahren nach Erwerb der Doppelbürgerschaft, Kanton Thurgau, 2020/2022, Anteile in %',
+      style: {
+        fontSize: '12px'
+      },
+      align: 'left'
+    };
+
+    var series = [{
+      innerSize: '40%',
+      name: 'Art des Erwerbs der Schweizer Staatsangehörigkeit',
+      colorByPoint: true,
+      data: [{
+        name: 'Schweizer/-in seit Geburt',
+        y: 31.3,
+        selected: true,
+        color: "#1D6AA2"
+      }, {
+        name: 'Schweizer/-in durch Einbürgerung',
+        y: 68.7,
+        selected: true,
+        color: "#add9a1"
+      }]
+    }];
+
+    var tooltip = {
+      formatter: function() {
+        if (this.point.name == 'Schweizer/-in seit Geburt') {
+          return '<span style="font-size:11px">' + this.series.name + '</span><br>' +
+                 '<span style="color:' + this.point.color + '">\u25CF </span>' +
+                 '<span style="font-weight: normal;">' + this.point.name + '</span>: <b>' +
+                  Highcharts.numberFormat(this.y, 1) + ' %<br>' +
+                 'Vertrauensintervall: 29.9-32.7 %';
+        } else if (this.point.name == 'Schweizer/-in durch Einbürgerung') {
+          return '<span style="font-size:11px">' + this.series.name + '</span><br>' +
+                 '<span style="color:' + this.point.color + '">\u25CF </span>' +
+                 '<span style="font-weight: normal;">' + this.point.name + '</span>: <b>' +
+                  Highcharts.numberFormat(this.y, 1) + ' %<br>' +
+                 'Vertrauensintervall: 67.3-70.1 %';
+        } else {
+          return '<span style="font-size:11px">' + this.series.name + '</span><br>' +
+                 '<span style="color:' + this.point.color + '">\u25CF </span>' +
+                 '<span style="font-weight: normal;">' + this.point.name + '</span>: <b>' +
+                  Highcharts.numberFormat(this.y, 1) + ' %<br/>';
+        }
+      }
+    };
+
+    var legend = {
+      layout: 'horizontal',
+      align: 'center',
+      verticalAlign: 'bottom',
+      padding: 30,
+      itemDistance: 20,
+      symbolPadding: 10,
+      symbolWidth: 25,
+      margin: -30,
+      itemStyle: {
+        fontWeight: 'normal'
+      }
+    };
+
+    var credits = {
+      text: 'Amt für Daten und Statistik Thurgau <br>Datenquelle: Bundesamt für Statistik, Strukturerhebungen 2020-2022',
+      href: false,
+      style: {
+        cursor: false,
+        fontSize: '10px'
+      },
+      position: {
+        align: 'left',
+        x: 10,
+        y: -25
+      }
+    };
+
+    var exporting = {
+      allowHTML: true,
+      enabled: true,
+      filename: '2024_08_Doppelbuerger_ArtErwerb',
+      buttons: {
+        contextButton: {
+          menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+        }
+      }
+    };
+
+    var lang = {
+      contextButtonTitle: 'Drucken, Download, Export',
+      downloadJPEG: 'Download JPEG Bild',
+      downloadPNG: 'Download PNG Bild',
+      downloadSVG: 'Download SVG Vektor Bild',
+      printChart: 'Bild drucken',
+      downloadXLS: 'Download XLS',
+      viewData: 'Datentabelle ein-/ausblenden',
+      hideData: 'Datentabelle ein-/ausblenden',
+      viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+      exitFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+      decimalPoint: '.',
+      thousandsSep: "'"
+    };
+
+
+    var json = {
+      chart: chart,
+      plotOptions: plotOptions,
+      title: title,
+      subtitle: subtitle,
+      series: series,
+      legend: legend,
+      tooltip: tooltip,
+      credits: credits,
+      exporting: exporting,
+      lang: lang
+    };
+
+    $('#2024_08_Doppelbuerger_ArtErwerb').highcharts(json);
+  });
+
+</script>

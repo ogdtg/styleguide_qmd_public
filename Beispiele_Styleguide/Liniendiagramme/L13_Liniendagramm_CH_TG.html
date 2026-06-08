@@ -1,0 +1,167 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/series-label.js"></script>
+</head>
+<center>
+    <div id="2023_10_Wahlbeteiligung_NRWahlen_1955_2023" style="max-width: 800px; height: 500px"></div>
+</center>
+<script>
+    $(document).ready(function () {
+        var chart = {
+            type: 'line',
+            spacingBottom: 50,
+            //backgroundColor: "lightgrey"
+        };
+        var title = {
+            text: '2023 gingen wieder mehr Thurgauer Wahlberechtigte an die Urne als an den letzten eidgenössischen Wahlen',
+            style: {
+                fontSize: '25px'
+            },
+            align: 'left'
+        };
+
+
+        var subtitle = {
+            text: 'Nationalratswahlen 1955-2023, <span style="color: #1E8501"><b>Kanton Thurgau</b></span> und <span style="color: #979797"><b>Schweiz</b></span>, Wahlbeteiligung in %',
+            style: {
+                fontSize: '12px'
+            },
+            align: 'left'
+        };
+
+        var plotOptions = {
+            line: {
+                marker: {
+                    enabled: false
+                },
+                lineWidth: 3
+            },
+        };
+
+        var xAxis = {
+            type: 'category',
+            tickInterval: 2,
+            categories: [1955, 1959, 1963, 1967, 1971, 1975, 1979, 1983, 1987, 1991, 1995, 1999, 2003, 2007, 2011, 2015, 2019, 2023],
+            tickWidth: 0,
+            tickPositions: [0, 3, 6, 9, 12, 15, 17]
+        };
+
+        var yAxis = {
+            gridLineWidth: 1,
+            lineWidth: 0,
+            title: '',
+            min: 0,
+            tickInterval: 10
+        };
+        var series = [{
+            name: 'Wahlbeteiligung Thurgau',
+            color: '#1E8501',
+            data: [74.2, 74.1, 73.2, 70.9, 62, 56.6, 48.3, 52.7, 48.5, 47.1, 44.1, 44.6, 42.9, 46.9, 46.7, 46.6, 42.4, 46.6],
+            zIndex: 10
+        }, {
+            name: 'Wahlbeteiligung Schweiz',
+            color: '#bebebe',
+            data: [70.1, 68.5, 66.1, 65.7, 56.9, 52.4, 48, 48.9, 46.5, 46, 42.2, 43.3, 45.2, 48.3, 48.5, 48.5, 45.1, 46.6],
+            marker: {
+                symbol: 'circle'
+            }
+        }];
+
+        var tooltip = {
+            formatter: function () {
+                return '<span style="font-size:11px; font-weight: bold">' + this.key + '<br><span style="color:' + this.series.color + '">\u25CF</span> ' + this.series.name + ': <b>' + Highcharts.numberFormat(this.y, 1) + ' %';
+            }
+        };
+
+        var legend = {
+            enabled: false,
+            layout: 'horizontal',
+            align: 'center',
+            verticalAlign: 'bottom',
+            padding: 25,
+            symbolPadding: 10,
+            symbolWidth: 25,
+            margin: -10,
+            itemStyle: {
+                fontWeight: 'normal'
+            }
+        };
+
+        var credits = {
+            text: 'Amt für Daten und Statistik Thurgau <br>Datenquellen: Bundesamt für Statistik, Staatskanzlei Thurgau',
+            href: false,
+            style: {
+                color: '#999999',
+                cursor: false,
+                fontSize: '10px'
+            },
+            position: {
+                align: 'left',
+                x: 10,
+                y: -25
+            }
+        };
+        var exporting = {
+            allowHTML: true,
+            enabled: true,
+            filename: '2023_10_Wahlbeteiligung_NRWahlen_1955_2023',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            },
+
+        };
+
+        var highchartsOptions = Highcharts.setOptions({
+            lang: {
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle ein-/ausblenden',
+                hideData: 'Datentabelle ein-/ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                numericSymbols: null,
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+            }
+        });
+
+
+
+        var json = {};
+        json.chart = chart;
+        json.title = title;
+        json.plotOptions = plotOptions;
+        json.subtitle = subtitle;
+        json.yAxis = yAxis;
+        json.xAxis = xAxis;
+        json.series = series;
+        json.tooltip = tooltip;
+        json.legend = legend;
+        json.credits = credits;
+        json.exporting = exporting;
+        json.highchartsOptions = highchartsOptions;
+
+
+        $('#2023_10_Wahlbeteiligung_NRWahlen_1955_2023').highcharts(json);
+    });
+
+
+
+</script>

@@ -1,0 +1,203 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+<script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+<script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+
+<center>
+    <div id="2024_02_Zivilstand_Alter_2023" style="max-width: 800px; height: 650px"></div>
+</center>
+<script>
+    $(document).ready(function () {
+        var chart = {
+            type: 'bar',
+            spacingBottom: 50,
+            //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+        };
+
+        var plotOptions = {
+            bar: {
+                stacking: 'normal',
+                borderWidth: 2,
+                borderRadius: 1,
+                dataLabels: {
+                    enabled: true,
+                    formatter: function () {
+                        // Zeige nur Beschriftungen an, wenn der Wert größer als 5 ist
+                        if (this.y > 2000) {
+                            return Highcharts.numberFormat(this.y, 0); //immer eine Nachkommastelle anzeigen
+                        } else {
+                            return null;
+                        }
+                    },
+                    style: {
+                        textOutline: 'none', // Entfernt den Textumriss
+                        fontSize: '11px',
+
+                    }
+                },
+                events: {
+                    legendItemClick: function () {
+                        return false;
+                    }
+                }
+            }
+        };
+
+        var title = {
+            text: 'Ab einem Alter von 35 Jahren (bis 84 Jahre) ist die<br>Mehrheit verheiratet',
+            style: {
+                fontSize: '18px'
+            },
+            align: 'left'
+        };
+
+        var subtitle = {
+            useHTML: true,
+            text: 'Wohnbevölkerung nach Alter und Zivilstand, Kanton Thurgau, 2023, in Personen',
+            style: {
+                fontSize: '12px'
+            },
+            align: 'left'
+        };
+
+        var yAxis = {
+            gridLineWidth: 1,
+            lineWidth: 0,
+            title: '',
+            opposite: true,
+            labels: { //fügt tausender Trennzeichen auf Y-achse hinzu
+                formatter: function () {
+                    return Highcharts.numberFormat((this.value), 0);
+                }
+            }
+        };
+
+        var xAxis = {
+            categories: ['0-4', '5-9', '10-14', '15-19', '20-24', '25-29', '30-34', '35-39', '40-44', '45-49', '50-54', '55-59', '60-64', '65-69', '70-74', '75-79', '80-84', '85-89', '90+'],
+            reversed: false
+        };
+        var series = [{
+            name: 'Ledig',
+            color: '#1D6AA2',
+            borderColor: "#175582",
+            index: 4,
+            data: [14888, 15699, 14672, 13984, 14027, 13327, 10291, 7399, 5382, 3851, 3416, 3160, 2232, 1386, 886, 615, 332, 201, 112
+            ]
+        }, {
+            name: 'Verheiratet',
+            color: '#ADD9A1',
+            borderColor: "#8aae81",
+            index: 3,
+            data: [0, 0, 0, 19, 678, 3799, 9801, 12861, 13155, 12162, 13050, 15049, 13659, 11184, 8890, 6874, 4100, 1786, 526
+            ]
+        }, {
+            name: 'Geschieden',
+            color: '#F5A951',
+            borderColor: "#c48741",
+            index: 2,
+            data: [0, 0, 0, 0, 12, 112, 513, 1069, 1814, 2280, 3208, 4375, 4205, 3155, 2347, 1668, 908, 356, 143
+            ]
+        }, {
+            name: 'Verwitwet',
+            index: 1,
+            color: '#96C2E8',
+            borderColor: "#789bba",
+            data: [0, 0, 0, 0, 0, 4, 14, 33, 75, 133, 243, 539, 841, 1171, 1545, 2043, 2477, 2177, 1697
+            ]
+        }, {
+            useHTML: true,
+            name: 'Sonst. Zivilstand \xB9',
+            color: '#e7e7e7',
+            borderColor: "#b9b9b9",
+            index: 0,
+            data: [0, 0, 0, 0, 4, 4, 27, 25, 39, 39, 55, 59, 38, 23, 13, 8, 5, 0, 2
+            ]
+        }]
+
+        var legend = {
+            reversed: true,
+            layout: 'horizontal',
+            align: 'left',
+            verticalAlign: 'top',
+            y: 0,
+            symbolHeight: 17,
+            symbolWidth: 17,
+            symbolRadius: 0,
+            itemStyle: {
+                fontSize: '11.5px',
+                fontWeight: 'bold'
+            }
+        };
+
+        var credits = {
+            text: '<b>\xB9</b> Personen in eingetragener oder aufgelöster Partnerschaft, Unverheiratete (wegen <br>Ungültigkeitserklärung einer Ehe) oder mit unbekanntem Zivilstand<br>Datenquelle: Amt für Daten und Statistik Thurgau, Kantonale Bevölkerungserhebung',
+            href: false,
+            style: {
+                color: '#999999',
+                cursor: false,
+                fontSize: '10px'
+            },
+            position: {
+                align: 'left',
+                x: 10,
+                y: -30
+            }
+        };
+        var exporting = {
+            allowHTML: true,
+            enabled: true,
+            filename: '2024_02_Zivilstand_Alter_2023',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            }
+        };
+
+        var tooltip = {
+            pointFormat: '{series.name}: <b>{point.y:,.0f}</b> Personen',
+            shared: false
+        };
+
+        var highchartsOptions = Highcharts.setOptions({
+            lang: {
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle ein-/ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+            }
+        });
+
+        var json = {};
+        json.chart = chart;
+        json.plotOptions = plotOptions;
+        json.title = title;
+        json.subtitle = subtitle;
+        json.yAxis = yAxis;
+        json.xAxis = xAxis;
+        json.series = series;
+        json.legend = legend;
+        json.credits = credits;
+        json.exporting = exporting;
+        json.tooltip = tooltip;
+        json.highchartsOptions = highchartsOptions;
+
+        $('#2024_02_Zivilstand_Alter_2023').highcharts(json);
+    });
+</script>

@@ -1,0 +1,440 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/annotations.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/series-label.js"></script>
+    <script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+</head>
+<center>
+    <div id="2024_10_BIP_Schweiz_Kantone_2022" style="max-width: 800px; height: 750px"></div>
+</center>
+<script>
+
+    const data = [
+        { name: 'Zürich', x: 2.9, y: 104620 },
+        { name: 'Bern', x: 2.1, y: 85151 },
+        { name: 'Luzern', x: 3.5, y: 75544 },
+        { name: 'Uri', x: 2.3, y: 58392 },
+        { name: 'Schwyz', x: 3.4, y: 70739 },
+        { name: 'Obwalden', x: 3.6, y: 74902 },
+        { name: 'Nidwalden', x: 2.6, y: 74952 },
+        { name: 'Glarus', x: 1, y: 75430 },
+        { name: 'Zug', x: 2.1, y: 192958 },
+        { name: 'Freiburg', x: 1.7, y: 64502 },
+        { name: 'Solothurn', x: 2.2, y: 73803 },
+        { name: 'Basel-Stadt', x: 1.6, y: 209782 },
+        { name: 'Basel-Landschaft', x: 0.2, y: 77693 },
+        { name: 'Schaffhausen', x: 2.1, y: 100959 },
+        { name: 'Appenzell A. Rh.', x: 2, y: 67341 },
+        { name: 'Appenzell I. Rh.', x: 3.6, y: 75526 },
+        { name: 'St. Gallen', x: 1.6, y: 85320 },
+        { name: 'Graubünden', x: 4.3, y: 82817 },
+        { name: 'Aargau', x: 0.4, y: 67224 },
+        { name: 'Thurgau', x: 0.9,y: 70504 , datalabels: {enabled: true}, color: '#87bf77',  marker: {lineColor: "#1E8501"} },
+        { name: 'Tessin', x: 4.3, y: 102190 },
+        { name: 'Waadt', x: -0.9, y: 78021 },
+        { name: 'Wallis', x: 3.9, y: 61387 },
+        { name: 'Neuenburg', x: 5.6, y: 106165 },
+        { name: 'Genf', x: 3.3, y: 119644 },
+        { name: 'Jura', x: 7.7, y: 78546 },
+        { name: 'Schweiz', x: 2.2, y: 90131 }
+
+
+
+    ];
+
+    const series_tg = data.filter(point => point.x == 0.9 && point.y ==70504);  // Tiefes BIP/Einw. / Höhere Veränderung als CH
+    const series1 = data.filter(point => point.x < 2.2 && point.y > 90131);  // Tiefes BIP/Einw. / Höhere Veränderung als CH
+    const series2 = data.filter(point => point.x < 2.2 && point.y <= 90131  /*&& point.x != 0.9 && point.y != 70504*/); // Tiefes BIP/Einw. / Tiefere Veränderung als CH
+    const series3 = data.filter(point => point.x > 2.2 && point.y > 90131);  // Hohes BIP/Einw. / Höhere Veränderung als CH
+    const series4 = data.filter(point => point.x > 2.2 && point.y <= 90131); // Hohes BIP/Einw. / Tiefere Veränderung als CH
+
+
+    $(document).ready(function () {
+        var chart = {
+            type: 'scatter',
+            zoomType: 'xy',
+            spacingBottom: 55,
+            marginLeft: 80,
+            //backgroundColor: "lightgrey"
+        };
+        var title = {
+            text: '2022 wuchs das BIP pro Einwohner im Thurgau vergleichsweise<br>schwach und lag deutlich unter dem der Gesamtschweiz ',
+            style: {
+                fontSize: '18px'
+            },
+            align: 'left'
+        };
+
+
+        var subtitle = {
+            text: 'Schweiz und Kantone, 2022, provisorische Daten',
+            style: {
+                fontSize: '12px'
+            },
+            align: 'left'
+        };
+
+        var annotations = [{
+            labelOptions: {
+                backgroundColor: 'transparent',
+                verticalAlign: 'top',
+                borderColor: 'transparent',
+                style: {
+                    fontSize: '10px',
+                    fontWeight: 'normal',
+                    color: '#c7a381'
+                }
+            },
+            labels: [{
+                text: "Hohes BIP pro Einwohner /<br>tiefere Veränderung als Schweiz",
+                point: {
+                    xAxis: 0,
+                    yAxis: 0,
+                    x: -1.5,
+                    y: 95000
+                },
+            }]
+        }, {
+            labelOptions: {
+                backgroundColor: 'transparent',
+                verticalAlign: 'top',
+                borderColor: 'transparent',
+                style: {
+                    fontSize: '10px',
+                    fontWeight: 'normal',
+                    color: '#c48741'
+                }
+            },
+            labels: [{
+                text: "Tiefes BIP pro Einwohner /<br>tiefere Veränderung als Schweiz",
+                point: {
+                    xAxis: 0,
+                    yAxis: 0,
+                    x: -1.5,
+                    y: 88000
+                },
+
+
+            }]
+        }, {
+            labelOptions: {
+                backgroundColor: 'transparent',
+                verticalAlign: 'top',
+                borderColor: 'transparent',
+                style: {
+                    fontSize: '10px',
+                    fontWeight: 'normal',
+                    color: '#175582'
+                }
+            },
+            labels: [{
+                text: "Hohes BIP pro Einwohner /<br>höhere Veränderung als Schweiz",
+                point: {
+                    xAxis: 0,
+                    yAxis: 0,
+                    x: 8,
+                    y: 95000
+                },
+
+
+            }]
+        }, {
+            labelOptions: {
+                backgroundColor: 'transparent',
+                verticalAlign: 'top',
+                borderColor: 'transparent',
+                style: {
+                    fontSize: '10px',
+                    fontWeight: 'normal',
+                    color: '#7689a1'
+                }
+            },
+            labels: [{
+                text: "Tiefes BIP pro Einwohner /<br>höhere Veränderung als Schweiz",
+                point: {
+                    xAxis: 0,
+                    yAxis: 0,
+                    x: 8,
+                    y: 88000
+                }
+
+
+            }]
+        }];
+
+        var plotOptions = {
+            scatter: {
+                opacity: 1,
+                marker: {
+                    symbol: 'square',
+                    radius: 7,
+                    lineWidth: 1,
+
+                    states: {
+                        hover: {
+                            enabled: true,
+                            lineColor: 'rgb(100,100,100)'
+                        }
+                    }
+                },
+                states: {
+                    hover: {
+                        marker: {
+                            enabled: false
+                        }
+                    }
+                },
+                tooltip: {
+                    headerFormat: '',
+                    pointFormat: '2022: BIP pro Einw. <b>{point.name}</b> <br> reale Veränderung 2021 bis 2022 : {point.x:.1f} %<br>BIP pro Einw.: {point.y} Franken'
+                }
+            }
+        };
+
+        var xAxis = {
+            title: {
+                zIndex: 100,
+                text: "<b>Veränderung des realen BIP pro Einw. 2021-2022, in %",
+                align: 'high', // Position the label at the top
+                rotation: 0, // Rotate the label (0 for horizontal)
+                offset: -20, // Move the title to the right of the maximum value
+                y: 0,
+                x: 0
+            },
+            min: -2,
+            max: 8,
+            lineWidth: 1,
+            tickLenght: 0,
+            tickColor: "transparent",
+            gridLineWidth: 0.5
+        };
+
+        var yAxis = {
+            gridLineWidth: 0.5,
+            lineWidth: 1,
+            gridLineColor: "#ccd6eb",
+            title: {
+                text: "<b>BIP pro Einwohner, in Franken",
+                align: 'high', // Position the label at the top
+                textAlign: "left",
+                rotation: 0, // Rotate the label (0 for horizontal)
+                offset: -10, // Move the title to the right of the maximum value
+                y: 15
+
+            },
+            min: 40000,
+            max: 140000,
+            tickIntervall: 25000,
+            labels: {
+                function() {
+                    return (Highcharts.nuberFormat(Math.abs(this.value), 0));
+                }
+            }
+        };
+
+
+        console.log(series_tg)
+
+        var series = [
+            {
+                name: 'Hohes BIP pro Einw. /<br> tiefere reale Vorjahresveränderung als Gesamtschweiz',
+                data: series1,
+                color: '#f9cca1',
+                marker: {
+                    lineColor: "#c7a381"
+                },
+                dataLabels: {
+                    enabled: true,
+                    formatter: function () {
+                        if (this.x < 3) {
+                            return this.point.name;
+                        }
+                        return '';
+                    }
+                }
+            },
+            {
+                name: 'Tiefes BIP pro Einw. / Tiefere reale Vorjahresveränderung als Gesamtschweiz',
+                data: series2,
+                zIndex: 1,
+                color: '#f5a951',
+                marker: {
+                    lineColor: "#c48741"
+                },
+                dataLabels: {
+                    enabled: true,
+                    verticalAlign: 'bottom',
+                    allowOverlap: true,
+                    formatter: function () {
+                        if (this.x < 1) {
+                            return this.point.name;
+                        }
+                        return '';
+                    }
+                }
+
+
+
+            },
+            {
+                name: 'Hohes BIP pro Einw. / Höhere reale Vorjahresveränderung als Gesamtschweiz',
+                data: series3,
+                color: '#1d6aa2',
+                marker: {
+                    lineColor: "#175582"
+                },
+                dataLabels: {
+                    enabled: true,
+                    formatter: function () {
+                        if (this.y > 93000 || this.x > 2) {
+                            return this.point.name;
+                        }
+                        return '';
+                    }
+                }
+            },
+            {
+                name: 'Tiefes BIP pro Einw. / Höhere reale Vorjahresveränderung als Gesamtschweiz',
+                data: series4,
+                color: '#93abc9',
+                marker: {
+                    lineColor: "#7689a1"
+                },
+                dataLabels: {
+                    enabled: true,
+                    formatter: function () {
+                        if (this.y < 91303 || this.x > 4
+                        ) {
+                            return this.point.name;
+                        }
+                        return '';
+                    }
+                }
+            },
+
+            //Linie bestimmen für durchschnittliche reale Vorjahresveränderung Gesamtschweiz
+            {
+                type: 'line',
+                color: '#979797',
+                lineWidth: 2,
+                name: 'Vorjahresveränderung BIP<br>pro Einwohner (real) Gesamtschweiz',
+                label: {
+                    enabled: true,
+                    style: {
+                        color: '#727272',
+                        fontSize: "10px"
+                    }
+                },
+                data: [
+                    [2.2, 0],     //Veränderung CH, Anfangswert y-Achse)
+                    [2.2, 150000] //Veränderung CH, Endwert y-Achse)
+                ],
+                marker: {
+                    enabled: false,
+                    symbol: 'circle'
+                },
+                tooltip: {
+                    headerFormat: '<b>Kantonsmittel<br>',
+                    pointFormat: 'Vorjahresveränderung BIP pro Einwohner Schweiz: 2.2 %'
+                }
+            }, {
+                type: 'line',
+                color: '#979797',
+                label: {
+                    enabled: false
+                },
+                lineWidth: 2,
+                name: "BIP pro Einwohner Gesamtschweiz: 90'131 Franken",
+                data: [
+                    [-2, 90131], //(Anfangswert x-Achse, BIP pro Einw. CH)
+                    [8, 90131]  //(Endwert x-Achse, BIP pro Einw. CH)
+                ],
+                marker: {
+                    enabled: false,
+                    symbol: 'circle'
+                },
+                tooltip: {
+                    headerFormat: '',
+                    pointFormat: 'BIP pro Einw. Gesamtschweiz'
+                }
+            }
+        ];
+
+        var legend = {
+            enabled: false
+        };
+
+        var credits = {
+            text: 'Amt für Daten und Statistik Thurgau <br>Datenquelle: Bundesamt für Statistik, Bruttoinlandprodukt nach Kantonen (Datenstand: 28. Oktober 2024)',
+            href: false,
+            style: {
+                color: '#999999',
+                cursor: false,
+                fontSize: '10px'
+            },
+            position: {
+                align: 'left',
+                x: 10,
+                y: -20
+            }
+        };
+        var exporting = {
+            allowHTML: true,
+            enabled: true,
+            filename: 'BIP_Einw_Schweiz_Kantone',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            },
+
+        };
+
+        var highchartsOptions = Highcharts.setOptions({
+            lang: {
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle einblenden',
+                hideData: 'Datentabelle ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                numericSymbols: null,
+                viewFullscreen: 'Vollbildmodus einblenden',
+                exitFullscreen: 'Vollbildmodus ausblenden'
+            }
+        });
+
+        var json = {};
+        json.chart = chart;
+        json.title = title;
+        json.plotOptions = plotOptions;
+        json.annotations = annotations;
+        json.subtitle = subtitle;
+        json.yAxis = yAxis;
+        json.xAxis = xAxis;
+        json.series = series;
+        json.legend = legend;
+        json.credits = credits;
+        json.exporting = exporting;
+        json.highchartsOptions = highchartsOptions;
+
+
+        $('#2024_10_BIP_Schweiz_Kantone_2022').highcharts(json);
+    });
+
+</script>

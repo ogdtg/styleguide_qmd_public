@@ -1,0 +1,3394 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Design Styleguide</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-4429dc0addbeb2f31dfc6cbbd945f1fe.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>
+div.callout-color.callout {
+  border-left-color: #327a1e;
+}
+div.callout-color.callout-style-default > .callout-header {
+  background-color: rgba(50, 122, 30, 0.13);
+}
+div.callout-color .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-color.callout-style-default .callout-icon::before, div.callout-color.callout-titled .callout-icon::before {
+  content: '🎨';
+  background-image: none;
+}
+div.callout-example.callout {
+  border-left-color: #fde303;
+}
+div.callout-example.callout-style-default > .callout-header {
+  background-color: rgba(253, 227, 3, 0.13);
+}
+div.callout-example .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-example.callout-style-default .callout-icon::before, div.callout-example.callout-titled .callout-icon::before {
+  content: '📈';
+  background-image: none;
+}
+</style>
+
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+   
+  <ul class="collapse">
+  <li><a href="#einleitung-um-was-geht-es" id="toc-einleitung-um-was-geht-es" class="nav-link active" data-scroll-target="#einleitung-um-was-geht-es"><span class="header-section-number">1</span> Einleitung: Um was geht es?</a></li>
+  <li><a href="#sec-prinzipien" id="toc-sec-prinzipien" class="nav-link" data-scroll-target="#sec-prinzipien"><span class="header-section-number">2</span> Prinzipien / Leitlinien</a></li>
+  <li><a href="#sec-empfehlungen" id="toc-sec-empfehlungen" class="nav-link" data-scroll-target="#sec-empfehlungen"><span class="header-section-number">3</span> Generelle Empfehlungen</a></li>
+  <li><a href="#sec-farben" id="toc-sec-farben" class="nav-link" data-scroll-target="#sec-farben"><span class="header-section-number">4</span> Farben und deren Einsatz</a>
+  <ul class="collapse">
+  <li><a href="#sec-hauptfarben" id="toc-sec-hauptfarben" class="nav-link" data-scroll-target="#sec-hauptfarben"><span class="header-section-number">4.1</span> Hauptfarben</a></li>
+  <li><a href="#sec-highlight-farben" id="toc-sec-highlight-farben" class="nav-link" data-scroll-target="#sec-highlight-farben"><span class="header-section-number">4.2</span> Abstufungen und Highlights</a></li>
+  <li><a href="#sec-sequentiell" id="toc-sec-sequentiell" class="nav-link" data-scroll-target="#sec-sequentiell"><span class="header-section-number">4.3</span> Sequentielle Farbpalette</a></li>
+  <li><a href="#sec-divergierend" id="toc-sec-divergierend" class="nav-link" data-scroll-target="#sec-divergierend"><span class="header-section-number">4.4</span> Divergierende Farbpalette</a></li>
+  <li><a href="#sec-farben-kategorien" id="toc-sec-farben-kategorien" class="nav-link" data-scroll-target="#sec-farben-kategorien"><span class="header-section-number">4.5</span> Farben für spezielle Kategorien</a></li>
+  </ul></li>
+  <li><a href="#diagrammtypen" id="toc-diagrammtypen" class="nav-link" data-scroll-target="#diagrammtypen"><span class="header-section-number">5</span> Diagrammtypen</a>
+  <ul class="collapse">
+  <li><a href="#säulendiagramme" id="toc-säulendiagramme" class="nav-link" data-scroll-target="#säulendiagramme"><span class="header-section-number">5.1</span> Säulendiagramme</a></li>
+  <li><a href="#balkendiagramme" id="toc-balkendiagramme" class="nav-link" data-scroll-target="#balkendiagramme"><span class="header-section-number">5.2</span> Balkendiagramme</a></li>
+  <li><a href="#liniendiagramme" id="toc-liniendiagramme" class="nav-link" data-scroll-target="#liniendiagramme"><span class="header-section-number">5.3</span> Liniendiagramme</a></li>
+  <li><a href="#donut--kuchendiagramme" id="toc-donut--kuchendiagramme" class="nav-link" data-scroll-target="#donut--kuchendiagramme"><span class="header-section-number">5.4</span> Donut-/ Kuchendiagramme</a></li>
+  <li><a href="#sec-flaechendiagramme" id="toc-sec-flaechendiagramme" class="nav-link" data-scroll-target="#sec-flaechendiagramme"><span class="header-section-number">5.5</span> Flächendiagramme</a></li>
+  <li><a href="#karten" id="toc-karten" class="nav-link" data-scroll-target="#karten"><span class="header-section-number">5.6</span> Karten</a></li>
+  <li><a href="#dumbbell-diagramme" id="toc-dumbbell-diagramme" class="nav-link" data-scroll-target="#dumbbell-diagramme"><span class="header-section-number">5.7</span> Dumbbell-Diagramme</a></li>
+  <li><a href="#lollipop-diagramme" id="toc-lollipop-diagramme" class="nav-link" data-scroll-target="#lollipop-diagramme"><span class="header-section-number">5.8</span> Lollipop-Diagramme</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content column-page-left" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Design Styleguide</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Herausgeberin</strong>: Amt für Daten und Statistik Thurgau</p>
+<p>Stand: 03.06.2026</p>
+<section id="einleitung-um-was-geht-es" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Einleitung: Um was geht es?</h1>
+<p>Das Amt für Daten und Statistik hat basierend auf grundlegenden Erkenntnissen und Empfehlung zu grafischen Darstellungen von Daten und Informationen den so genannten Design Styleguide entwickelt.</p>
+<p>Dieser enthält:</p>
+<ul>
+<li>Allgemeine Empfehlungen resp. Leitlinien zur grafischen Darstellung von Daten</li>
+<li>Spezifische Empfehlungen pro Grafiktyp</li>
+<li>Farbpaletten, die in grafischen Darstellungen verwendet werden sollen</li>
+</ul>
+<p>Ziel ist, dass durch die Einhaltung der hier beschriebenen Vorgaben alle Grafiken in Publikationen der KVTG möglichst einheitlich, klar und einfach lesbar gestaltet sind.</p>
+<!-- <ul style="list-style-type: '✔ '; padding-left: 1.2em;"> -->
+<!--   <li>First item</li> -->
+<!--   <li>Second item</li> -->
+<!-- </ul> -->
+<div class="page-break">
+
+</div>
+</section>
+<section id="sec-prinzipien" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Prinzipien / Leitlinien</h1>
+<ul>
+<li>Jede Grafik hat <strong>eine klar erkennbare Botschaft</strong>.<br>
+</li>
+<li><strong>Weniger ist mehr</strong>: Lieber mehrere Grafiken mit je einer Botschaft darstellen als eine überladene und damit schwer lesbare Grafik.</li>
+<li><strong>Verständlichkeit</strong> der Grafiken geht über «Schönheit».<br>
+</li>
+<li>Die Leserinnen und Leser werden geleitet, indem <strong>Wichtiges hervorgehoben</strong> und <strong>Kontext</strong> durch gute Titel/Untertitel und Anmerkungen <strong>geschaffen</strong> wird.<br>
+</li>
+<li>Verwendung von <strong>klarer und möglichst einfacher Sprache</strong>: Die Grafiken sollen für alle <strong>zugänglich und verständlich</strong> und nicht nur an Expertinnen und Experten gerichtet sein.</li>
+<li>Daten werden nicht beschönigt, sondern <strong>wahrheitsgetreu dargestellt</strong>.<br>
+</li>
+<li>Mit Anwendung des Styleguides für alle Grafiken wird ein <strong>einheitliches Bild für die KVTG</strong> geschaffen.</li>
+</ul>
+</section>
+<section id="sec-empfehlungen" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Generelle Empfehlungen</h1>
+<section id="titel" class="level4" data-number="3.0.0.1">
+<h4 data-number="3.0.0.1" class="anchored" data-anchor-id="titel"><span class="header-section-number">3.0.0.1</span> Titel</h4>
+<p>Der Titel soll klar, prägnant und beschreibend formuliert sein. Je nach Information, die in der Grafik dargestellt wird, können sprechende, beschreibende oder fragebasierte Titel gewählt werden.</p>
+</section>
+<section id="untertitel" class="level4" data-number="3.0.0.2">
+<h4 data-number="3.0.0.2" class="anchored" data-anchor-id="untertitel"><span class="header-section-number">3.0.0.2</span> Untertitel</h4>
+<p>Der Untertitel enthält Angaben zu:</p>
+<ul>
+<li>Kurze Hinweise zur Methodik bzw. Berechnung (z.B. gewichtet, bereinigt, für detaillierte methodische Erläuterungen vgl. Hinweis unter <em>Quellenangaben und Anmerkungen</em>)</li>
+<li>Einschränkungen (bspw. Bevölkerung zwischen 15 und 64 Jahren)<br>
+</li>
+<li>Geografischer Bezug (z.B. Kanton Thurgau)<br>
+</li>
+<li>Zeitspanne, Bezugspunkt (z.B. Stand am 31.12)<br>
+</li>
+<li>Einheiten (z.B. in %)</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hinweis zu Angaben im Untertitel
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Falls Informationen wie z.B. die Zeitspanne direkt in der Grafik abgebildet werden (z.B. Jahreszahlen auf der x-Achse), können diese nicht im Untertitel weggelassen werden, um Doppelungen zu vermeiden.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="achsen" class="level4" data-number="3.0.0.3">
+<h4 data-number="3.0.0.3" class="anchored" data-anchor-id="achsen"><span class="header-section-number">3.0.0.3</span> Achsen</h4>
+<ul>
+<li>Bei Achsenbeschriftungen gilt die Prämisse: So viel wie nötig, so wenig wie möglich:
+<ul>
+<li>Empfehlung: Maximal 10-15 Datenpunkte beschriften.<br>
+</li>
+<li>Wenn möglich auf Achsentitel verzichten.<br>
+</li>
+<li>Falls Achsen beschriftet werden, wird die Beschriftung horizontal gesetzt (vertikale Beschriftungen gelten als benutzerunfreundlich).</li>
+</ul></li>
+<li>Grafiken mit doppelten Achsen mit unterschiedlichen Skalen sehr sparsam einsetzen.<br>
+</li>
+<li>Achsen, die Daten abbilden, nicht als durchgezogenge Linien anzeigen</li>
+</ul>
+</section>
+<section id="rasterlinien" class="level4" data-number="3.0.0.4">
+<h4 data-number="3.0.0.4" class="anchored" data-anchor-id="rasterlinien"><span class="header-section-number">3.0.0.4</span> Rasterlinien</h4>
+<ul>
+<li>Rasterlinien oder Gridlines erleichtern das Lesen und den Vergleich von Daten. Der Abstand zwischen den Rasterlinien sollte genügend gross sein, um die Lesbarkeit zu erleichtern. Zu viele Rasterlininen erschweren hingegen die Lesbarkeit.</li>
+</ul>
+</section>
+<section id="farben" class="level4" data-number="3.0.0.5">
+<h4 data-number="3.0.0.5" class="anchored" data-anchor-id="farben"><span class="header-section-number">3.0.0.5</span> Farben</h4>
+<ul>
+<li>Verwendung der empfohlenen Farben (siehe <a href="#sec-farben" class="quarto-xref">Kapitel&nbsp;4</a>)<br>
+</li>
+<li>Balken und Säulen werden mit einem Rahmen dargestellt, das erhöht den Kontrast und damit die Lesbarkeit.<br>
+</li>
+<li>Linien werden mit Highlight-Farben dargestellt.<br>
+</li>
+<li>Zur Hervorhebung bestimmter Datenpunkte wird die Kombination einer Farbe mit Grautönen empfohlen.</li>
+</ul>
+</section>
+<section id="legende" class="level4" data-number="3.0.0.6">
+<h4 data-number="3.0.0.6" class="anchored" data-anchor-id="legende"><span class="header-section-number">3.0.0.6</span> Legende</h4>
+<ul>
+<li>Wenn immer möglich, sollten Kategorien direkt in der Grafik angeschrieben werden und entsprechend auf eine Legende verzichtet werden. Je näher die Beschriftung der Daten, desto einfacher ist die Grafik lesbar.<br>
+</li>
+<li>Die Legende wird oben links platziert.<br>
+</li>
+<li>Die Reihenfolge der Kategorien entspricht der Reihenfolge in der Grafik.</li>
+</ul>
+</section>
+<section id="quellenangaben-und-anmerkungen" class="level4" data-number="3.0.0.7">
+<h4 data-number="3.0.0.7" class="anchored" data-anchor-id="quellenangaben-und-anmerkungen"><span class="header-section-number">3.0.0.7</span> Quellenangaben und Anmerkungen</h4>
+<ul>
+<li>Die Grafik enthält immer Angaben zum Ersteller und zur Datenquelle (falls die Datenquelle dem Ersteller entspricht genügt eine Angabe).<br>
+</li>
+<li>Beispiel für Angabe zum Ersteller/zur Erstellerin: Amt für Daten und Statistik Thurgau<br>
+</li>
+<li>Beispiel für Datenquelle: Bundesamt für Statistik, Lohnstrukturerhebung 2024<br>
+</li>
+<li>Mehrere Datenquellen werden durch Strichpunkte getrennt (z.B. Amt für Daten und Statistik, Kantonale Bevölkerungserhebung; Bundesamt für Statistik, Statpop). Mehrere Erhebungen derselben Stelle werden durch Kommas getrennt (z.B. Bundesamt für Statistik, Lohnstrukturerhebung, Strukturerhebung, Statpop).<br>
+</li>
+<li>Angaben zum Ersteller, der Datenquelle und weitere Anmerkungen werden linksbündig unterhalb der Grafik platziert.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hinweis zu ausführlicheren Angaben wie Beschreibungen
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Falls es sich um längere Beschreibungen zur Methodik oder Berechnung Methodik oder Berechnungen handelt, sollen diese nicht wie oben beschrieben im Untertitel, sondern als Anmerkung oder Fussnote unter der Grafik platziert werden.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="tooltip" class="level4" data-number="3.0.0.8">
+<h4 data-number="3.0.0.8" class="anchored" data-anchor-id="tooltip"><span class="header-section-number">3.0.0.8</span> Tooltip</h4>
+<ul>
+<li>Tooltips können hilfreich sein, sind aber nicht mobilfreundlich. Daher sollen wichtige Information nicht im Tooltip «versteckt», sondern direkt in der Grafik platziert werden.<br>
+</li>
+<li>Tooltips können als ergänzende Informationen für Personen mit vertieftem Interesse verstanden werden.</li>
+</ul>
+</section>
+<section id="interaktivität" class="level4" data-number="3.0.0.9">
+<h4 data-number="3.0.0.9" class="anchored" data-anchor-id="interaktivität"><span class="header-section-number">3.0.0.9</span> Interaktivität</h4>
+<ul>
+<li>Interaktive Features wie die Möglichkeit des Ein- und Ausblendens von Kategorien sollen sparsam eingesetzt werden. Einerseits sind sie nicht mobilfreundlich, andererseits werden sie teilweis nicht intuitiv verstanden.</li>
+</ul>
+</section>
+</section>
+<section id="sec-farben" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Farben und deren Einsatz</h1>
+<p>Farben werden eingesetzt für alleinstehende Kategorien (siehe <a href="#sec-hauptfarben" class="quarto-xref">Kapitel&nbsp;4.1</a>), fortlaufende Kategorien (siehe <a href="#sec-sequentiell" class="quarto-xref">Kapitel&nbsp;4.3</a>) und divergierende Kategorien (siehe <a href="#sec-divergierend" class="quarto-xref">Kapitel&nbsp;4.4</a>). Folgende Grundsätze gelten hierbei:</p>
+<ul>
+<li>Grundsätzlich gibt es 6 Hauptfarben, die für die Visualisierungen verwendet werden. Benötigte Unterpaletten oder Signalfarben (Linien/Punkte) sind von diesen Hauptfarben abgeleitet.<br>
+</li>
+<li>Abstufungen der Hauptfarben werden für Spezialfälle verwendet, wenn es sich um Daten der gleichen Gruppen handelt. So wird eine bessere Anpassungsfähigkeit der Palette gewährleistet. Die Abstufungen der Hauptfarbe werden nicht eigenständig verwendet.<br>
+</li>
+<li>Grautöne: Wann immer möglich sollen neutrale Farben (Grautöne) verwendet und wichtige Datenpunkte oder Trends mit einer Akzentfarbe hervorgehoben werden.</li>
+<li>Für die fortlaufende Farbpalette wird ein Farbverlauf von 2 Farben der Hauptpalette (<span style="color: #1d6aa2;"><strong>Blau</strong></span> – <span style="color: #cee8c7;"><strong>Grün</strong></span>) verwendet. Die <a href="https://www.w3.org/TR/WCAG21/">WCAG Konformität</a> dieser Paletten muss gegeben sein.<br>
+</li>
+<li>Für die divergierende Palette wird ein Farbverlauf von 2 Farben (<span style="color: #1d6aa2;"><strong>Blau</strong></span> – <span style="color: #f5a951;"><strong>Orange</strong></span>) über einen neutralen Mittelwert verwendet. Die Farben müssen qualitativ auseinander liegen.</li>
+</ul>
+<p>Wiederkehrende Kategorien bekommen die gleiche Farbe:</p>
+<ul>
+<li>Die meisten wiederkehrenden Kategorien werden von der bestehenden Grundpalette abgeleitet.<br>
+</li>
+<li>Die Farben für Geschlechter orientieren sich an den Farben, die vom Bundesamt für Statistik verwendet werden (<span style="color: #77cd8b;"><strong>Mann</strong></span> – <span style="color: #a46da2;"><strong>Frau</strong></span>) (siehe <a href="#sec-farben-geschlecht" class="quarto-xref">Kapitel&nbsp;4.5.1</a>).<br>
+</li>
+<li><span style="color: #87bf77;"><strong>Thurgau</strong></span> – <span style="color: #1D6AA2;"><strong>Schweiz</strong></span> bekommen leicht angepasste Farbtöne der Hauptpalette (siehe <a href="#sec-farben-regionen" class="quarto-xref">Kapitel&nbsp;4.5.2</a>).</li>
+<li>Die Farben für Parteien orientieren sich an der Farbgebungen von SRF (siehe <a href="#sec-farben-parteien" class="quarto-xref">Kapitel&nbsp;4.5.3</a>).</li>
+</ul>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span style="font-size: 100%;"><strong>Vorteile einheitlicher Farbverwendung</strong></span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Konsistenz</strong>:<br>
+Die Verwendung derselben Farben für Kategorien erleichtert es den Betrachtern, die Kategorien über verschiedene Visualisierungen hinweg schnell zu erkennen und zu verstehen.</p>
+<p><strong>Wiedererkennbarkeit</strong>:<br>
+Konsistente Farbgebung hilft, ein Schema oder eine Legende zu etablieren, sodass Betrachter die Informationen intuitiver erfassen können, ohne jedes Mal die Legende überprüfen zu müssen.</p>
+<p><strong>Kohärenz</strong>:<br>
+In Berichten, Dashboards, Webseiten oder Präsentationen wird eine einheitliche Farbcodierung als professionell und gut durchdacht wahrgenommen. Es zeigt, dass die Daten sorgfältig organisiert und präsentiert werden.</p>
+<p><strong>Effizienz</strong>:<br>
+Für regelmässige Betrachter der Visualisierungen wird die Konsistenz die Verarbeitungsgeschwindigkeit der Informationen erhöhen, da sie sich nicht jedes Mal an neue Farben gewöhnen müssen.</p>
+</div>
+</div>
+</div>
+<p><br></p>
+<section id="sec-hauptfarben" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-hauptfarben"><span class="header-section-number">4.1</span> Hauptfarben</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 9%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 17%">
+<col style="width: 15%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Blau</th>
+<th>Gelbgrün</th>
+<th>Orange</th>
+<th>Dunkelrot</th>
+<th>Hellblau</th>
+<th>Petrol</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hex</td>
+<td><code>#1D6AA2</code></td>
+<td><code>#ADD9A1</code></td>
+<td><code>#F5A951</code></td>
+<td><code>#A73559</code></td>
+<td><code>#96C2E8</code></td>
+<td><code>#5399A0</code></td>
+</tr>
+<tr class="even">
+<td>RGB</td>
+<td>29,106,162</td>
+<td>173,217,161</td>
+<td>245,169,81</td>
+<td>167,53,89</td>
+<td>150,194,232</td>
+<td>83,153,160</td>
+</tr>
+<tr class="odd">
+<td>Vorschau</td>
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/ADD9A1/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/F5A951/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/A73559/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/96C2E8/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/5399A0/80x40.png" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+</section>
+<section id="sec-highlight-farben" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-highlight-farben"><span class="header-section-number">4.2</span> Abstufungen und Highlights</h2>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Hinweis</strong>: Die <a href="https://de.wikipedia.org/wiki/Hexadezimale_Farbdefinition">HEX-Codes</a> auf der ersten Zeile entsprechen jeweils der Füllfarbe, jene auf der zweiten Zeile der Rahmenfarbe.</p>
+</div>
+</div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 8%">
+<col style="width: 13%">
+<col style="width: 10%">
+<col style="width: 14%">
+<col style="width: 13%">
+<col style="width: 10%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Abstufung</th>
+<th>Blau</th>
+<th>Gelbgrün</th>
+<th>Orange</th>
+<th>Dunkelrot</th>
+<th>Hellblau</th>
+<th>Petrol</th>
+<th>Neutral</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+40%</td>
+<td><img src="https://singlecolorimage.com/get/114061/80x30.png" class="img-fluid"><br><code>#114061</code><br><code>#0e334e</code></td>
+<td><img src="https://singlecolorimage.com/get/688261/80x30.png" class="img-fluid"><br><code>#688261</code><br><code>#53684e</code></td>
+<td><img src="https://singlecolorimage.com/get/936531/80x30.png" class="img-fluid"><br><code>#936531</code><br><code>#765127</code></td>
+<td><img src="https://singlecolorimage.com/get/642035/80x30.png" class="img-fluid"><br><code>#642035</code><br><code>#501a2a</code></td>
+<td><img src="https://singlecolorimage.com/get/5a748b/80x30.png" class="img-fluid"><br><code>#5a748b</code><br><code>#485d6f</code></td>
+<td><img src="https://singlecolorimage.com/get/325c60/80x30.png" class="img-fluid"><br><code>#325c60</code><br><code>#284a4d</code></td>
+<td><img src="https://singlecolorimage.com/get/2e2e2e/80x30.png" class="img-fluid"><br><code>#2e2e2e</code><br><code>#252525</code></td>
+</tr>
+<tr class="even">
+<td>+20%</td>
+<td><img src="https://singlecolorimage.com/get/175582/80x30.png" class="img-fluid"><br><code>#175582</code><br><code>#124468</code></td>
+<td><img src="https://singlecolorimage.com/get/8aae81/80x30.png" class="img-fluid"><br><code>#8aae81</code><br><code>#6e8b67</code></td>
+<td><img src="https://singlecolorimage.com/get/c48741/80x30.png" class="img-fluid"><br><code>#c48741</code><br><code>#9d6c34</code></td>
+<td><img src="https://singlecolorimage.com/get/862a47/80x30.png" class="img-fluid"><br><code>#862a47</code><br><code>#6b2239</code></td>
+<td><img src="https://singlecolorimage.com/get/789bba/80x30.png" class="img-fluid"><br><code>#789bba</code><br><code>#607c95</code></td>
+<td><img src="https://singlecolorimage.com/get/427a80/80x30.png" class="img-fluid"><br><code>#427a80</code><br><code>#356266</code></td>
+<td><img src="https://singlecolorimage.com/get/4f4f4f/80x30.png" class="img-fluid"><br><code>#4f4f4f</code><br><code>#3f3f3f</code></td>
+</tr>
+<tr class="odd">
+<td>Hauptfarbe</td>
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x30.png" class="img-fluid"><br><code>#1D6AA2</code><br><code>#175582</code><br>(Schweiz)</td>
+<td><img src="https://singlecolorimage.com/get/ADD9A1/80x30.png" class="img-fluid"><br><code>#ADD9A1</code><br><code>#8aae81</code></td>
+<td><img src="https://singlecolorimage.com/get/F5A951/80x30.png" class="img-fluid"><br><code>#F5A951</code><br><code>#c48741</code><br>(Ost-CH)</td>
+<td><img src="https://singlecolorimage.com/get/A73559/80x30.png" class="img-fluid"><br><code>#A73559</code><br><code>#862a47</code></td>
+<td><img src="https://singlecolorimage.com/get/96C2E8/80x30.png" class="img-fluid"><br><code>#96C2E8</code><br><code>#789bba</code><br>(Ausland)</td>
+<td><img src="https://singlecolorimage.com/get/5399A0/80x30.png" class="img-fluid"><br><code>#5399A0</code><br><code>#427a80</code></td>
+<td><img src="https://singlecolorimage.com/get/727272/80x30.png" class="img-fluid"><br><code>#727272</code><br><code>#5b5b5b</code></td>
+</tr>
+<tr class="even">
+<td>-20%</td>
+<td><img src="https://singlecolorimage.com/get/4a88b5/80x30.png" class="img-fluid"><br><code>#4a88b5</code><br><code>#3b6d91</code></td>
+<td><img src="https://singlecolorimage.com/get/bde1b4/80x30.png" class="img-fluid"><br><code>#bde1b4</code><br><code>#97b490</code></td>
+<td><img src="https://singlecolorimage.com/get/f7ba74/80x30.png" class="img-fluid"><br><code>#f7ba74</code><br><code>#c6955d</code></td>
+<td><img src="https://singlecolorimage.com/get/b95d7a/80x30.png" class="img-fluid"><br><code>#b95d7a</code><br><code>#944a62</code></td>
+<td><img src="https://singlecolorimage.com/get/abceed/80x30.png" class="img-fluid"><br><code>#abceed</code><br><code>#89a5be</code></td>
+<td><img src="https://singlecolorimage.com/get/75adb3/80x30.png" class="img-fluid"><br><code>#75adb3</code><br><code>#5e8a8f</code></td>
+<td><img src="https://singlecolorimage.com/get/979797/80x30.png" class="img-fluid"><br><code>#979797</code><br><code>#797979</code><br>(Linien)</td>
+</tr>
+<tr class="odd">
+<td>-40%</td>
+<td><img src="https://singlecolorimage.com/get/77a6c7/80x30.png" class="img-fluid"><br><code>#77a6c7</code><br><code>#4a88b5</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td><img src="https://singlecolorimage.com/get/f9cb97/80x30.png" class="img-fluid"><br><code>#f9cb97</code><br><code>#c7a279</code></td>
+<td><img src="https://singlecolorimage.com/get/ca869b/80x30.png" class="img-fluid"><br><code>#ca869b</code><br><code>#a26b7c</code></td>
+<td><img src="https://singlecolorimage.com/get/c0daf1/80x30.png" class="img-fluid"><br><code>#c0daf1</code><br><code>#9aaec1</code></td>
+<td><img src="https://singlecolorimage.com/get/98c2c6/80x30.png" class="img-fluid"><br><code>#98c2c6</code><br><code>#7a9b9e</code></td>
+<td><img src="https://singlecolorimage.com/get/bebebe/80x30.png" class="img-fluid"><br><code>#bebebe</code><br><code>#989898</code><br>(Balken, Säulen)</td>
+</tr>
+<tr class="even">
+<td>Highlight</td>
+<td><img src="https://singlecolorimage.com/get/0355ac/80x30.png" class="img-fluid"><br><code>#0355ac</code><br><code>#02448a</code><br>(Schweiz)</td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code><br><code>#6c995f</code><br>(Thurgau)</td>
+<td><img src="https://singlecolorimage.com/get/f28f1c/80x30.png" class="img-fluid"><br><code>#f28f1c</code><br><code>#c27216</code><br>(Ost-CH)</td>
+<td><img src="https://singlecolorimage.com/get/c4003d/80x30.png" class="img-fluid"><br><code>#c4003d</code><br><code>#9d0031</code></td>
+<td><img src="https://singlecolorimage.com/get/50b5e0/80x30.png" class="img-fluid"><br><code>#50b5e0</code><br><code>#4091b3</code><br>(Ausland)</td>
+<td><img src="https://singlecolorimage.com/get/3fc6cd/80x30.png" class="img-fluid"><br><code>#3fc6cd</code><br><code>#329ea4</code></td>
+<td><img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code><br><code>#b9b9b9</code><br>(Balken, Säulen, Fläche)</td>
+</tr>
+<tr class="odd">
+<td>Linien (1)</td>
+<td><img src="https://singlecolorimage.com/get/0355ac/80x30.png" class="img-fluid"><br><code>#0355ac</code></td>
+<td><img src="https://singlecolorimage.com/get/559F41/80x30.png" class="img-fluid"><br><code>#559F41</code></td>
+<td><img src="https://singlecolorimage.com/get/f28f1c/80x30.png" class="img-fluid"><br><code>#f28f1c</code></td>
+<td><img src="https://singlecolorimage.com/get/c4003d/80x30.png" class="img-fluid"><br><code>#c4003d</code></td>
+<td><img src="https://singlecolorimage.com/get/50b5e0/80x30.png" class="img-fluid"><br><code>#50b5e0</code></td>
+<td><img src="https://singlecolorimage.com/get/3fc6cd/80x30.png" class="img-fluid"><br><code>#3fc6cd</code></td>
+<td><img src="https://singlecolorimage.com/get/bebebe/80x30.png" class="img-fluid"><br><code>#bebebe</code> (zum Beispiel Schweiz) <br><code>#979797</code><br><code>#727272</code></td>
+</tr>
+<tr class="even">
+<td>Linien (2)</td>
+<td></td>
+<td><img src="https://singlecolorimage.com/get/1E8501/80x30.png" class="img-fluid"><br><code>#1E8501</code> (TG-Linie)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><img src="https://singlecolorimage.com/get/979797/80x30.png" class="img-fluid"><br><code>#979797</code> <img src="https://singlecolorimage.com/get/727272/80x30.png" class="img-fluid"><br><code>#727272</code></td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+</section>
+<section id="sec-sequentiell" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-sequentiell"><span class="header-section-number">4.3</span> Sequentielle Farbpalette</h2>
+<section id="für-flächen-balken-säulen-pie-und-donut-chart-26-kategorien" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="für-flächen-balken-säulen-pie-und-donut-chart-26-kategorien"><span class="header-section-number">4.3.1</span> Für Flächen, Balken, Säulen, Pie und Donut Chart (2–6 Kategorien)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kategorien</th>
+<th>Farbe 1</th>
+<th>Farbe 2</th>
+<th>Farbe 3</th>
+<th>Farbe 4</th>
+<th>Farbe 5</th>
+<th>Farbe 6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>3</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/52afb3/80x30.png" class="img-fluid"><br><code>#52afb3</code><br><code>#428c8f</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>4</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/2899b1/80x30.png" class="img-fluid"><br><code>#2899b1</code><br><code>#207a8e</code></td>
+<td><img src="https://singlecolorimage.com/get/7cc3b5/80x30.png" class="img-fluid"><br><code>#7cc3b5</code><br><code>#639c91</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>5</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/118eaf/80x30.png" class="img-fluid"><br><code>#118eaf</code><br><code>#0e728c</code></td>
+<td><img src="https://singlecolorimage.com/get/52afb3/80x30.png" class="img-fluid"><br><code>#52afb3</code><br><code>#428c8f</code></td>
+<td><img src="https://singlecolorimage.com/get/91ccb8/80x30.png" class="img-fluid"><br><code>#91ccb8</code><br><code>#74a393</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>6</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/0587ae/80x30.png" class="img-fluid"><br><code>#0587ae</code><br><code>#046c8b</code></td>
+<td><img src="https://singlecolorimage.com/get/39a2b2/80x30.png" class="img-fluid"><br><code>#39a2b2</code><br><code>#2e828e</code></td>
+<td><img src="https://singlecolorimage.com/get/6bbbb4/80x30.png" class="img-fluid"><br><code>#6bbbb4</code><br><code>#569690</code></td>
+<td><img src="https://singlecolorimage.com/get/9dd2ba/80x30.png" class="img-fluid"><br><code>#9dd2ba</code><br><code>#7ea895</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="für-linien-und-punkte-25-kategorien" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="für-linien-und-punkte-25-kategorien"><span class="header-section-number">4.3.2</span> Für Linien und Punkte (2–5 Kategorien)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kategorien</th>
+<th>Farbe 1</th>
+<th>Farbe 2</th>
+<th>Farbe 3</th>
+<th>Farbe 4</th>
+<th>Farbe 5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/12a8ae/80x30.png" class="img-fluid"><br><code>#12a8ae</code><br><code>#0e868b</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>3</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/51baa8/80x30.png" class="img-fluid"><br><code>#51baa8</code><br><code>#419586</code></td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code><br><code>#6c995f</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>4</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/008baf/80x30.png" class="img-fluid"><br><code>#008baf</code><br><code>#006f8c</code></td>
+<td><img src="https://singlecolorimage.com/get/69c3a5/80x30.png" class="img-fluid"><br><code>#69c3a5</code><br><code>#549c84</code></td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code><br><code>#6c995f</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>5</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/0084ae/80x30.png" class="img-fluid"><br><code>#0084ae</code><br><code>#006a8b</code></td>
+<td><img src="https://singlecolorimage.com/get/009db0/80x30.png" class="img-fluid"><br><code>#009db0</code><br><code>#007e8d</code></td>
+<td><img src="https://singlecolorimage.com/get/3cb3ab/80x30.png" class="img-fluid"><br><code>#3cb3ab</code><br><code>#308f89</code></td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code><br><code>#6c995f</code></td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+</section>
+</section>
+<section id="sec-divergierend" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-divergierend"><span class="header-section-number">4.4</span> Divergierende Farbpalette</h2>
+<p>→ Für 2–9 Kategorien<br>
+⚪ Grau = Falls es neutralen Mittelwert gibt</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kategorien</th>
+<th>Farbe 1</th>
+<th>Farbe 2</th>
+<th>Farbe 3</th>
+<th>Farbe 4</th>
+<th>Farbe 5</th>
+<th>Farbe 6</th>
+<th>Farbe 7</th>
+<th>Farbe 8</th>
+<th>Farbe 9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>3 (mit neutralem Mittelwert)</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code><br><code>#b9b9b9</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>4</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/93abc9/80x30.png" class="img-fluid"><br><code>#93abc9</code><br><code>#7689a1</code></td>
+<td><img src="https://singlecolorimage.com/get/f9cca1/80x30.png" class="img-fluid"><br><code>#f9cca1</code><br><code>#c7a381</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>5 (mit neutralem Mittelwert)</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/93abc9/80x30.png" class="img-fluid"><br><code>#93abc9</code><br><code>#7689a1</code></td>
+<td><img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code><br><code>#b9b9b9</code></td>
+<td><img src="https://singlecolorimage.com/get/f9cca1/80x30.png" class="img-fluid"><br><code>#f9cca1</code><br><code>#c7a381</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>6</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/7294bc/80x30.png" class="img-fluid"><br><code>#7294bc</code><br><code>#5b7696</code></td>
+<td><img src="https://singlecolorimage.com/get/b2c1d6/80x30.png" class="img-fluid"><br><code>#b2c1d6</code><br><code>#8e9aab</code></td>
+<td><img src="https://singlecolorimage.com/get/f8d8bb/80x30.png" class="img-fluid"><br><code>#f8d8bb</code><br><code>#c6ad96</code></td>
+<td><img src="https://singlecolorimage.com/get/f9c087/80x30.png" class="img-fluid"><br><code>#f9c087</code><br><code>#c79a6c</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>7 (mit neutralem Mittelwert)</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/7294bc/80x30.png" class="img-fluid"><br><code>#7294bc</code><br><code>#5b7696</code></td>
+<td><img src="https://singlecolorimage.com/get/b2c1d6/80x30.png" class="img-fluid"><br><code>#b2c1d6</code><br><code>#8e9aab</code></td>
+<td><img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code><br><code>#b9b9b9</code></td>
+<td><img src="https://singlecolorimage.com/get/f8d8bb/80x30.png" class="img-fluid"><br><code>#f8d8bb</code><br><code>#c6ad96</code></td>
+<td><img src="https://singlecolorimage.com/get/f9c087/80x30.png" class="img-fluid"><br><code>#f9c087</code><br><code>#c79a6c</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>8</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/6189b6/80x30.png" class="img-fluid"><br><code>#6189b6</code><br><code>#4e6e92</code></td>
+<td><img src="https://singlecolorimage.com/get/93abc9/80x30.png" class="img-fluid"><br><code>#93abc9</code><br><code>#7689a1</code></td>
+<td><img src="https://singlecolorimage.com/get/c2cddd/80x30.png" class="img-fluid"><br><code>#c2cddd</code><br><code>#9ba4b1</code></td>
+<td><img src="https://singlecolorimage.com/get/f7dec8/80x30.png" class="img-fluid"><br><code>#f7dec8</code><br><code>#c6b2a0</code></td>
+<td><img src="https://singlecolorimage.com/get/f9cca1/80x30.png" class="img-fluid"><br><code>#f9cca1</code><br><code>#c7a381</code></td>
+<td><img src="https://singlecolorimage.com/get/f8bb79/80x30.png" class="img-fluid"><br><code>#f8bb79</code><br><code>#c69661</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>9 (mit neutralem Mittelwert)</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/6189b6/80x30.png" class="img-fluid"><br><code>#6189b6</code><br><code>#4e6e92</code></td>
+<td><img src="https://singlecolorimage.com/get/93abc9/80x30.png" class="img-fluid"><br><code>#93abc9</code><br><code>#7689a1</code></td>
+<td><img src="https://singlecolorimage.com/get/c2cddd/80x30.png" class="img-fluid"><br><code>#c2cddd</code><br><code>#9ba4b1</code></td>
+<td><img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code><br><code>#b9b9b9</code></td>
+<td><img src="https://singlecolorimage.com/get/f7dec8/80x30.png" class="img-fluid"><br><code>#f7dec8</code><br><code>#c6b2a0</code></td>
+<td><img src="https://singlecolorimage.com/get/f9cca1/80x30.png" class="img-fluid"><br><code>#f9cca1</code><br><code>#e0b891</code></td>
+<td><img src="https://singlecolorimage.com/get/f8bb79/80x30.png" class="img-fluid"><br><code>#f8bb79</code><br><code>#c69661</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+</section>
+<section id="sec-farben-kategorien" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-farben-kategorien"><span class="header-section-number">4.5</span> Farben für spezielle Kategorien</h2>
+<section id="sec-farben-geschlecht" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="sec-farben-geschlecht"><span class="header-section-number">4.5.1</span> Mann-Frau</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 18%">
+<col style="width: 15%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Abstufung</th>
+<th>Mann</th>
+<th>Frau</th>
+<th>Kommentar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>+60%</strong></td>
+<td><img src="https://singlecolorimage.com/get/337442/80x30.png" class="img-fluid"><br><code>#337442</code><br><code>#295d35</code></td>
+<td><img src="https://singlecolorimage.com/get/530a50/80x30.png" class="img-fluid"><br><code>#530a50</code><br><code>#420840</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>+40%</strong></td>
+<td><img src="https://singlecolorimage.com/get/449a58/80x30.png" class="img-fluid"><br><code>#449a58</code><br><code>#367b46</code></td>
+<td><img src="https://singlecolorimage.com/get/680C64/80x30.png" class="img-fluid"><br><code>#680C64</code><br><code>#530a50</code></td>
+<td>u.a. Linie bei Kombigrafik</td>
+</tr>
+<tr class="odd">
+<td><strong>Linie bei Kombigrafik (+20%)</strong></td>
+<td><img src="https://singlecolorimage.com/get/55c16e/80x30.png" class="img-fluid"><br><code>#55c16e</code></td>
+<td><img src="https://singlecolorimage.com/get/863d83/80x30.png" class="img-fluid"><br><code>#863d83</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>Hauptfarbe</strong></td>
+<td><img src="https://singlecolorimage.com/get/77cd8b/80x30.png" class="img-fluid"><br><code>#77cd8b</code><br><code>#5fa46f</code></td>
+<td><img src="https://singlecolorimage.com/get/a46da2/80x30.png" class="img-fluid"><br><code>#a46da2</code><br><code>#835782</code></td>
+<td>Für Balken/Alterspyramide</td>
+</tr>
+<tr class="odd">
+<td><strong>Für Balken / Alterspyramide (-20%)</strong></td>
+<td><img src="https://singlecolorimage.com/get/99daa8/80x30.png" class="img-fluid"><br><code>#99daa8</code><br><code>#7aae86</code></td>
+<td><img src="https://singlecolorimage.com/get/c39ec1/80x30.png" class="img-fluid"><br><code>#c39ec1</code><br><code>#9c7e9a</code></td>
+<td>Balken bei Kombigrafik</td>
+</tr>
+<tr class="even">
+<td><strong>Balken bei Kombigrafik (-40%)</strong></td>
+<td><img src="https://singlecolorimage.com/get/bbe6c5/80x30.png" class="img-fluid"><br><code>#bbe6c5</code><br><code>#96b89e</code></td>
+<td><img src="https://singlecolorimage.com/get/e1cee0/80x30.png" class="img-fluid"><br><code>#e1cee0</code><br><code>#b4a5b3</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>Highlight (Linien)</strong></td>
+<td><img src="https://singlecolorimage.com/get/2CA02C/80x30.png" class="img-fluid"><br><code>#2CA02C</code></td>
+<td><img src="https://singlecolorimage.com/get/91308e/80x30.png" class="img-fluid"><br><code>#91308e</code></td>
+<td>Als Linien</td>
+</tr>
+</tbody>
+</table>
+<p>Ev. ergänzen mit Grautönen.</p>
+<p><em>Bemerkung: Grün/violett Töne werden auch verwendet von: BFS, OBSAN, NZZ.</em></p>
+</section>
+<section id="sec-farben-regionen" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="sec-farben-regionen"><span class="header-section-number">4.5.2</span> Regionale Kategorien</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Kategorie</strong></th>
+<th><strong>Farbe</strong></th>
+<th><strong>Linie</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ausland</strong></td>
+<td><img src="https://singlecolorimage.com/get/96C2E8/80x30.png" class="img-fluid"><br><code>#96C2E8</code><br><code>#789bba</code><br>oder grau</td>
+<td><img src="https://singlecolorimage.com/get/50b5e0/80x30.png" class="img-fluid"><br><code>#50b5e0</code><br>oder grau</td>
+</tr>
+<tr class="even">
+<td><strong>Schweiz</strong></td>
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x30.png" class="img-fluid"><br><code>#1D6AA2</code><br><code>#175582</code><br>oder grau</td>
+<td><img src="https://singlecolorimage.com/get/0355ac/80x30.png" class="img-fluid"><br><code>#0355ac</code><br>oder grau</td>
+</tr>
+<tr class="odd">
+<td><strong>Andere Kantone oder Schweiz</strong></td>
+<td><img src="https://singlecolorimage.com/get/bebebe/80x30.png" class="img-fluid"><br><code>#bebebe</code><br><code>#989898</code> <br><br><img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code><br><code>#b9b9b9</code> <br><br></td>
+<td><img src="https://singlecolorimage.com/get/979797/80x30.png" class="img-fluid"><br><code>#979797</code><br><br> <img src="https://singlecolorimage.com/get/bebebe/80x30.png" class="img-fluid"> <br><code>#bebebe</code><br></td>
+</tr>
+<tr class="even">
+<td><strong>Ostschweiz</strong></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td><img src="https://singlecolorimage.com/get/f28f1c/80x30.png" class="img-fluid"><br><code>#f28f1c</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Thurgau</strong></td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code><br><code>#6c995f</code></td>
+<td><img src="https://singlecolorimage.com/get/1E8501/80x30.png" class="img-fluid"><br><code>#1E8501</code> <em>(TG Linie)</em></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-farben-parteien" class="level3" data-number="4.5.3">
+<h3 data-number="4.5.3" class="anchored" data-anchor-id="sec-farben-parteien"><span class="header-section-number">4.5.3</span> Parteien</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 8%">
+<col style="width: 12%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 10%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Abstufung</strong></th>
+<th><strong>SVP</strong></th>
+<th><strong>Die Mitte</strong></th>
+<th><strong>FDP</strong></th>
+<th><strong>SP</strong></th>
+<th><strong>GRÜNE</strong></th>
+<th><strong>GLP</strong></th>
+<th><strong>EVP</strong></th>
+<th><strong>EDU</strong></th>
+<th><strong>AUFTG</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>+40%</strong></td>
+<td><img src="https://singlecolorimage.com/get/2d5325/80x30.png" class="img-fluid"><br><code>#2d5325</code></td>
+<td><img src="https://singlecolorimage.com/get/80501a/80x30.png" class="img-fluid"><br><code>#80501a</code></td>
+<td><img src="https://singlecolorimage.com/get/22446d/80x30.png" class="img-fluid"><br><code>#22446d</code></td>
+<td><img src="https://singlecolorimage.com/get/90332e/80x30.png" class="img-fluid"><br><code>#90332e</code></td>
+<td><img src="https://singlecolorimage.com/get/4f6d2b/80x30.png" class="img-fluid"><br><code>#4f6d2b</code></td>
+<td><img src="https://singlecolorimage.com/get/767625/80x30.png" class="img-fluid"><br><code>#767625</code></td>
+<td><img src="https://singlecolorimage.com/get/856618/80x30.png" class="img-fluid"><br><code>#856618</code></td>
+<td><img src="https://singlecolorimage.com/get/643828/80x30.png" class="img-fluid"><br><code>#643828</code></td>
+<td><img src="https://singlecolorimage.com/get/6b1c1e/80x30.png" class="img-fluid"><br><code>#6b1c1e</code></td>
+</tr>
+<tr class="even">
+<td><strong>+20%</strong></td>
+<td><img src="https://singlecolorimage.com/get/3c6e32/80x30.png" class="img-fluid"><br><code>#3c6e32</code></td>
+<td><img src="https://singlecolorimage.com/get/ab6b22/80x30.png" class="img-fluid"><br><code>#ab6b22</code></td>
+<td><img src="https://singlecolorimage.com/get/2d5b91/80x30.png" class="img-fluid"><br><code>#2d5b91</code></td>
+<td><img src="https://singlecolorimage.com/get/c0443e/80x30.png" class="img-fluid"><br><code>#c0443e</code></td>
+<td><img src="https://singlecolorimage.com/get/6a9139/80x30.png" class="img-fluid"><br><code>#6a9139</code></td>
+<td><img src="https://singlecolorimage.com/get/9d9d31/80x30.png" class="img-fluid"><br><code>#9d9d31</code></td>
+<td><img src="https://singlecolorimage.com/get/b28820/80x30.png" class="img-fluid"><br><code>#b28820</code></td>
+<td><img src="https://singlecolorimage.com/get/854b35/80x30.png" class="img-fluid"><br><code>#854b35</code></td>
+<td><img src="https://singlecolorimage.com/get/8f2528/80x30.png" class="img-fluid"><br><code>#8f2528</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Hauptfarbe</strong></td>
+<td><img src="https://singlecolorimage.com/get/4B8A3E/80x30.png" class="img-fluid"><br><code>#4B8A3E</code></td>
+<td><img src="https://singlecolorimage.com/get/D6862B/80x30.png" class="img-fluid"><br><code>#D6862B</code></td>
+<td><img src="https://singlecolorimage.com/get/3872B5/80x30.png" class="img-fluid"><br><code>#3872B5</code></td>
+<td><img src="https://singlecolorimage.com/get/F0554D/80x30.png" class="img-fluid"><br><code>#F0554D</code></td>
+<td><img src="https://singlecolorimage.com/get/84B547/80x30.png" class="img-fluid"><br><code>#84B547</code></td>
+<td><img src="https://singlecolorimage.com/get/C4C43D/80x30.png" class="img-fluid"><br><code>#C4C43D</code></td>
+<td><img src="https://singlecolorimage.com/get/DEAA28/80x30.png" class="img-fluid"><br><code>#DEAA28</code></td>
+<td><img src="https://singlecolorimage.com/get/A65E42/80x30.png" class="img-fluid"><br><code>#A65E42</code></td>
+<td><img src="https://singlecolorimage.com/get/B32E32/80x30.png" class="img-fluid"><br><code>#B32E32</code></td>
+</tr>
+<tr class="even">
+<td><strong>-20%</strong></td>
+<td><img src="https://singlecolorimage.com/get/6fa165/80x30.png" class="img-fluid"><br><code>#6fa165</code></td>
+<td><img src="https://singlecolorimage.com/get/de9e55/80x30.png" class="img-fluid"><br><code>#de9e55</code></td>
+<td><img src="https://singlecolorimage.com/get/608ec4/80x30.png" class="img-fluid"><br><code>#608ec4</code></td>
+<td><img src="https://singlecolorimage.com/get/f37771/80x30.png" class="img-fluid"><br><code>#f37771</code></td>
+<td><img src="https://singlecolorimage.com/get/9dc46c/80x30.png" class="img-fluid"><br><code>#9dc46c</code></td>
+<td><img src="https://singlecolorimage.com/get/d0d064/80x30.png" class="img-fluid"><br><code>#d0d064</code></td>
+<td><img src="https://singlecolorimage.com/get/e5bb53/80x30.png" class="img-fluid"><br><code>#e5bb53</code></td>
+<td><img src="https://singlecolorimage.com/get/b87e68/80x30.png" class="img-fluid"><br><code>#b87e68</code></td>
+<td><img src="https://singlecolorimage.com/get/c2585b/80x30.png" class="img-fluid"><br><code>#c2585b</code></td>
+</tr>
+<tr class="odd">
+<td><strong>-40%</strong></td>
+<td><img src="https://singlecolorimage.com/get/93b98b/80x30.png" class="img-fluid"><br><code>#93b98b</code></td>
+<td><img src="https://singlecolorimage.com/get/e6b680/80x30.png" class="img-fluid"><br><code>#e6b680</code></td>
+<td><img src="https://singlecolorimage.com/get/88aad3/80x30.png" class="img-fluid"><br><code>#88aad3</code></td>
+<td><img src="https://singlecolorimage.com/get/f69994/80x30.png" class="img-fluid"><br><code>#f69994</code></td>
+<td><img src="https://singlecolorimage.com/get/b5d391/80x30.png" class="img-fluid"><br><code>#b5d391</code></td>
+<td><img src="https://singlecolorimage.com/get/dcdc8b/80x30.png" class="img-fluid"><br><code>#dcdc8b</code></td>
+<td><img src="https://singlecolorimage.com/get/ebcc7e/80x30.png" class="img-fluid"><br><code>#ebcc7e</code></td>
+<td><img src="https://singlecolorimage.com/get/ca9e8e/80x30.png" class="img-fluid"><br><code>#ca9e8e</code></td>
+<td><img src="https://singlecolorimage.com/get/d18284/80x30.png" class="img-fluid"><br><code>#d18284</code></td>
+</tr>
+</tbody>
+</table>
+<p>Quelle: <a href="https://github.com/srfdata/swiss-party-colors/tree/master">SRF</a></p>
+</section>
+</section>
+</section>
+<section id="diagrammtypen" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Diagrammtypen</h1>
+<p>Je nach Datengrundlage und Botschaft, die grafisch vermittelt werden soll, eignen sich unterschiedliche Diagrammtypen für die Darstellung. Im Folgenden werden die gängigsten Diagrammtypen kurz vorgestellt, inkl. Empfehlungen für deren Verwendung, Stärken und Schwächen sowie Best Practice Tipps.</p>
+<section id="säulendiagramme" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="säulendiagramme"><span class="header-section-number">5.1</span> Säulendiagramme</h2>
+<p>Säulendiagramme werden oft für die Darstellung kategorischer oder gruppierter Daten verwendet. Die Länge der dargestellten Säulen ist proportional zum abgebildeten Wert, was Säulendiagramme zu verhältnismässig einfach lesbaren Grafiken macht.</p>
+<section id="verwendung" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="verwendung"><span class="header-section-number">5.1.1</span> Verwendung</h3>
+<ul>
+<li><strong>Kategorische Vergleiche</strong>: Vergleiche von geordneten oder nicht-geordneten Kategorien<br>
+</li>
+<li><strong>Zeitreihen mit wenigen Zeitpunkten</strong> (weniger als 15)<br>
+</li>
+<li><strong>Häufigkeitsverteilungen</strong> nach unterschiedlichen Gruppen, z.B. Altersgruppen<br>
+</li>
+<li><strong>Rangfolgen oder Hierarchien</strong><br>
+</li>
+<li><strong>Vergleiche von Anteilen im Verhältnis zum Ganzen</strong><br>
+</li>
+<li><strong>Darstellung von negativen Werten</strong><br>
+</li>
+<li><strong>Darstellung von Umfrageergebnissen</strong> (z.B. Likert-Skalen)</li>
+</ul>
+</section>
+<section id="stärken-und-schwächen" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="stärken-und-schwächen"><span class="header-section-number">5.1.2</span> Stärken und Schwächen</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 56%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>✅ Stärken</th>
+<th>❌ Schwächen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Intuitive Lesbarkeit:</strong> Säulendiagramme sind leicht zu verstehen und zu interpretieren.</td>
+<td><strong>Platzbedarf:</strong> Bei vielen Kategorien können Säulendiagramme viel Platz beanspruchen.</td>
+</tr>
+<tr class="even">
+<td><strong>Effektiver Vergleich:</strong> Sie ermöglichen einen schnellen und einfachen Vergleich zwischen verschiedenen Kategorien.</td>
+<td><strong>Begrenzte Trenddarstellung:</strong> Weniger geeignet für die Darstellung von kontinuierlichen Trends über die Zeit (lange Zeitreihen mit vielen Datenpunkten).</td>
+</tr>
+<tr class="odd">
+<td><strong>Präzise Wertdarstellung:</strong> Genaue Werte können leicht abgelesen werden.</td>
+<td><strong>Überfüllung:</strong> Mit zunehmender Anzahl Säulen wird das Diagramm unübersichtlicher (ab 5 Kategorien überlegen, ob sich nicht eine andere Darstellung besser eignet oder gewisse Kategorien in einer Sammelkategorie zusammengefasst werden können).</td>
+</tr>
+</tbody>
+</table>
+<!-- ### Best Practices -->
+</section>
+<section id="beispiele" class="level3" data-number="5.1.3">
+<h3 data-number="5.1.3" class="anchored" data-anchor-id="beispiele"><span class="header-section-number">5.1.3</span> Beispiele</h3>
+<p><strong>Farben</strong></p>
+<div class="callout callout-style-default callout-color callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Farben Säulendiagramme
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Einfaches Säulendiagramm</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><code>#1D6AA2</code><br> <code>#175582</code></td>
+</tr>
+<tr class="even">
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x40.png" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gestapeltes Säulendiagramm</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>1</th>
+<th>2/3</th>
+<th>2/3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>Plus Grautöne, wann immer möglich</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>#1D6AA2</code><br> <code>#175582</code></td>
+<td><code>#ADD9A1</code> <br> <code>#8aae81</code></td>
+<td><code>#F5A951</code> <br> <code>#c48741</code></td>
+<td><code>#A73559</code> <br> <code>#862a47</code></td>
+<td><code>#96C2E8</code><br> <code>#789bba</code></td>
+<td><code>#5399A0</code> <br> <code>#427a80</code></td>
+<td><code>#727272</code> <br> <code>#5b5b5b</code></td>
+</tr>
+<tr class="even">
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/ADD9A1/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/F5A951/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/A73559/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/96C2E8/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/5399A0/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/727272/80x40.png" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gruppiertes Säulendiagramm</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>1</th>
+<th>2/3</th>
+<th>2/3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>Plus Grautöne, wann immer möglich</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>#1D6AA2</code><br> <code>#175582</code></td>
+<td><code>#ADD9A1</code> <br> <code>#8aae81</code></td>
+<td><code>#F5A951</code> <br> <code>#c48741</code></td>
+<td><code>#A73559</code> <br> <code>#862a47</code></td>
+<td><code>#96C2E8</code><br> <code>#789bba</code></td>
+<td><code>#5399A0</code> <br> <code>#427a80</code></td>
+<td><code>#727272</code> <br> <code>#5b5b5b</code></td>
+</tr>
+<tr class="even">
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/ADD9A1/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/F5A951/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/A73559/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/96C2E8/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/5399A0/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/727272/80x40.png" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>Achtung</strong>: Ab 3 Kategorien nimmt die Übersichtlichkeit der Darstellung extrem ab!</p>
+<p><strong>Gruppiertes Säulendiagramm fortlaufend</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Farbe 1</th>
+<th>Farbe 2</th>
+<th>Farbe 3</th>
+<th>Farbe 4</th>
+<th>Farbe 5</th>
+<th>Farbe 6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>3</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/52afb3/80x30.png" class="img-fluid"><br><code>#52afb3</code><br><code>#428c8f</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>4</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/2899b1/80x30.png" class="img-fluid"><br><code>#2899b1</code><br><code>#207a8e</code></td>
+<td><img src="https://singlecolorimage.com/get/7cc3b5/80x30.png" class="img-fluid"><br><code>#7cc3b5</code><br><code>#639c91</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>5</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/118eaf/80x30.png" class="img-fluid"><br><code>#118eaf</code><br><code>#0e728c</code></td>
+<td><img src="https://singlecolorimage.com/get/52afb3/80x30.png" class="img-fluid"><br><code>#52afb3</code><br><code>#428c8f</code></td>
+<td><img src="https://singlecolorimage.com/get/91ccb8/80x30.png" class="img-fluid"><br><code>#91ccb8</code><br><code>#74a393</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>6</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/0587ae/80x30.png" class="img-fluid"><br><code>#0587ae</code><br><code>#046c8b</code></td>
+<td><img src="https://singlecolorimage.com/get/39a2b2/80x30.png" class="img-fluid"><br><code>#39a2b2</code><br><code>#2e828e</code></td>
+<td><img src="https://singlecolorimage.com/get/6bbbb4/80x30.png" class="img-fluid"><br><code>#6bbbb4</code><br><code>#569690</code></td>
+<td><img src="https://singlecolorimage.com/get/9dd2ba/80x30.png" class="img-fluid"><br><code>#9dd2ba</code><br><code>#7ea895</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+</tr>
+</tbody>
+</table>
+<p>ℹ️ Bei Zeitreihen: Je dunkler desto aktueller</p>
+<p>⚠️ <strong>Achtung</strong>: Ab 3 Kategorien nimmt die Übersichtlichkeit der Darstellung extrem ab.</p>
+</div>
+</div>
+</div>
+<p><strong>Einfaches Säulendiagramm</strong></p>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Einfaches Säulendiagramm
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S1_Einfaches_Säulendiagramm.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+<p>💡 Säulen wenn möglich/sinnvoll der Grösse nach ordnen, wenn keine natürliche Reihenfolge vorliegt (wie z.B Zeit)<br>
+<br></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Einfaches Säulendiagramm mit direkter Beschriftung
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S2_Einfaches_Säulendiagramm_annotations.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+<p>💡 Bei ca. 3-10 Säulen: direkte Labels verwenden und horizontale Gitterlinien entfernen! <br></p>
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S5_Einfaches_Säulendiagramm_highlights_annotations.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+<p>💡 Highlight-Farbe für das wichtigste, hervorzuhebende Jahr verwenden, Grau für die Übrigen.</p>
+</div>
+</div>
+</div>
+<p><strong>Säulendiagramme mit mehreren Kategorien</strong></p>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Säulendiagramm mit mehreren Kategorien
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S11_Säulendiagramm_gruppiert_4Kategorien.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Gruppiertes Säulendiagramm mit hervorgehobener Kategorie
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S13_Säulendiagramm_gruppiert_Highlights.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+<p>💡 Nutzung von Grautönen und Verwendung von Highlight-Farben, um Wichtiges hervorzuheben <br></p>
+</div>
+</div>
+</div>
+<p><strong>Gestapelte Säulendiagramme</strong></p>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Gestapeltes Säulendiagramm mit zwei Kategorien
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S15_Säulendiagramm_gestapelt_2Kategorien.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Gestapeltes Säulendiagramm mit Hervorhebung
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S22_Säulendiagramm_gestapelt_Hervorhebung.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+<p>💡 Nutzung von Grautönen und Verwendung von Highlight-Farben um Wichtiges hervorzuheben <br></p>
+</div>
+</div>
+</div>
+<p><strong>Gruppierte Säulendiagramme</strong></p>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Gruppiertes Säulendiagramm
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Säulendiagramme/S23_Säulendiagramm_gruppiert_fortlaufend.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="balkendiagramme" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="balkendiagramme"><span class="header-section-number">5.2</span> Balkendiagramme</h2>
+<p>Bei Balkendiagrammen handelt es sich grundsätzlich um Säulendiagramme, wobei die Balken horizontal und nicht vertikal dargestellt werden.</p>
+<section id="stärken-und-schwächen-1" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="stärken-und-schwächen-1"><span class="header-section-number">5.2.1</span> Stärken und Schwächen</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>✅ Stärken</th>
+<th>❌ Schwächen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>gleiche Stärken wie Säulendiagramm</td>
+<td>«Überfüllung»: Verwendung von maximal 10-15 Balken</td>
+</tr>
+<tr class="even">
+<td>Lange Beschriftungen möglich</td>
+<td>Balkendiagramme eignen sich nicht für Zeitreihen</td>
+</tr>
+<tr class="odd">
+<td>Mehr Datenpunkte darstellbar als mit Säulendiagrammen</td>
+<td>Bei sehr vielen Datenpunkten Alternativen erwägen (z.B. Flächendiagramme, siehe <a href="#sec-flaechendiagramme" class="quarto-xref">Kapitel&nbsp;5.5</a>)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="beispiele-1" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="beispiele-1"><span class="header-section-number">5.2.2</span> Beispiele</h3>
+<p><strong>Farben</strong></p>
+<div class="callout callout-style-default callout-color callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Farben Balkendiagramme
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Einfaches Balkendiagramm</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><code>#1D6AA2</code><br> <code>#175582</code></td>
+</tr>
+<tr class="even">
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x40.png" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gestapeltes Balkendiagramm</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 35%">
+<col style="width: 28%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><code>#1D6AA2</code><br> <code>#175582</code></td>
+<td><code>#ADD9A1</code> <br> <code>#8aae81</code></td>
+<td><code>#F5A951</code> <br> <code>#c48741</code></td>
+</tr>
+<tr class="even">
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/ADD9A1/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/F5A951/80x40.png" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gruppiertes Balkendiagramm</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>1</th>
+<th>2/3</th>
+<th>2/3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>Plus Grautöne, wann immer möglich</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>#1D6AA2</code><br> <code>#175582</code></td>
+<td><code>#ADD9A1</code> <br> <code>#8aae81</code></td>
+<td><code>#F5A951</code> <br> <code>#c48741</code></td>
+<td><code>#A73559</code> <br> <code>#862a47</code></td>
+<td><code>#96C2E8</code><br> <code>#789bba</code></td>
+<td><code>#5399A0</code> <br> <code>#427a80</code></td>
+<td><code>#727272</code> <br> <code>#5b5b5b</code></td>
+</tr>
+<tr class="even">
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/ADD9A1/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/F5A951/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/A73559/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/96C2E8/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/5399A0/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/727272/80x40.png" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>Achtung</strong>: Ab 3 Kategorien nimmt die Übersichtlichkeit der Darstellung extrem ab!</p>
+</div>
+</div>
+</div>
+<p><strong>Einfaches Balkendiagramme</strong></p>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Einfaches Balkendiagramm ohne Labels
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B1_Einfaches_Balkendiagramm.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Einfaches Balkendiagramm mit Labels
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B1.1_Einfaches_Balkendiagramm_direkteLabels.html" width="600" height="400" frameborder="0">
+</iframe>
+<p>⚠️ Hinweis: Werden die Balken direkt beschriftet, kann die x-Achse weggelassen werden.</p>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Gruppierte Balkendiagramme</strong></p>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Gruppiertes Balkendiagramm mit Kategorien
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B7_Gruppiertes_Balkendiagramm_Kategorien.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Gruppiertes Balkendiagramm nach Geschlecht
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B7_1_Gruppiertes_Balkendiagramm_Kategorien_Geschlecht.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Gestapelte Balkendiagramme</strong></p>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Gestapeltes Balkendiagramm mit Prozentangaben
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B9_Gestapelte_Balkendiagramme_Kategorien.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Gestapeltes Balkendiagramm mit absoluten Werten
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B10_Gestapelte_Balkendiagramme_Nicht_in_Prozent_2.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Gestapeltes Balkendiagramm mit fortlaufenden Kategorien in Prozent
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Balkendiagramme/B11_Gestaplte_Balkendiagramme_Fortlaufende_Kategorien.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="liniendiagramme" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="liniendiagramme"><span class="header-section-number">5.3</span> Liniendiagramme</h2>
+<p>Liniendiagramme eignen sich insbesondere zur Darstellung von Daten im zeitlichen Verlauf, z.B. Visualisierung von Veränderungen, Mustern oder Trends.</p>
+<section id="verwendung-1" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="verwendung-1"><span class="header-section-number">5.3.1</span> Verwendung</h3>
+<ul>
+<li><p><strong>Zeitreihenanalyse:</strong> Darstellung von Daten über einen Zeitraum, u.a. zur Erkennung von Trends oder Mustern</p></li>
+<li><p><strong>Kontinuierliche Daten:</strong> Aufzeigen von Beziehungen zwischen den Datenpunkten</p></li>
+<li><p><strong>Vergleich mehrerer Datensätze:</strong> Vergleich mehrerer Datensätze in derselben Grafik</p></li>
+<li><p><strong>Darstellung von Korrelationen:</strong> Visualisierung von Beziehungen zwischen zwei Variablen</p></li>
+</ul>
+<hr>
+</section>
+<section id="stärken-und-schwächen-2" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="stärken-und-schwächen-2"><span class="header-section-number">5.3.2</span> Stärken und Schwächen</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 53%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>✅ Stärken</th>
+<th>❌ Schwächen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sehr gute Trendvisualisierung</td>
+<td>Nicht geeignet für Daten mit sehr wenigen Datenpunkten (diskrete Daten ohne Zwischenwerte)</td>
+</tr>
+<tr class="even">
+<td>Effektive Vergleiche</td>
+<td>Achtung bei mehreren Linien: Überlappungen beeinträchtigen Lesbarkeit stark. Ab mehr als 3 Linien eignen sich je nachdem andere Diagrammtypen besser</td>
+</tr>
+<tr class="odd">
+<td>Einfache Interpretation</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="beispiele-2" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="beispiele-2"><span class="header-section-number">5.3.3</span> Beispiele</h3>
+<div class="callout callout-style-default callout-color callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Farben Liniendiagramme
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Einfaches Liniendiagramm</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>1</th>
+<th>2/3</th>
+<th>2/3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="https://singlecolorimage.com/get/0355ac/80x30.png" class="img-fluid"><br><code>#0355ac</code></td>
+<td><img src="https://singlecolorimage.com/get/559F41/80x30.png" class="img-fluid"><br><code>#559F41</code></td>
+<td><img src="https://singlecolorimage.com/get/f28f1c/80x30.png" class="img-fluid"><br><code>#f28f1c</code></td>
+<td><img src="https://singlecolorimage.com/get/C4003D/80x30.png" class="img-fluid"><br><code>#C4003D</code></td>
+<td><img src="https://singlecolorimage.com/get/50B5E0/80x30.png" class="img-fluid"><br><code>#50B5E0</code></td>
+<td><img src="https://singlecolorimage.com/get/979797/80x30.png" class="img-fluid"><br><code>#979797</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Liniendiagramm mit positiven und negativen Werten</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/96c2e8/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/F5A951/80x40.png" class="img-fluid"></td>
+</tr>
+<tr class="even">
+<td><code>#1d6aa2</code><br> <code>#175582</code></td>
+<td><code>#96c2e8</code> <br> <code>#789bba</code></td>
+<td><code>#F5A951</code> <br> <code>#c48741</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Liniendiagramm mit Markern</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><img src="https://singlecolorimage.com/get/0355ac/80x30.png" class="img-fluid"><br><code>#0355ac</code></td>
+<td><img src="https://singlecolorimage.com/get/559F41/80x30.png" class="img-fluid"><br><code>#559F41</code></td>
+<td><img src="https://singlecolorimage.com/get/f28f1c/80x30.png" class="img-fluid"><br><code>#f28f1c</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Liniendiagramm mit fortlaufenden Kategorien</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Farbe 1</th>
+<th>Farbe 2</th>
+<th>Farbe 3</th>
+<th>Farbe 4</th>
+<th>Farbe 5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code></td>
+<td><img src="https://singlecolorimage.com/get/12a8ae/80x30.png" class="img-fluid"><br><code>#12a8ae</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>3</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code></td>
+<td><img src="https://singlecolorimage.com/get/51baa8/80x30.png" class="img-fluid"><br><code>#51baa8</code></td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>4</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code></td>
+<td><img src="https://singlecolorimage.com/get/008baf/80x30.png" class="img-fluid"><br><code>#008baf</code></td>
+<td><img src="https://singlecolorimage.com/get/69c3a5/80x30.png" class="img-fluid"><br><code>#69c3a5</code></td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>5</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code></td>
+<td><img src="https://singlecolorimage.com/get/0084ae/80x30.png" class="img-fluid"><br><code>#0084ae</code></td>
+<td><img src="https://singlecolorimage.com/get/009db0/80x30.png" class="img-fluid"><br><code>#009db0</code></td>
+<td><img src="https://singlecolorimage.com/get/3cb3ab/80x30.png" class="img-fluid"><br><code>#3cb3ab</code></td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code></td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>ACHTUNG:</strong> Bei schlechter Lesbarkeit (z.B. starke Überlappungen der Linien) kann man hier auch auf die «normalen» Linienfarben zurückgreifen. Die Kategorien sollten dann einfach konsistent über die Seite gleich eingefärbt sein.</p>
+</div>
+</div>
+</div>
+<p><strong>Einfache Liniendiagramme</strong></p>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Einfaches Liniendiagramm mit zwei Kategorien
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L2_Liniendiagramm_2Kat.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Einfaches Liniendiagramm mit drei Kategorien und Anmerkungen
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L4_Liniendiagramm_3Kat_Annotations.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Einfaches Liniendiagramm mit mehreren Kategorien und Vertrauensintervallen
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L7_Liniendiagramm_Vertrauensintervall_4Farben.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Weitere Liniendiagramme</strong></p>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Liniendiagramm mit positiven und negativen Werten
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L10_1_Liniendiagramm_PlusMinus.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Liniendiagramm mit Markern
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L12_Liniendiagramm_Marker.html" width="600" height="400" frameborder="0">
+</iframe>
+<p>Marker (Punkte bei den erhobenen Daten) machen Sinn bei:<br>
+- unterschiedliche Periodizität der Erhebung - Wenig Daten</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Liniendiagramm mit fortlaufenden Kategorien
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Liniendiagramme/L8_Liniendiagramm_fortlaufend.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="donut--kuchendiagramme" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="donut--kuchendiagramme"><span class="header-section-number">5.4</span> Donut-/ Kuchendiagramme</h2>
+<p>Donut- und Kuchendiagramme sind sehr verbreitet, wobei heute zu einem sparsamen und überlegten Gebrauch geraten wird, da sich häufig andere Diagrammtypen besser eignen. Sie machen dort Sinn, wo eine Beziehung zwischen einzelnen Kategorien und dem Ganzen dargestellt werden soll.<br>
+Bei Donutdiagramme handelt es sich um eine Spezialform des Kuchendiagramms, wo die Segmente als Ring mit einem «Loch» in der Mitte dargestellt werden. Daher werden sie auch Ringdiagramme genannt.</p>
+<section id="verwendung-2" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="verwendung-2"><span class="header-section-number">5.4.1</span> Verwendung</h3>
+<ul>
+<li><strong>Sparsamer Einsatz:</strong> Kuchen- und Donatdiagramme sollten sparsam eingesetzt werden, meist ist ein Balken- oder Säulendiagramm besser geeignet, da die Grösse von Flächen für das menschliche Auge schwer abschätzbar ist.<br>
+</li>
+<li><strong>Prozentuale Verteilungen:</strong> Donut-Diagramme eignen sich hervorragend zur Darstellung von Beziehungen von Teilen zum Ganzen.</li>
+<li><strong>Daten mit wenigen Kategorien:</strong> Geeignet um relative Beziehung zwischen 2 bis 3 Kategorien darzustellen.<br>
+</li>
+<li><strong>Hervorhebung von Daten:</strong> Donut-Diagramme können verwendet werden, um bestimmte Datenpunkte hervorzuheben. Beispielsweise kann ein Segment des Donuts hervorgehoben werden, um besondere Aufmerksamkeit auf diesen Teil im Vergleich zum Ganzen zu lenken.</li>
+</ul>
+</section>
+<section id="stärken-und-schwächen-3" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="stärken-und-schwächen-3"><span class="header-section-number">5.4.2</span> Stärken und Schwächen</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 56%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>✅ Stärken</th>
+<th>❌ Schwächen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Visuell ansprechend</td>
+<td>Vergleiche von vielen, ähnlich grossen Segmenten für menschliches Auge schwierig</td>
+</tr>
+<tr class="even">
+<td>Benötigt wenig Platz</td>
+<td>Donut-Diagramme nicht geeignet für die Darstellung von Zeitreihen oder Trends</td>
+</tr>
+<tr class="odd">
+<td>Bis 3 Kategorien kann man sehr gut Anteile darstellen</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Vorteil Donutdiagramme gegenüber Kuchendiagramm = einfachere Vergleiche der Anteile möglich und die Mitte des Diagramms kann für Totale verwendet werden.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="beispiele-3" class="level3" data-number="5.4.3">
+<h3 data-number="5.4.3" class="anchored" data-anchor-id="beispiele-3"><span class="header-section-number">5.4.3</span> Beispiele</h3>
+<div class="callout callout-style-default callout-color callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Farben Donut-/Kuchendiagramme
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Donut-Grafik mit Kategorien </strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>1</th>
+<th>2/3</th>
+<th>2/3</th>
+<th>4</th>
+<th>5 als Ausnahme</th>
+<th>Grautöne</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="https://singlecolorimage.com/get/0355ac/80x30.png" class="img-fluid"><br><code>#0355ac</code></td>
+<td><img src="https://singlecolorimage.com/get/559F41/80x30.png" class="img-fluid"><br><code>#559F41</code></td>
+<td><img src="https://singlecolorimage.com/get/f28f1c/80x30.png" class="img-fluid"><br><code>#f28f1c</code></td>
+<td><img src="https://singlecolorimage.com/get/C4003D/80x30.png" class="img-fluid"><br><code>#C4003D</code></td>
+<td><img src="https://singlecolorimage.com/get/50B5E0/80x30.png" class="img-fluid"><br><code>#50B5E0</code></td>
+<td><img src="https://singlecolorimage.com/get/979797/80x30.png" class="img-fluid"><br><code>#979797</code> <br> <img src="https://singlecolorimage.com/get/bebebe/80x30.png" class="img-fluid"><br><code>#bebebe</code><br> <img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Donut-Grafik mit fortlaufenden Kategorien</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Farbe 1</th>
+<th>Farbe 2</th>
+<th>Farbe 3</th>
+<th>Farbe 4</th>
+<th>Farbe 5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code></td>
+<td><img src="https://singlecolorimage.com/get/12a8ae/80x30.png" class="img-fluid"><br><code>#12a8ae</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>3</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code></td>
+<td><img src="https://singlecolorimage.com/get/51baa8/80x30.png" class="img-fluid"><br><code>#51baa8</code></td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>4</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code></td>
+<td><img src="https://singlecolorimage.com/get/008baf/80x30.png" class="img-fluid"><br><code>#008baf</code></td>
+<td><img src="https://singlecolorimage.com/get/69c3a5/80x30.png" class="img-fluid"><br><code>#69c3a5</code></td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>5</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code></td>
+<td><img src="https://singlecolorimage.com/get/0084ae/80x30.png" class="img-fluid"><br><code>#0084ae</code></td>
+<td><img src="https://singlecolorimage.com/get/009db0/80x30.png" class="img-fluid"><br><code>#009db0</code></td>
+<td><img src="https://singlecolorimage.com/get/3cb3ab/80x30.png" class="img-fluid"><br><code>#3cb3ab</code></td>
+<td><img src="https://singlecolorimage.com/get/87bf77/80x30.png" class="img-fluid"><br><code>#87bf77</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Donutdiagramm mit 2 Kategorien
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-28" class="callout-28-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Donutgrafiken/D1_Donut_2_Farben.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiele Donutdiagramm mit 5 Kategorien
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-29" class="callout-29-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Beispiel mit unterschiedlichen Farben</strong></p>
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Donutgrafiken/D2_Donut_5Kat.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+<hr>
+<p><strong>Beispiel mit einer Farbe und Grautönen</strong></p>
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Donutgrafiken/D3_Donut_1Farbe_mit_Grau.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Donutdiagramm mit fortlaufenden Kategorien
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Donutgrafiken/D5_Donut_Fortlaufend.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-flaechendiagramme" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-flaechendiagramme"><span class="header-section-number">5.5</span> Flächendiagramme</h2>
+<p>Flächendiagramme, auch Area Charts genannt, sind eine Spezialform von Liniendiagrammen, wobei die Abschnitte zwischen den Linien ausgefüllt sind. Sie eignen sich insbesondere zur Visualisierung von Veränderungen über die Zeit und zur Darstellung, wie sich einzelne Kategorien im Verhältnis zum Ganzen verändern.</p>
+<section id="verwendung-3" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="verwendung-3"><span class="header-section-number">5.5.1</span> Verwendung</h3>
+<ul>
+<li><p><strong>Zeitreihenanalyse:</strong> Flächendiagramme sind ideal, um Veränderungen über einen bestimmten Zeitraum darzustellen. Sie zeigen, wie sich Werte im Laufe der Zeit entwickeln und können Trends und Muster verdeutlichen.</p></li>
+<li><p><strong>Darstellung kumulativer Daten:</strong> Sie eignen sich gut, um kumulative Daten zu visualisieren, da die Fläche unter der Linie die Gesamtsumme der Datenpunkte bis zu einem bestimmten Zeitpunkt darstellt.</p></li>
+<li><p><strong>Vergleich mehrerer Kategorien:</strong> Wenn man mehrere Kategorien über die Zeit vergleichen möchte, kann man gestapelte Flächendiagramme verwenden. Diese zeigen, wie sich die einzelnen Kategorien zur Gesamtsumme addieren.</p></li>
+<li><p><strong>Hervorhebung von Volumenänderungen:</strong> Flächendiagramme sind nützlich, um Zuwachs oder Abnahme der Kategorien zu betonen, da die Fläche unter der Linie die Menge darstellt.</p></li>
+<li><p><strong>Trenddarstellung:</strong> Flächendiagramme eignen sich für die Darstellung von Trends, wenn der Fokus nicht auf einzelnen Datenpunkten liegt.</p></li>
+</ul>
+</section>
+<section id="stärken-und-schwächen-4" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="stärken-und-schwächen-4"><span class="header-section-number">5.5.2</span> Stärken und Schwächen</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 56%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>✅ Stärken</th>
+<th>❌ Schwächen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Betonung von Beziehungen eines Teils zum Gesamten, wenn ein Teil sich z.B. stark verändert hat</td>
+<td>Komplexität bei vielen Kategorien: Bei zu vielen Kategorien wird ein Flächendiagramm schnell unübersichtlich und schwer interpretierbar.</td>
+</tr>
+<tr class="even">
+<td>Darstellung des Anstiegs oder der Abnahme bestimmter Kategorien über die Zeit</td>
+<td>Verzerrung durch Flächen: Die Darstellung von Daten durch Flächen kann manchmal zu einer Verzerrung der Wahrnehmung führen, insbesondere wenn die Unterschiede zwischen den Kategorien gering sind.</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Schwierigkeiten bei der genauen Ablesung: Es kann schwierig sein, genaue Werte aus einem Flächendiagramm abzulesen, insbesondere wenn die Datenpunkte dicht beieinander liegen.</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Liniendiagramme oft besser geeignet: Sie bieten eine klarere Darstellung einzelner Datenpunkte und sind besser für viele Kategorien geeignet.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="beispiele-4" class="level3" data-number="5.5.3">
+<h3 data-number="5.5.3" class="anchored" data-anchor-id="beispiele-4"><span class="header-section-number">5.5.3</span> Beispiele</h3>
+<div class="callout callout-style-default callout-color callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Farben Flächendiagramme
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Flächendiagramm mit Kategorien</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>1</th>
+<th>2/3</th>
+<th>2/3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>Plus Grautöne, wann immer möglich</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>#1D6AA2</code><br> <code>#175582</code></td>
+<td><code>#ADD9A1</code> <br> <code>#8aae81</code></td>
+<td><code>#F5A951</code> <br> <code>#c48741</code></td>
+<td><code>#A73559</code> <br> <code>#862a47</code></td>
+<td><code>#96C2E8</code><br> <code>#789bba</code></td>
+<td><code>#5399A0</code> <br> <code>#427a80</code></td>
+<td><code>#727272</code> <br> <code>#5b5b5b</code></td>
+</tr>
+<tr class="even">
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/ADD9A1/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/F5A951/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/A73559/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/96C2E8/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/5399A0/80x40.png" class="img-fluid"></td>
+<td><img src="https://singlecolorimage.com/get/727272/80x40.png" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Flächendiagramm mit fortlaufenden Kategorien</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Farbe 1</th>
+<th>Farbe 2</th>
+<th>Farbe 3</th>
+<th>Farbe 4</th>
+<th>Farbe 5</th>
+<th>Farbe 6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>3</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/52afb3/80x30.png" class="img-fluid"><br><code>#52afb3</code><br><code>#428c8f</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>4</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/2899b1/80x30.png" class="img-fluid"><br><code>#2899b1</code><br><code>#207a8e</code></td>
+<td><img src="https://singlecolorimage.com/get/7cc3b5/80x30.png" class="img-fluid"><br><code>#7cc3b5</code><br><code>#639c91</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>5</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/118eaf/80x30.png" class="img-fluid"><br><code>#118eaf</code><br><code>#0e728c</code></td>
+<td><img src="https://singlecolorimage.com/get/52afb3/80x30.png" class="img-fluid"><br><code>#52afb3</code><br><code>#428c8f</code></td>
+<td><img src="https://singlecolorimage.com/get/91ccb8/80x30.png" class="img-fluid"><br><code>#91ccb8</code><br><code>#74a393</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>6</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/0587ae/80x30.png" class="img-fluid"><br><code>#0587ae</code><br><code>#046c8b</code></td>
+<td><img src="https://singlecolorimage.com/get/39a2b2/80x30.png" class="img-fluid"><br><code>#39a2b2</code><br><code>#2e828e</code></td>
+<td><img src="https://singlecolorimage.com/get/6bbbb4/80x30.png" class="img-fluid"><br><code>#6bbbb4</code><br><code>#569690</code></td>
+<td><img src="https://singlecolorimage.com/get/9dd2ba/80x30.png" class="img-fluid"><br><code>#9dd2ba</code><br><code>#7ea895</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Flächendiagramm mit zwei Kategorien
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Flächendiagramme/F1_Flächendiagramm_Kategorien.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Flächendiagramm mit Anteilen addiert auf 100 %
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Flächendiagramme/F4_Flächendiagramm_4Kategorien_Prozent.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="karten" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="karten"><span class="header-section-number">5.6</span> Karten</h2>
+<p>Karten sind eine Möglichkeit, numerische Werte über geografische Einheiten darzustellen. Die Ebene der geografischen Gruppierung gibt die Grenzen der dargestellten Regionen oder Punkte vor. Am weitesten verbreitet sind so genannte Choroplethenkarten, wo Einheiten als Flächen dargestellt werden und die Farben Hinweise auf die Werte geben (z.B. je höher ein Wert, desto dunkler die Farbe). Nebst «klassischen» Kartendarstellungen geografischer Einheiten gibt es weitere Kartentypen wie Heatmaps oder Treemaps. In Heatmaps werden Farben zur Visualisierung von Datenwerten eingesetzt. Typischerweise stehen kältere Farbtöne wie Blau oder Grün für tiefere Werte und wärmere Farbtöne wie Orange oder Rot für höhere Werte. Sie können als Matrix oder Raster angeordnet sein. Treemap-Darstellungen werden vor allem für die Visualisierung von hierarchisch strukturierten Daten, also Daten mit Haupt- und Unterkategorien, verwendet. Die einzelnen Kategorien werden dabei als Rechtecke dargestellt, wobei die Grösse des Rechtecks dem Wert entspricht.</p>
+<section id="verwendung-4" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="verwendung-4"><span class="header-section-number">5.6.1</span> Verwendung</h3>
+<ul>
+<li><strong>Kartentypen</strong>: (nicht abschliessend)
+<ul>
+<li>Choroplethenkarten (für flächenbezogene Daten)<br>
+</li>
+<li>Punktkarten (für ortsbezogene Daten)<br>
+</li>
+<li>Heatmaps (für Dichteverteilungen)<br>
+</li>
+<li>Treemaps (für hierarchisch strukturierte Daten)</li>
+</ul></li>
+</ul>
+</section>
+<section id="stärken-und-schwächen-von-choroplethenkarten" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="stärken-und-schwächen-von-choroplethenkarten"><span class="header-section-number">5.6.2</span> Stärken und Schwächen von Choroplethenkarten</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>✅ Stärken</th>
+<th>❌ Schwächen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Räumliche Muster erkennen: Karten ermöglichen es, geografische Verteilungen und räumliche Zusammenhänge auf einen Blick zu erfassen</td>
+<td>Interpretation kann dann schwierig sein, wenn grössere Flächen kleiner Flächen optisch überlagern (z.B. bei der Darstellung von absoluten Werten, wenn grössere Einheiten per se grössere Werte aufweisen).</td>
+</tr>
+<tr class="even">
+<td>Kontextualisierung: Sie bieten einen geografischen Kontext für statistische Daten, was das Verständnis erleichtert</td>
+<td>Bei sehr unterschiedlich grossen Einheiten können grössere Einheiten prominenter wirken als kleinere Einheiten.</td>
+</tr>
+<tr class="odd">
+<td>Intuitive Darstellung: Karten sind für die meisten Menschen leicht verständlich und interpretierbar</td>
+<td>Nur weil Daten nach geografischen Einheiten vorliegen, müssen Karten nicht immer die beste Wahl zur Darstellung der Daten sein.</td>
+</tr>
+<tr class="even">
+<td>Vergleichbarkeit: Sie ermöglichen einfache Vergleiche zwischen verschiedenen Regionen oder Gebieten</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Interaktivität: Digitale Karten können interaktive Elemente enthalten, die tiefere Einblicke ermöglichen</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="stärken-und-schwächen-von-heatmaps-und-treemaps" class="level3" data-number="5.6.3">
+<h3 data-number="5.6.3" class="anchored" data-anchor-id="stärken-und-schwächen-von-heatmaps-und-treemaps"><span class="header-section-number">5.6.3</span> Stärken und Schwächen von Heatmaps und Treemaps</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>✅ Stärken</th>
+<th>❌ Schwächen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Muster erkennen: Heatmaps erlauben eine rasche Identifizierung von Mustern und Trends innerhalb eines Datensatzes</td>
+<td>Je nach verwendeten Farben oder einer grossen Anzahl dargestellter Kategorien sind Heatmaps für nicht geübte Nutzerinnen und Nutzer schwierig zu interpretieren</td>
+</tr>
+<tr class="even">
+<td>Grosse Datensätze: Bei grossen Datensätzen können Heatmaps eine effiziente Art zur Darstellung von Mustern und Trends sein.</td>
+<td>Einzelne Datenpunkte sind je nach dargestellter Datenmenge bei Heatmaps nicht mehr so einfach erkenn- und vergleichbar.</td>
+</tr>
+<tr class="odd">
+<td>Im Gegensatz zu bspw. Kuchendiagrammen kann mit einer Treemap auch eine grössere Anzahl von Kategorien dargestellt werden, solange kein präzisier Vergleich zwischen den Kategorien visualisiert werden soll.</td>
+<td>Wie bei anderen Flächendiagrammen sind Vergleich zwischen ähnlich grossen Segmenten auch hier von Auge aus schwierig auszumachen.</td>
+</tr>
+<tr class="even">
+<td>Treemaps eignen sich besonders für die Darstellung hierarchisch strukturierter Daten.</td>
+<td>Treemaps sind nicht so weit verbreitet, sind daher für nicht geübte Nutzende je nachdem schwierig lesbar.</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Treemaps eignen sich nur für Daten, bei denen jeder Wert grösser als 0 ist.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="beispiele-5" class="level3" data-number="5.6.4">
+<h3 data-number="5.6.4" class="anchored" data-anchor-id="beispiele-5"><span class="header-section-number">5.6.4</span> Beispiele</h3>
+<div class="callout callout-style-default callout-color callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Farben Karten
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Choroplethenkarte </strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Farbe 1</th>
+<th>Farbe 2</th>
+<th>Farbe 3</th>
+<th>Farbe 4</th>
+<th>Farbe 5</th>
+<th>Farbe 6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>3</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/52afb3/80x30.png" class="img-fluid"><br><code>#52afb3</code><br><code>#428c8f</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>4</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/2899b1/80x30.png" class="img-fluid"><br><code>#2899b1</code><br><code>#207a8e</code></td>
+<td><img src="https://singlecolorimage.com/get/7cc3b5/80x30.png" class="img-fluid"><br><code>#7cc3b5</code><br><code>#639c91</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>5</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/118eaf/80x30.png" class="img-fluid"><br><code>#118eaf</code><br><code>#0e728c</code></td>
+<td><img src="https://singlecolorimage.com/get/52afb3/80x30.png" class="img-fluid"><br><code>#52afb3</code><br><code>#428c8f</code></td>
+<td><img src="https://singlecolorimage.com/get/91ccb8/80x30.png" class="img-fluid"><br><code>#91ccb8</code><br><code>#74a393</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>6</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/0587ae/80x30.png" class="img-fluid"><br><code>#0587ae</code><br><code>#046c8b</code></td>
+<td><img src="https://singlecolorimage.com/get/39a2b2/80x30.png" class="img-fluid"><br><code>#39a2b2</code><br><code>#2e828e</code></td>
+<td><img src="https://singlecolorimage.com/get/6bbbb4/80x30.png" class="img-fluid"><br><code>#6bbbb4</code><br><code>#569690</code></td>
+<td><img src="https://singlecolorimage.com/get/9dd2ba/80x30.png" class="img-fluid"><br><code>#9dd2ba</code><br><code>#7ea895</code></td>
+<td><img src="https://singlecolorimage.com/get/cee8c7/80x30.png" class="img-fluid"><br><code>#cee8c7</code><br><code>#a5ba9f</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Divergierenden Chloroplethenkarte</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kategorien</th>
+<th>Farbe 1</th>
+<th>Farbe 2</th>
+<th>Farbe 3</th>
+<th>Farbe 4</th>
+<th>Farbe 5</th>
+<th>Farbe 6</th>
+<th>Farbe 7</th>
+<th>Farbe 8</th>
+<th>Farbe 9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>2</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>3 (mit neutralem Mittelwert)</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code><br><code>#b9b9b9</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>4</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/93abc9/80x30.png" class="img-fluid"><br><code>#93abc9</code><br><code>#7689a1</code></td>
+<td><img src="https://singlecolorimage.com/get/f9cca1/80x30.png" class="img-fluid"><br><code>#f9cca1</code><br><code>#c7a381</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>5 (mit neutralem Mittelwert)</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/93abc9/80x30.png" class="img-fluid"><br><code>#93abc9</code><br><code>#7689a1</code></td>
+<td><img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code><br><code>#b9b9b9</code></td>
+<td><img src="https://singlecolorimage.com/get/f9cca1/80x30.png" class="img-fluid"><br><code>#f9cca1</code><br><code>#c7a381</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>6</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/7294bc/80x30.png" class="img-fluid"><br><code>#7294bc</code><br><code>#5b7696</code></td>
+<td><img src="https://singlecolorimage.com/get/b2c1d6/80x30.png" class="img-fluid"><br><code>#b2c1d6</code><br><code>#8e9aab</code></td>
+<td><img src="https://singlecolorimage.com/get/f8d8bb/80x30.png" class="img-fluid"><br><code>#f8d8bb</code><br><code>#c6ad96</code></td>
+<td><img src="https://singlecolorimage.com/get/f9c087/80x30.png" class="img-fluid"><br><code>#f9c087</code><br><code>#c79a6c</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>7 (mit neutralem Mittelwert)</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/7294bc/80x30.png" class="img-fluid"><br><code>#7294bc</code><br><code>#5b7696</code></td>
+<td><img src="https://singlecolorimage.com/get/b2c1d6/80x30.png" class="img-fluid"><br><code>#b2c1d6</code><br><code>#8e9aab</code></td>
+<td><img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code><br><code>#b9b9b9</code></td>
+<td><img src="https://singlecolorimage.com/get/f8d8bb/80x30.png" class="img-fluid"><br><code>#f8d8bb</code><br><code>#c6ad96</code></td>
+<td><img src="https://singlecolorimage.com/get/f9c087/80x30.png" class="img-fluid"><br><code>#f9c087</code><br><code>#c79a6c</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>8</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/6189b6/80x30.png" class="img-fluid"><br><code>#6189b6</code><br><code>#4e6e92</code></td>
+<td><img src="https://singlecolorimage.com/get/93abc9/80x30.png" class="img-fluid"><br><code>#93abc9</code><br><code>#7689a1</code></td>
+<td><img src="https://singlecolorimage.com/get/c2cddd/80x30.png" class="img-fluid"><br><code>#c2cddd</code><br><code>#9ba4b1</code></td>
+<td><img src="https://singlecolorimage.com/get/f7dec8/80x30.png" class="img-fluid"><br><code>#f7dec8</code><br><code>#c6b2a0</code></td>
+<td><img src="https://singlecolorimage.com/get/f9cca1/80x30.png" class="img-fluid"><br><code>#f9cca1</code><br><code>#c7a381</code></td>
+<td><img src="https://singlecolorimage.com/get/f8bb79/80x30.png" class="img-fluid"><br><code>#f8bb79</code><br><code>#c69661</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>9 (mit neutralem Mittelwert)</strong></td>
+<td><img src="https://singlecolorimage.com/get/1d6aa2/80x30.png" class="img-fluid"><br><code>#1d6aa2</code><br><code>#175582</code></td>
+<td><img src="https://singlecolorimage.com/get/6189b6/80x30.png" class="img-fluid"><br><code>#6189b6</code><br><code>#4e6e92</code></td>
+<td><img src="https://singlecolorimage.com/get/93abc9/80x30.png" class="img-fluid"><br><code>#93abc9</code><br><code>#7689a1</code></td>
+<td><img src="https://singlecolorimage.com/get/c2cddd/80x30.png" class="img-fluid"><br><code>#c2cddd</code><br><code>#9ba4b1</code></td>
+<td><img src="https://singlecolorimage.com/get/e7e7e7/80x30.png" class="img-fluid"><br><code>#e7e7e7</code><br><code>#b9b9b9</code></td>
+<td><img src="https://singlecolorimage.com/get/f7dec8/80x30.png" class="img-fluid"><br><code>#f7dec8</code><br><code>#c6b2a0</code></td>
+<td><img src="https://singlecolorimage.com/get/f9cca1/80x30.png" class="img-fluid"><br><code>#f9cca1</code><br><code>#e0b891</code></td>
+<td><img src="https://singlecolorimage.com/get/f8bb79/80x30.png" class="img-fluid"><br><code>#f8bb79</code><br><code>#c69661</code></td>
+<td><img src="https://singlecolorimage.com/get/f5a951/80x30.png" class="img-fluid"><br><code>#f5a951</code><br><code>#c48741</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Punktkarte</strong></p>
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td><code>#1D6AA2</code><br> <code>#175582</code></td>
+</tr>
+<tr class="even">
+<td><img src="https://singlecolorimage.com/get/1D6AA2/80x40.png" class="img-fluid"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Choroplethenkarte mit kontinuierlicher Farbpalette
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Karten/1_1_Karte_Kantone_kontinuierlich.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Choroplethenkarte mit divergierender Farbpalette
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Karten/1_1_Karte_Kantone_divergierend.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Heatmap mit kontinuierlicher Farbpalette
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-37" class="callout-37-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Karten/2_Heatmap_Fortlaufend.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Treemap
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-38" class="callout-38-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Karten/T1_treemap.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="dumbbell-diagramme" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="dumbbell-diagramme"><span class="header-section-number">5.7</span> Dumbbell-Diagramme</h2>
+<p>Dumbbell- oder Hantel-Diagramme sind verbundene Punktdiagramme, die verwendet werden, um zwei Beobachtungen (bspw. Männer und Frauen oder zwei Zeitpunkte) für verschiedene Kategorien miteinander zu vergleichen. Je grösser der Abstand zwischen den beiden Punkten, desto grösser die Differenz.</p>
+<section id="verwendung-5" class="level3" data-number="5.7.1">
+<h3 data-number="5.7.1" class="anchored" data-anchor-id="verwendung-5"><span class="header-section-number">5.7.1</span> Verwendung</h3>
+<ul>
+<li><p><strong>Darstellung von Veränderungen (über Zeit, zwischen Gruppen oder Bedingungen):</strong><br>
+Visualisierung der Veränderungen zwischen zwei Zeitpunkten oder Zuständen pro Kategorie</p></li>
+<li><p><strong>Fokus auf «Bewegung»:</strong><br>
+Fokus richtet sich auf die Veränderung oder Bewegung zwischen zwei Werten anstatt auf die absoluten Werten</p></li>
+<li><p><strong>Reduzierte visuelle Überfrachtung:</strong><br>
+Im Vergleich zu Balkendiagrammen verringern sie den visuellen «Ballast» und ermöglichen eine klarere Darstellung.</p></li>
+<li><p><strong>Intuitive Vergleichbarkeit:</strong><br>
+Sie bieten eine intuitive und effektive Möglichkeit, zwei Beobachtungssätze visuell zu vergleichen.</p></li>
+</ul>
+</section>
+<section id="stärken-und-schwächen-5" class="level3" data-number="5.7.2">
+<h3 data-number="5.7.2" class="anchored" data-anchor-id="stärken-und-schwächen-5"><span class="header-section-number">5.7.2</span> Stärken und Schwächen</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>✅ Stärken</th>
+<th>❌ Schwächen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sie lenken die Aufmerksamkeit auf die Veränderung oder Bewegung zwischen zwei Werten, anstatt auf die absoluten Grössen.</td>
+<td>Nicht geeignet, wenn der Fokus auf den absoluten Werten per se und nicht der Differenz oder Veränderung liegt</td>
+</tr>
+<tr class="even">
+<td>Sie bieten eine intuitive und effektive Möglichkeit, zwei Beobachtungssätze visuell zu vergleichen.</td>
+<td>Nicht geeignet für Daten mit mehr als zwei Beobachtungen pro Kategorie</td>
+</tr>
+<tr class="odd">
+<td>Im Vergleich zu Balkendiagrammen verringern sie den visuellen «Ballast» und ermöglichen eine klarere Darstellung.</td>
+<td>Weniger verbreitete Darstellungsart</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="beispiele-6" class="level3" data-number="5.7.3">
+<h3 data-number="5.7.3" class="anchored" data-anchor-id="beispiele-6"><span class="header-section-number">5.7.3</span> Beispiele</h3>
+<div class="callout callout-style-default callout-color callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Farben Dumbbell-Grafiken
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-39" class="callout-39-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>1</th>
+<th>2/3</th>
+<th>2/3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="https://singlecolorimage.com/get/0355ac/80x30.png" class="img-fluid"><br><code>#0355ac</code></td>
+<td><img src="https://singlecolorimage.com/get/559F41/80x30.png" class="img-fluid"><br><code>#559F41</code></td>
+<td><img src="https://singlecolorimage.com/get/f28f1c/80x30.png" class="img-fluid"><br><code>#f28f1c</code></td>
+<td><img src="https://singlecolorimage.com/get/C4003D/80x30.png" class="img-fluid"><br><code>#C4003D</code></td>
+<td><img src="https://singlecolorimage.com/get/50B5E0/80x30.png" class="img-fluid"><br><code>#50B5E0</code></td>
+<td><img src="https://singlecolorimage.com/get/979797/80x30.png" class="img-fluid"><br><code>#979797</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Dumbbell-Grafik
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-40" class="callout-40-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Hantel_Dumbellgrafiken/H1_Dumbell_Punkte.html" width="600" height="400" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="lollipop-diagramme" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="lollipop-diagramme"><span class="header-section-number">5.8</span> Lollipop-Diagramme</h2>
+<p>Bei Lollipop-Diagrammen handelt es sich um eine Art Balkendiagramm, wo aber statt Balken eine dünne Linie mit einem Punkt am Ende der Linie verwendet wird, um den jeweiligen Wert der Kategorie abzubilden. Die Linie dient als «Leitplanke» und der Punkt fokussiert auf den eigentlich darzustellenden Wert.</p>
+<section id="verwendung-6" class="level3" data-number="5.8.1">
+<h3 data-number="5.8.1" class="anchored" data-anchor-id="verwendung-6"><span class="header-section-number">5.8.1</span> Verwendung</h3>
+<ul>
+<li>Für grosse Zahlen gut geeignet und wenn alle Zahlen sehr gross sind (z.B. alle über 80%), weil dann Balken «dominant» wirken.</li>
+<li>Trends und Ausreisser lassen sich leichter erkennen → Farblich markieren.<br>
+</li>
+<li>Als Alternative zu Balken- und Säulendiagrammen einsetzbar (sowohl horizontal als auch vertikal verwendbar).</li>
+</ul>
+</section>
+<section id="stärken-und-schwächen-6" class="level3" data-number="5.8.2">
+<h3 data-number="5.8.2" class="anchored" data-anchor-id="stärken-und-schwächen-6"><span class="header-section-number">5.8.2</span> Stärken und Schwächen</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>✅ Stärken</th>
+<th>❌ Schwächen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Visuell ansprechend, fesselt die Aufmerksamkeit</td>
+<td>Nicht geeignet für geschichtete Daten</td>
+</tr>
+<tr class="even">
+<td>Platzsparend: Es können mehr Daten auf wenig Platz gezeigt werden als bei Balkendiagrammen.</td>
+<td>Bei kleinen Datensätzen mit lediglich zwei oder drei Kategorien kann die Grafik karg und unzusammenhängend wirken.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="beispiele-7" class="level3" data-number="5.8.3">
+<h3 data-number="5.8.3" class="anchored" data-anchor-id="beispiele-7"><span class="header-section-number">5.8.3</span> Beispiele</h3>
+<div class="callout callout-style-default callout-color callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Farben Karten
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-41" class="callout-41-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>1</th>
+<th>2/3</th>
+<th>2/3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="https://singlecolorimage.com/get/0355ac/80x30.png" class="img-fluid"><br><code>#0355ac</code></td>
+<td><img src="https://singlecolorimage.com/get/559F41/80x30.png" class="img-fluid"><br><code>#559F41</code></td>
+<td><img src="https://singlecolorimage.com/get/f28f1c/80x30.png" class="img-fluid"><br><code>#f28f1c</code></td>
+<td><img src="https://singlecolorimage.com/get/C4003D/80x30.png" class="img-fluid"><br><code>#C4003D</code></td>
+<td><img src="https://singlecolorimage.com/get/50B5E0/80x30.png" class="img-fluid"><br><code>#50B5E0</code></td>
+<td><img src="https://singlecolorimage.com/get/979797/80x30.png" class="img-fluid"><br><code>#979797</code><br> <img src="https://singlecolorimage.com/get/bebebe/80x30.png" class="img-fluid"><br><code>#bebebe</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-example callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Beispiel Lollipop-Diagramm mit Kategorien in drei Gruppen
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-42" class="callout-42-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="iframe-container">
+<iframe src="Beispiele_Styleguide/Lollipop/LP4_Lollipop_3Farben.html" width="600" height="350" frameborder="0">
+</iframe>
+</div>
+</div>
+</div>
+</div>
+<!-- # Umsetzung in Highcharts -->
+<!--  <https://www.highcharts.com/> -->
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

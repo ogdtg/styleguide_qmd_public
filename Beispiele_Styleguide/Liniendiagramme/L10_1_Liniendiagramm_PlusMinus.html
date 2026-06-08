@@ -1,0 +1,200 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/series-label.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+	<script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+</head>
+<center>
+    <div id="2024_08_Wanderungssaldo_ab1981" style="max-width: 800px; height: 500px"></div>
+</center>
+    <script>
+$(document).ready(function() {
+            var chart = {
+                type: 'line',
+                spacingBottom: 50,
+                zoomType: 'xy',
+                //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+            };
+
+            var plotOptions = {
+            line: {
+                lineWidth: 3,
+                marker: {
+                    enabled: false
+                }
+            }
+        };
+
+
+            var title = {
+                text: "Markanter Wanderungsgewinn im Jahr 2023",
+                style: {
+                    fontSize: '18px'
+                },
+                align: 'left'
+            };
+
+            
+            var subtitle = {
+                text: 'Kanton Thurgau, 1981-2023, in Personen',
+                style: {
+                    fontSize: '12px'
+                },
+                align: 'left'
+            };
+
+			
+            
+            var xAxis = {
+            	type: 'category',
+                categories: [1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023],
+                tickWidth: 0,
+                tickInterval: 6
+            };
+
+            var yAxis = {
+                gridLineWidth: 1,
+                lineWidth: 0,
+                title: '',
+                min: -2000,
+                max: 16000,
+                tickInterval: 2500,
+                labels: {
+          		formatter: function () {
+          			return (Highcharts.numberFormat((this.value),0));
+                }
+                },
+                plotLines: [{ //y=0 Linie schwarz machen
+                    value: 0,
+                    color: 'darkgrey', 
+                    width: 2
+                }]    
+            };
+
+            var series = [{
+                name: 'Zuzüge aus dem In- und Ausland',
+                color: '#0355ac',
+                visible: true,
+                data: [ 9583, 9019, 8001, 8150, 8109, 8371, 9015, 9239, 9526, 10208, 10059, 9406, 10226, 9521, 9003, 7818, 7303, 7160, 7173, 7433, 7623, 8058, 8229, 8034, 7877, 8257, 9474, 10660, 9855, 10041, 11127, 11618, 11755, 11501, 11425, 11281, 11085, 11059, 11414, 11841, 11560, 12393, 14482],
+            }, 
+
+            {
+                name: 'Wegzüge ins In- und Ausland',
+                color: '#50b5e0',
+                data: [ 8121, 8094, 7594, 7601, 7462, 7591, 7325, 7136, 7401, 6965, 7073, 7959, 7268, 7483, 7263, 7521, 7776, 7541, 7141, 7230, 7295, 6819, 6599, 7008, 6869, 7253, 7259, 7319, 7211, 7286, 8074, 7704, 8063, 8681, 8646, 8927, 8857, 9228, 9117, 9016, 9159, 9176, 9397],
+                marker: {
+                    symbol: 'circle'
+                }
+            }, {
+                name: 'Wanderungssaldo (Zuzüge minus Wegzüge)',
+                color: '#f28f1c',
+                data: [1462, 925, 407, 549, 647, 780, 1690, 2103, 2125, 3243, 2986, 1447, 2958, 2038, 1740, 297, -473, -381, 32, 203, 328, 1239, 1630, 1026, 1008, 1004, 2215, 3341, 2644, 2755, 3053, 3914, 3692, 2820, 2779, 2354, 2228, 1831, 2297, 2825, 2401, 3217, 5085],
+                marker: {
+                    symbol: 'circle'
+                },
+                zones: [{
+                    value: 0, // Alles unter 0 wird in dieser Farbe angezeigt
+                    color: '#C4003D' // Rot für negative Werte
+                }, {
+                    color: '#f28f1c' // Standardfarbe für positive Werte
+                }]
+            }];
+
+
+            var tooltip = {
+            formatter: function() {
+      			return '<b>'+ this.series.name +'</b><br/>'+ this.point.category +': '+ Highcharts.numberFormat((this.y),0) +' Personen';
+                }
+    	};
+
+
+        var legend = {
+                enabled: true,
+                align: 'left',
+                verticalAlign: 'top',
+                layout: 'horizontal',
+                padding: 10,
+                symbolWidth: 25,
+                itemStyle: {
+                        fontWeight: 'bold',
+                        fontSize: "11.5px"
+                    }
+        };
+
+                var credits = {
+                    text: 'Amt für Daten und Statistik Thurgau <br>Datenquelle: Bundesamt für Statistik, ESPOP (bis 2010), STATPOP (ab 2011)',
+                    href: false,
+                    style: {
+                        color: '#999999',
+                        cursor: false,
+                        fontSize: '10px'
+                    },
+                    position: {
+                        align: 'left',
+                        x: 10,
+                        y: -20
+                    }
+                };
+                var exporting = {
+                    allowHTML: true,
+                    enabled: true,
+                    filename: '2024_08_Wanderungssaldo_ab1981',
+                    buttons: {
+                        contextButton: {
+                            menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                        }
+                    },
+
+                };
+
+                var highchartsOptions = Highcharts.setOptions({
+                    lang: {
+                        decimalPoint: '.',
+                        thousandsSep: "'",
+                        months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                        weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                        shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                        contextButtonTitle: 'Drucken, Download, Export',
+                        downloadJPEG: 'Download JPEG Bild',
+                        downloadPNG: 'Download PNG Bild',
+                        downloadSVG: 'Download SVG Vektor Bild',
+                        downloadXLS: 'Download XLS',
+                        printChart: 'Bild drucken',
+                        viewData: 'Datentabelle ein-/ausblenden',
+                        hideData: 'Datentabelle ein-/ausblenden',
+                        resetZoom: "Zoom zurücksetzen",
+                        resetZoomTitle: "Zoom zurücksetzen",
+                        drillUpText: "Zurück",
+                        numericSymbols: null,
+                        viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                        exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+                    }
+                });
+                
+
+
+                var json = {};
+                json.chart = chart;
+                json.title = title;
+                json.plotOptions = plotOptions;
+                json.subtitle = subtitle;
+                json.yAxis = yAxis;
+                json.xAxis = xAxis;
+                json.series = series;
+                json.tooltip = tooltip;
+                json.legend = legend;
+                json.credits = credits;
+                json.exporting = exporting;
+                json.highchartsOptions = highchartsOptions;
+
+
+                $('#2024_08_Wanderungssaldo_ab1981').highcharts(json);
+            });
+
+</script>
+
+

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Highcharts Diagramm</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts-more.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/dumbbell.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/lollipop.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/accessibility.js"></script>
+    <style>
+        /* Optional: Styles für das Zentrum der Grafik */
+        center {
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body>
+    <center>
+        <div id="1970_2020_Hauptsprache" style="max-width: 800px; height: 600px"></div>
+    </center>
+    <script>
+        $(document).ready(function () {
+            // Define custom SVG symbols for left and right triangles
+            Highcharts.SVGRenderer.prototype.symbols.triangleLeft = (x, y, w, h) =>
+                ['M', x, y + h / 2, 'L', x + w, y, 'L', x + w, y + h, 'Z'];
+
+            Highcharts.SVGRenderer.prototype.symbols.triangleRight = (x, y, w, h) =>
+                ['M', x + w, y + h / 2, 'L', x, y, 'L', x, y + h, 'Z'];
+
+            // Process and transform the data for the chart
+            const data = [
+                { name: 'Italienisch', previous: 54, current: 61 },
+                { name: 'Französisch', previous: 23, current: 5 },
+                { name: 'Slawische Sprachen', previous: 7, current: 10 },
+                { name: 'Rätoromanisch', previous: 7, current: 2 },
+                { name: 'Türkisch', previous: 0, current: 5 },
+                { name: 'Spanisch', previous: 1, current: 4 },
+                { name: 'Albanisch', previous: 0, current: 4 },
+                { name: 'Ungarisch¹', previous: 4, current: 0 },
+                { name: 'Englisch', previous: 2, current: 2 },
+                { name: 'Niederländisch', previous: 1, current: 0 },
+                { name: 'Andere Sprachen <br> ohne Deutsch/ <br> Schweizerdeutsch', previous: 3, current: 7 }
+            ].map(dataPoint => {
+                const isIncrease = dataPoint.previous < dataPoint.current;
+                return {
+                    ...dataPoint,
+                    low: isIncrease ? dataPoint.previous : dataPoint.current,
+                    high: isIncrease ? dataPoint.current : dataPoint.previous
+                };
+            });
+
+            // Separate the data into increasing and decreasing series
+            const increasingData = [],
+                decreasingData = [];
+
+            data.forEach((dataPoint, index) => {
+                const isIncrease = dataPoint.previous < dataPoint.current,
+                    transformedDataPoint = {
+                        ...dataPoint,
+                        x: index
+                    };
+
+                if (isIncrease) {
+                    increasingData.push(transformedDataPoint);
+                } else {
+                    decreasingData.push(transformedDataPoint);
+                }
+            });
+
+            var chart = {
+                type: 'dumbbell',
+                inverted: true,
+                spacingBottom: 80,
+                //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+            };
+
+            var title = {
+                text: 'Italienisch verbreitet, Französisch ist heute<br>seltener Hauptsprache',
+                style: { fontSize: '18px' },
+                align: 'left'
+            };
+
+            var subtitle = {
+                text: 'Bevölkerung ab 65 Jahren nach Hauptsprache (ohne Deutsch) 1970-2010/2012, Kanton Thurgau, Anteile in %',
+                style: { fontSize: '12px' },
+                align: 'left'
+            };
+
+            var tooltip = {
+                pointFormat: '',
+                enabled: false
+            };
+
+            var xAxis = {
+                type: 'category',
+                opposite: false,
+                offset: 0,
+                labels: {
+                    x: -30
+                }
+            };
+
+            var yAxis = {
+                title: { text: "" },
+                opposite: true,
+                labels: { //fügt tausender Trennzeichen auf Y-achse hinzu
+                    formatter: function() {
+                    return Highcharts.numberFormat( (this.value), 0);
+                    }
+                }
+            };
+
+            var legend = {
+                enabled: true,
+                layout: 'horizontal',
+                align: 'left',
+                verticalAlign: 'top',
+                padding: 10,
+                symbolRadius: 0,
+                symbolPadding: 5,
+                symbolWidth: 25,
+                margin: 10,
+                itemStyle: {
+                    fontWeight: 'bold',
+                    fontSize: "12px"
+                }
+            };
+
+            var plotOptions = {
+                series: {
+                    connectorWidth: 3,
+                    marker: {
+                        radius: 5,
+                        states: {
+                            hover: { lineWidth: 0 }
+                        }
+                    },
+                    dataLabels: {
+                        enabled: true,
+                        color: 'contrast',
+                        crop: false,
+                        overflow: 'allow',
+                        style: {
+                            textOutline: 'none',
+                            fontSize: "14px"
+                        }
+                    }
+                }
+            };
+
+            var series = [
+                {
+                    name: 'Erhöhung seit 1970',
+                    data: increasingData,
+                    color: "#0355ac",
+                    marker: {
+                        enabled: true,
+                        symbol: 'triangleRight'
+                    },
+                    lowMarker: { enabled: false }
+                },
+                {
+                    name: 'Senkung seit 1970',
+                    data: decreasingData,
+                    color: "#f28f1c",
+                    marker: {
+                        enabled: true,
+                        radius: 0
+                    },
+                    lowColor: undefined,
+                    lowMarker: {
+                        enabled: true,
+                        radius: 4,
+                        symbol: 'triangleLeft'
+                    }
+                }
+            ];
+
+            var credits = {
+                text: '<span style="font-size: 10px; font-weight: bold;color: #27408B;"></span><br><br><b>1 </b>Weniger als 5 Beobachtungen in dieser Kategorie. Die Angaben sollten nicht interpretiert werden.<br>Amt für Daten und Statistik Thurgau<br>Datenquelle: Bundesamt für Statistik, 1970-2000: Eidgenössische Volkszählungen (auf VZ 2000 harmonisierte Daten);<br>ab 2010: Strukturerhebungen',
+                href: false,
+                style: { color: '#999999', cursor: 'default', fontSize: '10px' },
+                position: { align: 'left', x: 10, y: -45 }
+            };
+
+            var exporting = {
+                allowHTML: true,
+                enabled: true,
+                filename: '1970_2020_Hauptsprache',
+                buttons: {
+                    contextButton: {
+                        menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                    }
+                }
+            };
+
+            var highchartsOptions = Highcharts.setOptions({
+                lang: {
+                    decimalPoint: '.',
+                    thousandsSep: "'",
+                    months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                    weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                    shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                    contextButtonTitle: 'Drucken, Download, Export',
+                    downloadJPEG: 'Download JPEG Bild',
+                    downloadPNG: 'Download PNG Bild',
+                    downloadSVG: 'Download SVG Vektor Bild',
+                    downloadXLS: 'Download XLS',
+                    printChart: 'Bild drucken',
+                    viewData: 'Datentabelle ein-/ausblenden',
+                    hideData: 'Datentabelle ein-/ausblenden',
+                    resetZoom: "Zoom zurücksetzen",
+                    resetZoomTitle: "Zoom zurücksetzen",
+                    drillUpText: "Zurück",
+                    viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                    exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+                }
+            });
+
+            var json = {
+                chart: chart,
+                plotOptions: plotOptions,
+                title: title,
+                subtitle: subtitle,
+                yAxis: yAxis,
+                xAxis: xAxis,
+                tooltip: tooltip,
+                series: series,
+                legend: legend,
+                credits: credits,
+                exporting: exporting,
+                highchartsOptions: highchartsOptions
+            };
+
+            $('#1970_2020_Hauptsprache').highcharts(json);
+        });
+    </script>
+</body>
+
+</html>
