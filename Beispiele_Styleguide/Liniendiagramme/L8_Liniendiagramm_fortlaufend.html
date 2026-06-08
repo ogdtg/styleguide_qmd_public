@@ -1,0 +1,182 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+	<script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/series-label.js"></script>
+</head>
+<center>
+    <div id="2023_11_Sozialhilfequote_Altersklassen_2011_2022" style="max-width: 800px; height: 500px"></div>
+</center>
+    <script>
+		$(document).ready(function() {
+        	var chart = {
+            	type: 'line',
+                spacingBottom: 50,
+                zoomType: 'xy',
+                //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+            };
+             var title = {
+                text: 'Kinder und Jugendliche haben das höchste Sozialhilferisiko',
+                style: {
+                    fontSize: '18px'
+                },
+                align: 'left'
+            };
+            
+            var subtitle = {
+                text: 'Sozialhilfequoten nach Altersklassen, Kanton Thurgau, in %',
+                style: {
+                    fontSize: '12px'
+                },
+                align: 'left'
+            };
+            
+            var plotOptions = {
+            	line: {
+                    lineWidth: 3,
+                    marker: {
+                    	enabled: false
+                        }
+                }
+            };
+            
+      
+            var yAxis = {
+                gridLineWidth: 1,
+                lineWidth:0,
+                min:0,
+                tickInterval: 0.5,
+                title: ''
+            };
+			
+            var xAxis = {
+            	categories: [2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022]
+                    
+            };   
+            
+            var tooltip = {
+            	formatter: function() {
+                	return '<span style="font-size:11px">' + this.key + '</span><br><span style="color:'+ this.point.color + '</span><span style="font-weight: normal;">' + this.series.name + ' </span> : <b/>' + '</span><span style="font-weight: bold;">' + Highcharts.numberFormat( (this.point.y.toFixed(1)), 1)+ ' </span> %<br/>';
+                 }
+            };
+            var series = [{
+                	name: '65+ Jahre',
+                    color: '#1d6aa2',
+                	data: [0.46052,0.3926,0.31654,0.27872,0.25164,0.24389,0.23112,0.25188,0.24460,0.22133,0.25521,0.21378]                    
+                }, {
+                	name: '50-64 Jahre',
+                    color: '#0084ae',
+                	data: [1.58489,1.56637,1.63132,1.7969,1.85603,1.89875,1.8691,1.66027,1.51225,1.44994,1.38292,1.24363],
+                    marker: {
+                    	symbol: 'circle'
+                        }
+                }, {
+                	name: '36-49 Jahre',
+                    color: '#009db0',
+                	data: [1.58473,1.55611,1.63286,1.77391,1.8754,1.90424,1.88082,1.77359,1.67401,1.57188,1.46139,1.30966],
+                    marker: {
+                    	symbol: 'circle'
+                        }
+                }, {
+                	name: '18-35 Jahre',
+                    color: '#3cb3ab',
+                	data: [1.95996,1.9061,1.97247,2.02338,2.02658,2.01415,2.01584,1.77913,1.71010,1.5503,1.37217,1.31276],
+                    marker: {
+                    	symbol: 'circle'
+                        }
+                }, {
+                	name: '0-17 Jahre',
+                    color: '#87bf77',
+                	data: [2.32688,2.27665,2.36099,2.44256,2.48307,2.4033,2.54537,2.3225,2.25235,2.09473,1.93404,1.78252],
+                    marker: {
+                    	symbol: '#circle'
+                        }
+                              
+            }];
+                
+            var legend = {
+                enabled: true,
+                align: 'left',
+                verticalAlign: 'top',
+                layout: 'horizontal',
+                padding: 10,
+                symbolWidth: 25,
+                itemStyle: {
+                        fontWeight: 'bold',
+                        fontSize: "12px"
+                    }
+        };
+            
+            var credits = {
+    			text: '<br>Amt für Daten und Statistik Thurgau <br>Datenquelle: Bundesamt für Statistik, Schweizerische Sozialhilfestatistik',
+    			href: false,
+                style: {
+                	color:'#999999',
+                    cursor: false,
+                    fontSize:'10px'
+                },
+    			position: {
+      				align: 'left',
+      				x: 10,
+      				y: -20
+    			}
+  			};
+            var exporting = {
+            	allowHTML: true,
+            	enabled: true,
+                filename:'2023_11_Sozialhilfequote_Altersklassen_2011_2022',
+            	buttons: {
+                	contextButton: {
+                        menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                    }
+
+            }};
+            
+            var highchartsOptions = Highcharts.setOptions ({
+        		lang: {
+                	numericSymbols: null,
+        			decimalPoint: '.',
+           		 	thousandsSep: "'",
+           		 	months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+            		weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+            		shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+            		contextButtonTitle: 'Drucken, Download, Export',
+            		downloadJPEG: 'Download JPEG Bild',
+            		downloadPNG: 'Download PNG Bild',
+            		downloadSVG: 'Download SVG Vektor Bild',
+            		downloadXLS: 'Download XLS',
+            		printChart: 'Bild drucken',
+            		viewData: 'Datentabelle ein-/ausblenden',
+                    hideData: 'Datentabelle ein-/ausblenden',
+            		resetZoom: "Zoom zurücksetzen",
+            		resetZoomTitle: "Zoom zurücksetzen",
+            		drillUpText: "Zurück",
+                    viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                    exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+        		}        
+			});
+            
+          
+
+            var json = {};
+            json.chart = chart;
+            json.title = title;
+            json.subtitle = subtitle;
+            json.plotOptions = plotOptions;
+            json.yAxis = yAxis;
+            json.xAxis = xAxis;
+            json.tooltip = tooltip;
+            json.series = series;
+            json.legend = legend;
+            json.credits = credits;
+            json.exporting = exporting;
+            json.highchartsOptions = highchartsOptions;
+            
+
+            $('#2023_11_Sozialhilfequote_Altersklassen_2011_2022').highcharts(json);
+        });
+</script>

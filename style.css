@@ -1,0 +1,109 @@
+body {
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  color: #000;
+}
+
+h2 {
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  color: #000;
+
+}
+
+h3 {
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  color: #000;
+}
+
+h4 {
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  color: #000;
+}
+
+h1 .header-section-number { color: #000; }
+h2 .header-section-number { color: #000; }
+
+h3 .header-section-number,
+h4 .header-section-number,
+h5 .header-section-number,
+h6 .header-section-number {
+  display: none;
+}
+
+code {
+  font-family: Arial;
+}
+
+a.quarto-xref[href^="#sec-"] {
+  color: #1849c8;
+}
+
+/* Normal links */
+a {
+  color: #1849c8
+  ;
+  text-decoration: none;
+}
+
+/* Hover links */
+a:hover {
+  color: #1849c8
+  ; /* DodgerBlue */
+  text-decoration: underline;
+}
+
+ul {
+  list-style-type: disc;  /* options: disc, circle, square, none */
+}
+
+.fancy-list ul {
+  list-style: none;
+  padding-left: 1.2em;
+}
+
+.fancy-list ul li::before {
+  content: "• ";
+  color: #2c7fb8;
+}
+
+.callout-tip .callout-title {
+  counter-increment: none !important;
+}
+
+.callout-tip .callout-title::before {
+  content: none !important;
+}
+
+
+
+/* Normal callouts */
+.callout .callout-title {
+  font-size: 3.5em;
+}
+
+/* Collapsed callouts */
+details.callout > summary {
+  font-size: 3.5em !important;
+}
+
+.callout-title .chapter-number {
+    display: none;
+}
+
+.page-break {
+  break-after: page;
+  page-break-after: always;
+}
+
+.page {
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #ddd;
+}

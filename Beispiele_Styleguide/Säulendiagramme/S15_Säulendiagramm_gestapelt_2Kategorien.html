@@ -1,0 +1,189 @@
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/highcharts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/exporting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/export-data.js"></script>
+    <script src="https://highcharts.github.io/export-csv/export-csv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highcharts@12.5.0/modules/data.js"></script>
+    <script src="https://blacklabel.github.io/grouped_categories/grouped-categories.js"></script>
+</head>
+<center>
+    <div id="2024_09_private_oeffentliche_Auftraggeber_2022" style="max-width: 800px; height: 500px"></div>
+</center>
+<script>
+    $(document).ready(function() {
+        var chart = {
+            type: 'column',
+            spacingBottom: 40,
+            //backgroundColor: "lightgrey"   //Einblenden um die Position der Credits zu Überprüfen
+        };
+
+        var title = {
+            text: 'Private investieren vor allem in den Wohnbau',
+            style: {
+                fontSize: '18px'
+            },
+            align: 'left'
+        };
+
+        var subtitle = {
+            text: 'Bauinvestitionen nach Auftraggebern und Kategorie der Bauwerke, Kanton Thurgau, 2022, Anteile in %',
+            style: {
+                fontSize: '12px'
+            },
+            align: 'left'
+        };
+
+        var yAxis = {
+            gridLineWidth: 1,
+            lineWidth: 0,
+            //tickInterval: 10,
+            title: '',
+            max: 100,
+            opposite: false,
+            labels: { //fügt tausender Trennzeichen auf Y-achse hinzu
+                    formatter: function() {
+                    return Highcharts.numberFormat( (this.value), 0);
+                    }
+                }
+        };
+
+        var xAxis = {
+            categories: ['Alle Auftraggeber', 'Private Auftraggeber', 'Öffentliche Auftraggeber'],
+            reversed: false,
+            plotLines: [{
+                color: '#e6e6e6',
+                value: [3.5],
+                width: 2
+            }]
+        };
+
+        var tooltip = {
+            pointFormat: '<span>{series.name}</span>: <b>{point.y:.1f} %</b><br/>',
+            shared: false
+        };
+
+        var plotOptions = {
+            column: {
+                stacking: 'normal',
+                borderWidth: 2,
+                dataLabels: {
+                    enabled: true,
+                    formatter: function () {
+                        // Zeige nur Beschriftungen an, wenn der Wert größer als 5 ist
+                        if (this.y > 5) {
+                            return this.y.toFixed(1);
+                        } else {
+                            return null;
+                        }
+                    },
+                    style: {
+                        textOutline: 'none', // Entfernt den Textumriss
+                        fontSize: '13px'
+                    }
+                },
+                events: {
+                    legendItemClick: function () {
+                        return false;
+                    }
+                }
+            }
+        };
+
+        var series = [{
+            name: 'Wohnen',
+            index: 7,
+            color: '#1D6AA2',
+            data: [63.4, 77.2, 7.6],
+            borderColor: '#175582'
+        }, {
+            name: 'Industrie, Gewerbe, Dienstleistungen',
+            index: 6,
+            color: '#add9a1',
+            data: [36.6, 22.8, 92.4],
+            borderColor: '#8aae81'
+        }];
+
+        var legend = {
+            reversed: true,
+            layout: 'horizontal',
+            align: 'left',
+            verticalAlign: 'top',
+            y: 0,
+            symbolHeight: 17,
+            symbolWidth: 17,
+            symbolRadius: 0,
+            itemStyle: {
+                fontSize: '12px',
+                fontWeight: 'bold'
+            }
+        };
+
+        var credits = {
+            text: 'Amt für Daten und Statistik Thurgau <br>Datenquelle: Bundesamt für Statistik, Bau- und Wohnbaustatistik',
+            href: false,
+            style: {
+                color: '#999999',
+                cursor: false,
+                fontSize: '10px'
+            },
+            position: {
+                align: 'left',
+                x: 10,
+                y: -20
+            }
+        };
+
+        var exporting = {
+            allowHTML: true,
+            enabled: true,
+            filename: 'private_oeffentliche_Auftraggeber',
+            buttons: {
+                contextButton: {
+                    menuItems: "printChart separator downloadPNG downloadJPEG downloadSVG separator viewData viewFullscreen separator downloadXLS".split(" ")
+                }
+            }
+        };
+
+
+        var highchartsOptions = Highcharts.setOptions({
+            lang: {
+                decimalPoint: '.',
+                thousandsSep: "'",
+                months: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+                weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+                shortMonths: ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
+                contextButtonTitle: 'Drucken, Download, Export',
+                downloadJPEG: 'Download JPEG Bild',
+                downloadPNG: 'Download PNG Bild',
+                downloadSVG: 'Download SVG Vektor Bild',
+                downloadXLS: 'Download XLS',
+                printChart: 'Bild drucken',
+                viewData: 'Datentabelle ein-/ausblenden',
+                hideData: 'Datentabelle ein-/ausblenden',
+                resetZoom: "Zoom zurücksetzen",
+                resetZoomTitle: "Zoom zurücksetzen",
+                drillUpText: "Zurück",
+                viewFullscreen: 'Im Vollbildmodus ein-/ausblenden',
+                exitFullscreen: 'Im Vollbildmodus ein-/ausblenden'
+            }
+        });
+
+        var json = {
+            chart: chart,
+            title: title,
+            subtitle: subtitle,
+            yAxis: yAxis,
+            xAxis: xAxis,
+            series: series,
+            tooltip: tooltip,
+            plotOptions: plotOptions,
+            legend: legend,
+            credits: credits,
+            exporting: exporting,
+            highchartsOptions: highchartsOptions
+        };
+
+        $('#2024_09_private_oeffentliche_Auftraggeber_2022').highcharts(json);
+    });
+</script>
